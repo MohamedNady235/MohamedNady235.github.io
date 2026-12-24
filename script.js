@@ -226,15 +226,57 @@
   });
 
   var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-filter]"));
+  var LIMIT = 6;
+  var currentFilter = "highlights";
+  var expanded = false;
+  var foot = document.querySelector(".cert-foot");
+  var moreBtn = document.querySelector(".cert-more");
+  var moreLabel = moreBtn ? moreBtn.querySelector(".cm-label") : null;
+  var countEl = document.querySelector(".cert-count");
 
   function visibleRows() {
     return rows.filter(function (row) { return !row.hidden; });
   }
 
-  function applyFilter(filter) {
-    rows.forEach(function (row) {
-      row.hidden = !(filter === "all" || row.getAttribute("data-cat") === filter);
+  function matchesFilter(row, filter) {
+    if (filter === "all") return true;
+    if (filter === "highlights") return row.getAttribute("data-feat") === "1";
+    return row.getAttribute("data-cat") === filter;
+  }
+
+  function areaName(filter) {
+    var chip = chips.filter(function (c) { return c.getAttribute("data-filter") === filter; })[0];
+    if (!chip) return "";
+    var n = chip.querySelector(".chip-n");
+    return (n ? chip.textContent.replace(n.textContent, "") : chip.textContent).trim();
+  }
+
+  function applyView() {
+    var matched = rows.filter(function (row) { return matchesFilter(row, currentFilter); });
+    var open = expanded || matched.length <= LIMIT;
+    var shown = 0;
+    rows.forEach(function (row) { row.hidden = true; });
+    matched.forEach(function (row, i) {
+      if (open || i < LIMIT) { row.hidden = false; shown += 1; }
     });
+
+    if (countEl) {
+      var area = currentFilter === "all" ? "" : " \u00b7 " + areaName(currentFilter);
+      countEl.textContent = shown + " of " + rows.length + " shown" + area;
+    }
+    if (moreBtn && moreLabel) {
+      var needsMore = matched.length > LIMIT;
+      moreBtn.hidden = !needsMore;
+      moreBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+      if (expanded) {
+        moreLabel.textContent = "Show fewer";
+      } else {
+        var areaTxt = currentFilter === "all" ? "" : " in " + areaName(currentFilter);
+        moreLabel.textContent = "Show all " + matched.length + areaTxt;
+      }
+    }
+    if (foot) foot.hidden = false;
+
     var first = visibleRows()[0];
     if (first) previewRow(first);
   }
@@ -246,9 +288,18 @@
         other.classList.toggle("is-on", on);
         other.setAttribute("aria-pressed", on ? "true" : "false");
       });
-      applyFilter(chip.getAttribute("data-filter"));
+      currentFilter = chip.getAttribute("data-filter");
+      expanded = false;
+      applyView();
     });
   });
+
+  if (moreBtn) {
+    moreBtn.addEventListener("click", function () {
+      expanded = !expanded;
+      applyView();
+    });
+  }
 
   var lightbox = document.getElementById("lightbox");
   if (lightbox) {
@@ -293,7 +344,7 @@
     });
   }
 
-  if (rows.length) previewRow(visibleRows()[0]);
+  if (rows.length) applyView();
 
   /* ---------- copy email ---------- */
   var copyBtn = document.querySelector(".copy-btn");
