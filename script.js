@@ -125,12 +125,12 @@
         var near = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 150);
 
         if (d.accent) {
-          ctx.fillStyle = "rgba(229, 139, 95, " + (0.34 + near * 0.5).toFixed(3) + ")";
+          ctx.fillStyle = "rgba(229, 139, 95, " + (0.42 + near * 0.5).toFixed(3) + ")";
           ctx.beginPath();
           ctx.arc(x, y, 1.5 + near * 1.2, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          ctx.fillStyle = "rgba(245, 242, 236, " + (0.11 + near * 0.4).toFixed(3) + ")";
+          ctx.fillStyle = "rgba(245, 242, 236, " + (0.13 + near * 0.4).toFixed(3) + ")";
           ctx.fillRect(x - 0.6, y - 0.6, 1.2, 1.2);
         }
       }
@@ -190,21 +190,63 @@
     });
   }
 
-  /* ---------- certificates: filter + lightbox ---------- */
+  /* ---------- certificates: filter, preview, lightbox ---------- */
+  var rows = Array.prototype.slice.call(document.querySelectorAll(".cert-row"));
+  var rowBtn = function (row) { return row.querySelector(".cert-row-btn"); };
+  rows.forEach(function (row, i) { row.style.setProperty("--ri", i % 14); });
+
+  var preview = document.querySelector(".cert-preview");
+  var cpFrame = preview ? preview.querySelector(".cp-frame") : null;
+  var cpImg = preview ? preview.querySelector(".cp-img") : null;
+  var cpCap = preview ? preview.querySelector(".cp-cap") : null;
+  var activeRow = null;
+  var wideScreen = window.matchMedia("(min-width: 1080px)");
+
+  function previewRow(row) {
+    if (!row || !cpImg || !wideScreen.matches) return;
+    if (row === activeRow) return;
+    var btn = rowBtn(row);
+    if (activeRow) activeRow.classList.remove("is-active");
+    activeRow = row;
+    row.classList.add("is-active");
+    cpFrame.classList.add("is-loading");
+    var img = new Image();
+    img.onload = function () {
+      cpImg.src = img.src;
+      cpImg.alt = btn.getAttribute("aria-label");
+      cpCap.textContent = btn.getAttribute("data-sub");
+      cpFrame.classList.remove("is-loading");
+    };
+    img.src = btn.getAttribute("data-full");
+  }
+
+  rows.forEach(function (row) {
+    row.addEventListener("pointerenter", function () { previewRow(row); });
+    rowBtn(row).addEventListener("focus", function () { previewRow(row); });
+  });
+
   var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-filter]"));
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".cert-card"));
+
+  function visibleRows() {
+    return rows.filter(function (row) { return !row.hidden; });
+  }
+
+  function applyFilter(filter) {
+    rows.forEach(function (row) {
+      row.hidden = !(filter === "all" || row.getAttribute("data-cat") === filter);
+    });
+    var first = visibleRows()[0];
+    if (first) previewRow(first);
+  }
 
   chips.forEach(function (chip) {
     chip.addEventListener("click", function () {
-      var filter = chip.getAttribute("data-filter");
       chips.forEach(function (other) {
         var on = other === chip;
         other.classList.toggle("is-on", on);
         other.setAttribute("aria-pressed", on ? "true" : "false");
       });
-      cards.forEach(function (card) {
-        card.hidden = !(filter === "all" || card.getAttribute("data-cat") === filter);
-      });
+      applyFilter(chip.getAttribute("data-filter"));
     });
   });
 
@@ -221,15 +263,15 @@
       at = (i + list.length) % list.length;
       var btn = list[at];
       lbImg.src = btn.getAttribute("data-full");
-      lbImg.alt = btn.querySelector("img").alt;
+      lbImg.alt = btn.getAttribute("aria-label");
       lbCap.textContent = btn.getAttribute("data-sub");
       lbCount.textContent = (at + 1) + " / " + list.length;
     }
 
-    document.querySelectorAll(".cert-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        list = Array.prototype.slice.call(document.querySelectorAll(".cert-card:not([hidden]) .cert-btn"));
-        show(list.indexOf(btn));
+    rows.forEach(function (row) {
+      rowBtn(row).addEventListener("click", function () {
+        list = visibleRows().map(rowBtn);
+        show(list.indexOf(rowBtn(row)));
         if (typeof lightbox.showModal === "function") lightbox.showModal();
         else lightbox.setAttribute("open", "");
       });
@@ -250,6 +292,8 @@
       if (event.key === "ArrowLeft") { event.preventDefault(); show(at - 1); }
     });
   }
+
+  if (rows.length) previewRow(visibleRows()[0]);
 
   /* ---------- copy email ---------- */
   var copyBtn = document.querySelector(".copy-btn");
@@ -297,6 +341,105 @@
       clock.textContent = "Egypt";
     }
   }
+
+  /* ---------- motion layer: headings, cursor, tilt, parallax ---------- */
+  (function motion() {
+    if (reduceMotion) return;
+
+    // section headings reveal word by word
+    var heads = document.querySelectorAll(".section-head h2, .contact h2");
+    var splits = [];
+    heads.forEach(function (h) {
+      var words = h.textContent.trim().split(/\s+/);
+      var frag = document.createDocumentFragment();
+      words.forEach(function (word, i) {
+        var outer = document.createElement("span");
+        outer.className = "w";
+        var inner = document.createElement("span");
+        inner.style.setProperty("--wd", i);
+        inner.textContent = word;
+        outer.appendChild(inner);
+        frag.appendChild(outer);
+        frag.appendChild(document.createTextNode(" "));
+      });
+      h.textContent = "";
+      h.appendChild(frag);
+      h.classList.add("split");
+      splits.push(h);
+    });
+
+    if ("IntersectionObserver" in window) {
+      var headObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            headObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25, rootMargin: "0px 0px -8% 0px" });
+      splits.forEach(function (h) { headObserver.observe(h); });
+    } else {
+      splits.forEach(function (h) { h.classList.add("is-visible"); });
+    }
+
+    if (!finePointer) return;
+
+    // pointer ring
+    var ring = document.createElement("div");
+    ring.className = "cursor";
+    ring.setAttribute("aria-hidden", "true");
+    document.body.appendChild(ring);
+    var cx = 0, cy = 0, tx = 0, ty = 0, shown = false;
+    window.addEventListener("pointermove", function (event) {
+      tx = event.clientX; ty = event.clientY;
+      if (!shown) { shown = true; ring.classList.add("is-on"); }
+    }, { passive: true });
+    document.addEventListener("pointerover", function (event) {
+      ring.classList.toggle("is-hot", !!event.target.closest("a, button, .cert-row"));
+    });
+    (function ringLoop() {
+      cx += (tx - cx) * 0.16;
+      cy += (ty - cy) * 0.16;
+      ring.style.transform = "translate(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px)";
+      window.requestAnimationFrame(ringLoop);
+    })();
+
+    // tilt on the project cards and the certificate preview
+    document.querySelectorAll(".work-card, .cp-frame").forEach(function (el) {
+      el.classList.add("tilt");
+      el.addEventListener("pointermove", function (event) {
+        var r = el.getBoundingClientRect();
+        var px = (event.clientX - r.left) / r.width - 0.5;
+        var py = (event.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty("--ry", (px * 5.5).toFixed(2) + "deg");
+        el.style.setProperty("--rx", (-py * 4.5).toFixed(2) + "deg");
+      });
+      el.addEventListener("pointerleave", function () {
+        el.style.setProperty("--ry", "0deg");
+        el.style.setProperty("--rx", "0deg");
+      });
+    });
+
+    // parallax on the hero
+    var heroTop = document.querySelector(".hero-top");
+    var portrait = document.querySelector(".hero-portrait");
+    var ticking = false;
+    function parallax() {
+      var y = window.scrollY || window.pageYOffset;
+      if (y < 1100) {
+        if (portrait) portrait.style.transform = "translate3d(0," + (y * 0.075).toFixed(1) + "px,0)";
+        if (heroTop) {
+          heroTop.style.transform = "translate3d(0," + (y * 0.05).toFixed(1) + "px,0)";
+          heroTop.style.opacity = Math.max(0, 1 - y / 780).toFixed(3);
+        }
+      }
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(parallax); }
+    }, { passive: true });
+    parallax();
+  })();
 
   /* ---------- active nav + rail ---------- */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
