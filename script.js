@@ -91,6 +91,53 @@
     counters.forEach(animateCounter);
   }
 
+  /* ---------- certificates: filter + lightbox ---------- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-filter]"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".cert-card"));
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var filter = chip.getAttribute("data-filter");
+      chips.forEach(function (other) {
+        var on = other === chip;
+        other.classList.toggle("is-on", on);
+        other.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      cards.forEach(function (card) {
+        card.hidden = !(filter === "all" || card.getAttribute("data-cat") === filter);
+      });
+    });
+  });
+
+  var lightbox = document.getElementById("lightbox");
+  if (lightbox) {
+    var lbImg = lightbox.querySelector(".lightbox-img");
+    var lbCap = lightbox.querySelector(".lightbox-cap");
+    var lbInner = lightbox.querySelector(".lightbox-inner");
+
+    document.querySelectorAll(".cert-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        lbImg.src = btn.getAttribute("data-full");
+        lbImg.alt = btn.querySelector("img").alt;
+        lbCap.textContent = btn.getAttribute("data-sub");
+        if (typeof lightbox.showModal === "function") lightbox.showModal();
+        else lightbox.setAttribute("open", "");
+      });
+    });
+
+    function closeLightbox() {
+      if (typeof lightbox.close === "function") lightbox.close();
+      else lightbox.removeAttribute("open");
+    }
+
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox || event.target === lbInner ||
+          event.target.hasAttribute("data-close")) {
+        closeLightbox();
+      }
+    });
+  }
+
   /* ---------- active nav link ---------- */
   var navLinks = Array.prototype.slice.call(
     document.querySelectorAll('.nav a[href^="#"]')
