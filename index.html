@@ -38,6 +38,7 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+<div class="grain" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -64,6 +65,7 @@
 <main id="main">
   <section class="hero" id="top">
     <div class="hero-bg" aria-hidden="true"></div>
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero-inner">
       <div class="hero-top">
@@ -72,8 +74,8 @@
           <span>Computer Science &amp; Artificial Intelligence<span class="sep">&nbsp;/&nbsp;</span>Third year<span class="sep">&nbsp;/&nbsp;</span>Egypt</span>
         </p>
         <h1 class="hero-title">
-          <span class="hero-anim" style="--d:.12s">Mohamed</span>
-          <span class="hero-anim" style="--d:.2s">Nady</span>
+          <span class="hero-line"><span class="hero-word" style="--d:.1s">Mohamed</span></span>
+          <span class="hero-line hero-line-2"><span class="hero-word" style="--d:.24s"><em>Nady</em><svg class="hero-swash" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M2 10 C 62 3, 156 2, 298 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
         </h1>
         <p class="hero-role hero-anim" style="--d:.3s">Data analysis, machine learning, and the write-up.</p>
         <p class="hero-lede hero-anim" style="--d:.38s">
@@ -81,7 +83,11 @@
           exploration, models compared under cross-validation, and a report that
           says where the model fails, not only where it wins.
         </p>
-        <div class="hero-cta hero-anim" style="--d:.46s">
+        <p class="hero-now hero-anim" style="--d:.44s">
+          <span class="hero-now-k">Now</span>
+          <span class="hero-now-v">PySpark, Power BI and Tableau</span>
+        </p>
+        <div class="hero-cta hero-anim" style="--d:.48s">
           <a class="btn btn-primary" href="#work">
             See the work
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -90,11 +96,23 @@
         </div>
       </div>
 
-      <figure class="hero-portrait hero-anim" style="--d:.52s">
-        <picture>
-          <source srcset="portrait.webp" type="image/webp" />
-          <img src="portrait.jpg" width="640" height="800" alt="Mohamed Nady seated at a desk, facing the camera." decoding="async" fetchpriority="high" />
-        </picture>
+      <figure class="hero-portrait hero-anim" style="--d:.54s">
+        <div class="portrait-frame">
+          <picture>
+            <source srcset="portrait.webp" type="image/webp" />
+            <img src="portrait.jpg" width="640" height="800" alt="Mohamed Nady seated at a desk, facing the camera." decoding="async" fetchpriority="high" />
+          </picture>
+          <span class="portrait-scan" aria-hidden="true"></span>
+          <span class="portrait-corner c1" aria-hidden="true"></span>
+          <span class="portrait-corner c2" aria-hidden="true"></span>
+          <span class="portrait-corner c3" aria-hidden="true"></span>
+          <span class="portrait-corner c4" aria-hidden="true"></span>
+        </div>
+        <figcaption class="portrait-cap">
+          <span>Third year</span>
+          <span>CS &amp; AI</span>
+          <span>Egypt</span>
+        </figcaption>
       </figure>
       </div>
 
@@ -123,6 +141,24 @@
     </div>
   </section>
 
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+        <span class="ticker-item">Python</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">pandas</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">scikit-learn</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">PySpark</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">Spark SQL</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">T-SQL</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">SQL Server</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">Power BI</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">Tableau</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">Excel</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">Power Query</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">Matplotlib</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">Git</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+    </div>
+  </div>
+
   <section class="section" id="work">
     <div class="wrap">
       <header class="section-head reveal">
@@ -131,8 +167,10 @@
         <p class="section-lede">Every repository below ends in a written report, because a number without its method is just a guess.</p>
       </header>
 
-      <div class="work-grid">
-        <article class="card reveal" style="--i:0">
+      <div class="work-stack">
+        <article class="work-card reveal" style="--i:0; --s:0">
+          <span class="wc-ghost" aria-hidden="true">01</span>
+          <div class="wc-text">
           <div class="card-head">
             <p class="card-cat">Machine learning</p>
             <span class="card-index" aria-hidden="true">01</span>
@@ -156,9 +194,32 @@
             Repository
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
+          </div>
+          <div class="wc-viz" aria-hidden="true">
+            <svg class="viz" viewBox="0 0 230 160" role="presentation" focusable="false">
+            <defs><linearGradient id="rocFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/>
+              <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
+            </linearGradient></defs>
+            <g class="viz-grid" stroke="currentColor" stroke-width=".6" opacity=".22" fill="none">
+              <path d="M30 14V128M30 128H214"/>
+              <path d="M30 42H214M30 70H214M30 99H214" stroke-dasharray="2 7"/>
+              <path d="M68 14V128M106 14V128M144 14V128M182 14V128" stroke-dasharray="2 7"/>
+            </g>
+            <path d="M30 128 214 14" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity=".38" fill="none"/>
+            <path class="viz-fill" d="M30 128 C 74 128 84 112 100 86 C 120 54 156 24 214 14 L214 128 Z" fill="url(#rocFill)"/>
+            <path class="draw" pathLength="1" d="M30 128 C 74 128 84 112 100 86 C 120 54 156 24 214 14" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="100" cy="86" r="4.6" fill="var(--accent)"/>
+            <circle cx="100" cy="86" r="9" fill="none" stroke="var(--accent)" stroke-width="1" opacity=".45"/>
+            <text x="112" y="76" class="viz-txt">0.841</text>
+            <text x="30" y="150" class="viz-txt viz-txt-dim">ROC &#183; test set</text>
+          </svg>
+          </div>
         </article>
 
-        <article class="card reveal" style="--i:1">
+        <article class="work-card reveal" style="--i:1; --s:1">
+          <span class="wc-ghost" aria-hidden="true">02</span>
+          <div class="wc-text">
           <div class="card-head">
             <p class="card-cat">Big data</p>
             <span class="card-index" aria-hidden="true">02</span>
@@ -182,9 +243,30 @@
             Repository
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
+          </div>
+          <div class="wc-viz" aria-hidden="true">
+            <svg class="viz" viewBox="0 0 230 160" role="presentation" focusable="false">
+            <g class="viz-grid" stroke="currentColor" stroke-width=".6" opacity=".22" fill="none">
+              <path d="M24 14V132M24 132H216"/>
+              <path d="M24 44H216M24 74H216M24 103H216" stroke-dasharray="2 7"/>
+            </g>
+            <g fill="var(--accent)" opacity=".55">
+              <circle cx="52" cy="118" r="2.6"/><circle cx="70" cy="112" r="2.6"/><circle cx="66" cy="98" r="2.6"/>
+              <circle cx="92" cy="104" r="2.6"/><circle cx="88" cy="86" r="2.6"/><circle cx="110" cy="92" r="2.6"/>
+              <circle cx="104" cy="70" r="2.6"/><circle cx="130" cy="76" r="2.6"/><circle cx="126" cy="58" r="2.6"/>
+              <circle cx="150" cy="62" r="2.6"/><circle cx="148" cy="44" r="2.6"/><circle cx="172" cy="48" r="2.6"/>
+              <circle cx="166" cy="30" r="2.6"/><circle cx="192" cy="36" r="2.6"/><circle cx="120" cy="112" r="2.6"/>
+              <circle cx="86" cy="120" r="2.6"/><circle cx="142" cy="92" r="2.6"/><circle cx="186" cy="22" r="2.6"/>
+            </g>
+            <path class="draw" pathLength="1" d="M24 128 L216 20" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+            <text x="24" y="150" class="viz-txt viz-txt-dim">R&#178; 0.9766 &#183; 9,644 rows</text>
+          </svg>
+          </div>
         </article>
 
-        <article class="card reveal" style="--i:2">
+        <article class="work-card reveal" style="--i:2; --s:2">
+          <span class="wc-ghost" aria-hidden="true">03</span>
+          <div class="wc-text">
           <div class="card-head">
             <p class="card-cat">Databases</p>
             <span class="card-index" aria-hidden="true">03</span>
@@ -208,9 +290,32 @@
             Repository
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
+          </div>
+          <div class="wc-viz" aria-hidden="true">
+            <svg class="viz" viewBox="0 0 230 160" role="presentation" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="1" opacity=".4">
+              <path d="M92 62 H124 M92 70 H124 M92 78 H124 M92 86 H124 M92 94 H124"/>
+              <path d="M124 62 H156 M124 70 H156 M124 78 H156 M124 86 H156 M124 94 H156"/>
+              <path d="M92 24 H156 M92 32 H156"/>
+            </g>
+            <g class="viz-box" stroke="var(--accent)" stroke-width="1.6" fill="rgba(229,139,95,.06)">
+              <rect x="18" y="18" width="68" height="34" rx="4"/>
+              <rect x="18" y="60" width="68" height="40" rx="4"/>
+              <rect x="162" y="42" width="52" height="34" rx="4"/>
+            </g>
+            <g class="viz-txt">
+              <text x="26" y="34">orders</text><text x="26" y="76">order_lines</text><text x="170" y="58">stock</text>
+            </g>
+            <path class="draw" pathLength="1" d="M86 35 H124 V79 H162" stroke="var(--accent)" stroke-width="1.6" fill="none" stroke-dasharray="1" opacity=".9"/>
+            <text x="18" y="132" class="viz-txt viz-txt-dim">10 tables &#183; 9 views &#183; 12 procs</text>
+            <text x="18" y="148" class="viz-txt viz-txt-dim">60+ queries</text>
+          </svg>
+          </div>
         </article>
 
-        <article class="card reveal" style="--i:3">
+        <article class="work-card reveal" style="--i:3; --s:3">
+          <span class="wc-ghost" aria-hidden="true">04</span>
+          <div class="wc-text">
           <div class="card-head">
             <p class="card-cat">Algorithms</p>
             <span class="card-index" aria-hidden="true">04</span>
@@ -233,6 +338,30 @@
             Repository
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
+          </div>
+          <div class="wc-viz" aria-hidden="true">
+            <svg class="viz" viewBox="0 0 230 160" role="presentation" focusable="false">
+            <g class="viz-box" stroke="currentColor" stroke-width="1.6" fill="none" opacity=".55">
+              <path d="M30 34 h34 v76 h-34 z"/>
+              <path d="M96 48 h34 v62 h-34 z"/>
+              <path d="M162 62 h34 v48 h-34 z"/>
+            </g>
+            <g fill="var(--accent)" opacity=".75">
+              <rect x="31" y="82" width="32" height="27"/>
+              <rect x="97" y="80" width="32" height="29"/>
+              <rect x="163" y="86" width="32" height="23"/>
+            </g>
+            <g stroke="var(--accent)" stroke-width="1.8" fill="none" stroke-linecap="round">
+              <path class="draw" pathLength="1" d="M66 58 C 78 44, 84 40, 94 40" marker-end=""/>
+              <path class="draw" pathLength="1" d="M132 66 C 146 56, 150 54, 160 54"/>
+            </g>
+            <g class="viz-txt viz-txt-dim">
+              <text x="34" y="126">3L</text><text x="100" y="126">5L</text><text x="166" y="126">2L</text>
+              <text x="30" y="26">BFS</text><text x="96" y="40">IDS</text><text x="162" y="54">UCS</text>
+            </g>
+            <text x="30" y="148" class="viz-txt viz-txt-dim">expanded nodes &#183; cost</text>
+          </svg>
+          </div>
         </article>
       </div>
 
@@ -308,6 +437,14 @@
         </div>
       </div>
     </div>
+
+      <ol class="process reveal">
+        <li class="process-step"><span class="process-n">01</span><span class="process-t">Raw export</span><span class="process-d">The messy file, as it arrives.</span></li>
+        <li class="process-step"><span class="process-n">02</span><span class="process-t">Clean &amp; check</span><span class="process-d">Types, duplicates, missing values, outliers.</span></li>
+        <li class="process-step"><span class="process-n">03</span><span class="process-t">Explore</span><span class="process-d">Distributions, relationships, the first charts.</span></li>
+        <li class="process-step"><span class="process-n">04</span><span class="process-t">Compare models</span><span class="process-d">Cross-validated, with the metric that fits the question.</span></li>
+        <li class="process-step"><span class="process-n">05</span><span class="process-t">Write it up</span><span class="process-d">What the result does and does not support.</span></li>
+      </ol>
   </section>
 
   <section class="section" id="certificates">
@@ -330,7 +467,7 @@
       <ul class="cert-grid">
         <li class="cert-card" data-cat="data">
           <button type="button" class="cert-btn" data-full="certs/tableau.jpg" data-sub="Mazen Analytics · Data Analysis Diploma 5 · Nov 2026" aria-label="View Tableau certificate full size">
-            <span class="cert-thumb"><img src="certs/tableau.jpg" alt="Certificate: Tableau — Mazen Analytics · Data Analysis Diploma 5, Nov 2026" loading="lazy" decoding="async" width="1400" height="990"></span>
+            <span class="cert-thumb"><img src="certs/tableau.jpg" alt="Certificate: Tableau — Mazen Analytics · Data Analysis Diploma 5, Nov 2026" loading="lazy" decoding="async" width="1400" height="990"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Tableau</span>
               <span class="cert-issuer">Mazen Analytics &middot; Data Analysis Diploma 5</span>
@@ -340,7 +477,7 @@
         </li>
         <li class="cert-card" data-cat="data">
           <button type="button" class="cert-btn" data-full="certs/excel-for-data-analysis.jpg" data-sub="Mazen Analytics · Data Analysis Diploma 5 · Sep 2026" aria-label="View Excel for Data Analysis certificate full size">
-            <span class="cert-thumb"><img src="certs/excel-for-data-analysis.jpg" alt="Certificate: Excel for Data Analysis — Mazen Analytics · Data Analysis Diploma 5, Sep 2026" loading="lazy" decoding="async" width="1400" height="990"></span>
+            <span class="cert-thumb"><img src="certs/excel-for-data-analysis.jpg" alt="Certificate: Excel for Data Analysis — Mazen Analytics · Data Analysis Diploma 5, Sep 2026" loading="lazy" decoding="async" width="1400" height="990"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Excel for Data Analysis</span>
               <span class="cert-issuer">Mazen Analytics &middot; Data Analysis Diploma 5</span>
@@ -350,7 +487,7 @@
         </li>
         <li class="cert-card" data-cat="data">
           <button type="button" class="cert-btn" data-full="certs/statistics.jpg" data-sub="Mazen Analytics · Data Analysis Diploma 5 · Sep 2026" aria-label="View Statistics certificate full size">
-            <span class="cert-thumb"><img src="certs/statistics.jpg" alt="Certificate: Statistics — Mazen Analytics · Data Analysis Diploma 5, Sep 2026" loading="lazy" decoding="async" width="1400" height="990"></span>
+            <span class="cert-thumb"><img src="certs/statistics.jpg" alt="Certificate: Statistics — Mazen Analytics · Data Analysis Diploma 5, Sep 2026" loading="lazy" decoding="async" width="1400" height="990"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Statistics</span>
               <span class="cert-issuer">Mazen Analytics &middot; Data Analysis Diploma 5</span>
@@ -360,7 +497,7 @@
         </li>
         <li class="cert-card" data-cat="data">
           <button type="button" class="cert-btn" data-full="certs/business-basics.jpg" data-sub="Mazen Analytics · Data Analysis Diploma 5 · Sep 2026" aria-label="View Business Basics certificate full size">
-            <span class="cert-thumb"><img src="certs/business-basics.jpg" alt="Certificate: Business Basics — Mazen Analytics · Data Analysis Diploma 5, Sep 2026" loading="lazy" decoding="async" width="1400" height="990"></span>
+            <span class="cert-thumb"><img src="certs/business-basics.jpg" alt="Certificate: Business Basics — Mazen Analytics · Data Analysis Diploma 5, Sep 2026" loading="lazy" decoding="async" width="1400" height="990"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Business Basics</span>
               <span class="cert-issuer">Mazen Analytics &middot; Data Analysis Diploma 5</span>
@@ -370,7 +507,7 @@
         </li>
         <li class="cert-card" data-cat="data">
           <button type="button" class="cert-btn" data-full="certs/excel-with-copilot-ai-driven-data-analysis.jpg" data-sub="LinkedIn Learning · Sep 2026" aria-label="View Excel with Copilot: AI-Driven Data Analysis certificate full size">
-            <span class="cert-thumb"><img src="certs/excel-with-copilot-ai-driven-data-analysis.jpg" alt="Certificate: Excel with Copilot: AI-Driven Data Analysis — LinkedIn Learning, Sep 2026" loading="lazy" decoding="async" width="985" height="764"></span>
+            <span class="cert-thumb"><img src="certs/excel-with-copilot-ai-driven-data-analysis.jpg" alt="Certificate: Excel with Copilot: AI-Driven Data Analysis — LinkedIn Learning, Sep 2026" loading="lazy" decoding="async" width="985" height="764"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Excel with Copilot: AI-Driven Data Analysis</span>
               <span class="cert-issuer">LinkedIn Learning</span>
@@ -380,7 +517,7 @@
         </li>
         <li class="cert-card" data-cat="data">
           <button type="button" class="cert-btn" data-full="certs/sql-server-database.jpg" data-sub="M3aarf · Aug 2026" aria-label="View SQL Server database certificate full size">
-            <span class="cert-thumb"><img src="certs/sql-server-database.jpg" alt="Certificate: SQL Server database — M3aarf, Aug 2026" loading="lazy" decoding="async" width="991" height="1400"></span>
+            <span class="cert-thumb"><img src="certs/sql-server-database.jpg" alt="Certificate: SQL Server database — M3aarf, Aug 2026" loading="lazy" decoding="async" width="991" height="1400"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">SQL Server database</span>
               <span class="cert-issuer">M3aarf</span>
@@ -390,7 +527,7 @@
         </li>
         <li class="cert-card" data-cat="ai">
           <button type="button" class="cert-btn" data-full="certs/internet-of-things-technology-and-applications.jpg" data-sub="Huawei ICT Academy · Dec 2026" aria-label="View Internet of Things Technology and Applications certificate full size">
-            <span class="cert-thumb"><img src="certs/internet-of-things-technology-and-applications.jpg" alt="Certificate: Internet of Things Technology and Applications — Huawei ICT Academy, Dec 2026" loading="lazy" decoding="async" width="990" height="1400"></span>
+            <span class="cert-thumb"><img src="certs/internet-of-things-technology-and-applications.jpg" alt="Certificate: Internet of Things Technology and Applications — Huawei ICT Academy, Dec 2026" loading="lazy" decoding="async" width="990" height="1400"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Internet of Things Technology and Applications</span>
               <span class="cert-issuer">Huawei ICT Academy</span>
@@ -400,7 +537,7 @@
         </li>
         <li class="cert-card" data-cat="ai">
           <button type="button" class="cert-btn" data-full="certs/hcia-security-v4-0.jpg" data-sub="Huawei ICT Academy · Dec 2026" aria-label="View HCIA-Security V4.0 certificate full size">
-            <span class="cert-thumb"><img src="certs/hcia-security-v4-0.jpg" alt="Certificate: HCIA-Security V4.0 — Huawei ICT Academy, Dec 2026" loading="lazy" decoding="async" width="990" height="1400"></span>
+            <span class="cert-thumb"><img src="certs/hcia-security-v4-0.jpg" alt="Certificate: HCIA-Security V4.0 — Huawei ICT Academy, Dec 2026" loading="lazy" decoding="async" width="990" height="1400"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">HCIA-Security V4.0</span>
               <span class="cert-issuer">Huawei ICT Academy</span>
@@ -410,7 +547,7 @@
         </li>
         <li class="cert-card" data-cat="ai">
           <button type="button" class="cert-btn" data-full="certs/cloud-computing-development-and-basic-concepts.jpg" data-sub="Huawei ICT Academy · Nov 2026" aria-label="View Cloud Computing: Development and Basic Concepts certificate full size">
-            <span class="cert-thumb"><img src="certs/cloud-computing-development-and-basic-concepts.jpg" alt="Certificate: Cloud Computing: Development and Basic Concepts — Huawei ICT Academy, Nov 2026" loading="lazy" decoding="async" width="990" height="1400"></span>
+            <span class="cert-thumb"><img src="certs/cloud-computing-development-and-basic-concepts.jpg" alt="Certificate: Cloud Computing: Development and Basic Concepts — Huawei ICT Academy, Nov 2026" loading="lazy" decoding="async" width="990" height="1400"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Cloud Computing: Development and Basic Concepts</span>
               <span class="cert-issuer">Huawei ICT Academy</span>
@@ -420,7 +557,7 @@
         </li>
         <li class="cert-card" data-cat="ai">
           <button type="button" class="cert-btn" data-full="certs/web-development-using-python-and-generative-ai-126-h.jpg" data-sub="Information Technology Institute (ITI) · Aug 2026" aria-label="View Web Development Using Python &amp; Generative AI (126 h) certificate full size">
-            <span class="cert-thumb"><img src="certs/web-development-using-python-and-generative-ai-126-h.jpg" alt="Certificate: Web Development Using Python & Generative AI (126 h) — Information Technology Institute (ITI), Aug 2026" loading="lazy" decoding="async" width="951" height="1400"></span>
+            <span class="cert-thumb"><img src="certs/web-development-using-python-and-generative-ai-126-h.jpg" alt="Certificate: Web Development Using Python & Generative AI (126 h) — Information Technology Institute (ITI), Aug 2026" loading="lazy" decoding="async" width="951" height="1400"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Web Development Using Python &amp; Generative AI (126 h)</span>
               <span class="cert-issuer">Information Technology Institute (ITI)</span>
@@ -430,7 +567,7 @@
         </li>
         <li class="cert-card" data-cat="ai">
           <button type="button" class="cert-btn" data-full="certs/generative-ai-summer-internship.jpg" data-sub="CIB · Jul 2026" aria-label="View Generative AI — summer internship certificate full size">
-            <span class="cert-thumb"><img src="certs/generative-ai-summer-internship.jpg" alt="Certificate: Generative AI — summer internship — CIB, Jul 2026" loading="lazy" decoding="async" width="1400" height="990"></span>
+            <span class="cert-thumb"><img src="certs/generative-ai-summer-internship.jpg" alt="Certificate: Generative AI — summer internship — CIB, Jul 2026" loading="lazy" decoding="async" width="1400" height="990"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Generative AI — summer internship</span>
               <span class="cert-issuer">CIB</span>
@@ -440,7 +577,7 @@
         </li>
         <li class="cert-card" data-cat="ai">
           <button type="button" class="cert-btn" data-full="certs/ai-literacy-empower-yourself.jpg" data-sub="MCIT · Microsoft · Fast Lane · Jun 2026" aria-label="View AI Literacy — Empower Yourself certificate full size">
-            <span class="cert-thumb"><img src="certs/ai-literacy-empower-yourself.jpg" alt="Certificate: AI Literacy — Empower Yourself — MCIT · Microsoft · Fast Lane, Jun 2026" loading="lazy" decoding="async" width="1080" height="764"></span>
+            <span class="cert-thumb"><img src="certs/ai-literacy-empower-yourself.jpg" alt="Certificate: AI Literacy — Empower Yourself — MCIT · Microsoft · Fast Lane, Jun 2026" loading="lazy" decoding="async" width="1080" height="764"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">AI Literacy — Empower Yourself</span>
               <span class="cert-issuer">MCIT &middot; Microsoft &middot; Fast Lane</span>
@@ -450,7 +587,7 @@
         </li>
         <li class="cert-card" data-cat="ai">
           <button type="button" class="cert-btn" data-full="certs/build-with-ai-workshop.jpg" data-sub="Google Developer Groups On Campus · Arab Open University" aria-label="View Build with AI workshop certificate full size">
-            <span class="cert-thumb"><img src="certs/build-with-ai-workshop.jpg" alt="Certificate: Build with AI workshop — Google Developer Groups On Campus · Arab Open University" loading="lazy" decoding="async" width="1400" height="788"></span>
+            <span class="cert-thumb"><img src="certs/build-with-ai-workshop.jpg" alt="Certificate: Build with AI workshop — Google Developer Groups On Campus · Arab Open University" loading="lazy" decoding="async" width="1400" height="788"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Build with AI workshop</span>
               <span class="cert-issuer">Google Developer Groups On Campus &middot; Arab Open University</span>
@@ -460,7 +597,7 @@
         </li>
         <li class="cert-card" data-cat="ai">
           <button type="button" class="cert-btn" data-full="certs/ai-first-steps.jpg" data-sub="ZAD for Training · Mar 2026" aria-label="View AI First Steps certificate full size">
-            <span class="cert-thumb"><img src="certs/ai-first-steps.jpg" alt="Certificate: AI First Steps — ZAD for Training, Mar 2026" loading="lazy" decoding="async" width="1400" height="990"></span>
+            <span class="cert-thumb"><img src="certs/ai-first-steps.jpg" alt="Certificate: AI First Steps — ZAD for Training, Mar 2026" loading="lazy" decoding="async" width="1400" height="990"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">AI First Steps</span>
               <span class="cert-issuer">ZAD for Training</span>
@@ -470,7 +607,7 @@
         </li>
         <li class="cert-card" data-cat="ai">
           <button type="button" class="cert-btn" data-full="certs/introduction-to-artificial-intelligence.jpg" data-sub="Edraak · Nov 2025" aria-label="View Introduction to Artificial Intelligence certificate full size">
-            <span class="cert-thumb"><img src="certs/introduction-to-artificial-intelligence.jpg" alt="Certificate: Introduction to Artificial Intelligence — Edraak, Nov 2025" loading="lazy" decoding="async" width="992" height="714"></span>
+            <span class="cert-thumb"><img src="certs/introduction-to-artificial-intelligence.jpg" alt="Certificate: Introduction to Artificial Intelligence — Edraak, Nov 2025" loading="lazy" decoding="async" width="992" height="714"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Introduction to Artificial Intelligence</span>
               <span class="cert-issuer">Edraak</span>
@@ -480,7 +617,7 @@
         </li>
         <li class="cert-card" data-cat="ai">
           <button type="button" class="cert-btn" data-full="certs/ai-for-beginners.jpg" data-sub="HP LIFE · 2025" aria-label="View AI for Beginners certificate full size">
-            <span class="cert-thumb"><img src="certs/ai-for-beginners.jpg" alt="Certificate: AI for Beginners — HP LIFE, 2025" loading="lazy" decoding="async" width="966" height="694"></span>
+            <span class="cert-thumb"><img src="certs/ai-for-beginners.jpg" alt="Certificate: AI for Beginners — HP LIFE, 2025" loading="lazy" decoding="async" width="966" height="694"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">AI for Beginners</span>
               <span class="cert-issuer">HP LIFE</span>
@@ -490,7 +627,7 @@
         </li>
         <li class="cert-card" data-cat="ai">
           <button type="button" class="cert-btn" data-full="certs/master-computer-science-diploma-65-h.jpg" data-sub="Microsoft Certified Professional · 2026" aria-label="View Master Computer Science Diploma (65 h) certificate full size">
-            <span class="cert-thumb"><img src="certs/master-computer-science-diploma-65-h.jpg" alt="Certificate: Master Computer Science Diploma (65 h) — Microsoft Certified Professional, 2026" loading="lazy" decoding="async" width="1344" height="946"></span>
+            <span class="cert-thumb"><img src="certs/master-computer-science-diploma-65-h.jpg" alt="Certificate: Master Computer Science Diploma (65 h) — Microsoft Certified Professional, 2026" loading="lazy" decoding="async" width="1344" height="946"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Master Computer Science Diploma (65 h)</span>
               <span class="cert-issuer">Microsoft Certified Professional</span>
@@ -500,7 +637,7 @@
         </li>
         <li class="cert-card" data-cat="ai">
           <button type="button" class="cert-btn" data-full="certs/introduction-to-cybersecurity.jpg" data-sub="Cisco Networking Academy · Nexus Tech Academy · Mar 2025" aria-label="View Introduction to Cybersecurity certificate full size">
-            <span class="cert-thumb"><img src="certs/introduction-to-cybersecurity.jpg" alt="Certificate: Introduction to Cybersecurity — Cisco Networking Academy · Nexus Tech Academy, Mar 2025" loading="lazy" decoding="async" width="1400" height="949"></span>
+            <span class="cert-thumb"><img src="certs/introduction-to-cybersecurity.jpg" alt="Certificate: Introduction to Cybersecurity — Cisco Networking Academy · Nexus Tech Academy, Mar 2025" loading="lazy" decoding="async" width="1400" height="949"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Introduction to Cybersecurity</span>
               <span class="cert-issuer">Cisco Networking Academy &middot; Nexus Tech Academy</span>
@@ -510,7 +647,7 @@
         </li>
         <li class="cert-card" data-cat="ai">
           <button type="button" class="cert-btn" data-full="certs/english-for-it-1.jpg" data-sub="Cisco Networking Academy · Nexus Tech Academy · Feb 2025" aria-label="View English for IT 1 certificate full size">
-            <span class="cert-thumb"><img src="certs/english-for-it-1.jpg" alt="Certificate: English for IT 1 — Cisco Networking Academy · Nexus Tech Academy, Feb 2025" loading="lazy" decoding="async" width="1400" height="949"></span>
+            <span class="cert-thumb"><img src="certs/english-for-it-1.jpg" alt="Certificate: English for IT 1 — Cisco Networking Academy · Nexus Tech Academy, Feb 2025" loading="lazy" decoding="async" width="1400" height="949"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">English for IT 1</span>
               <span class="cert-issuer">Cisco Networking Academy &middot; Nexus Tech Academy</span>
@@ -520,7 +657,7 @@
         </li>
         <li class="cert-card" data-cat="code">
           <button type="button" class="cert-btn" data-full="certs/programming-using-c-level-1.jpg" data-sub="ProgrammingAdvices · Jun 2025" aria-label="View Programming Using C++ — Level 1 certificate full size">
-            <span class="cert-thumb"><img src="certs/programming-using-c-level-1.jpg" alt="Certificate: Programming Using C++ — Level 1 — ProgrammingAdvices, Jun 2025" loading="lazy" decoding="async" width="1400" height="990"></span>
+            <span class="cert-thumb"><img src="certs/programming-using-c-level-1.jpg" alt="Certificate: Programming Using C++ — Level 1 — ProgrammingAdvices, Jun 2025" loading="lazy" decoding="async" width="1400" height="990"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Programming Using C++ — Level 1</span>
               <span class="cert-issuer">ProgrammingAdvices</span>
@@ -530,7 +667,7 @@
         </li>
         <li class="cert-card" data-cat="code">
           <button type="button" class="cert-btn" data-full="certs/algorithms-and-problem-solving-level-1.jpg" data-sub="ProgrammingAdvices · Jun 2025" aria-label="View Algorithms &amp; Problem-Solving — Level 1 certificate full size">
-            <span class="cert-thumb"><img src="certs/algorithms-and-problem-solving-level-1.jpg" alt="Certificate: Algorithms & Problem-Solving — Level 1 — ProgrammingAdvices, Jun 2025" loading="lazy" decoding="async" width="1400" height="990"></span>
+            <span class="cert-thumb"><img src="certs/algorithms-and-problem-solving-level-1.jpg" alt="Certificate: Algorithms & Problem-Solving — Level 1 — ProgrammingAdvices, Jun 2025" loading="lazy" decoding="async" width="1400" height="990"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Algorithms &amp; Problem-Solving — Level 1</span>
               <span class="cert-issuer">ProgrammingAdvices</span>
@@ -540,7 +677,7 @@
         </li>
         <li class="cert-card" data-cat="code">
           <button type="button" class="cert-btn" data-full="certs/programming-foundations-level-1.jpg" data-sub="ProgrammingAdvices · Apr 2025" aria-label="View Programming Foundations — Level 1 certificate full size">
-            <span class="cert-thumb"><img src="certs/programming-foundations-level-1.jpg" alt="Certificate: Programming Foundations — Level 1 — ProgrammingAdvices, Apr 2025" loading="lazy" decoding="async" width="1400" height="990"></span>
+            <span class="cert-thumb"><img src="certs/programming-foundations-level-1.jpg" alt="Certificate: Programming Foundations — Level 1 — ProgrammingAdvices, Apr 2025" loading="lazy" decoding="async" width="1400" height="990"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Programming Foundations — Level 1</span>
               <span class="cert-issuer">ProgrammingAdvices</span>
@@ -550,7 +687,7 @@
         </li>
         <li class="cert-card" data-cat="code">
           <button type="button" class="cert-btn" data-full="certs/algorithm-and-problem-solving-level-1.jpg" data-sub="Ali Shahin · Apr 2025" aria-label="View Algorithm and Problem Solving — Level 1 certificate full size">
-            <span class="cert-thumb"><img src="certs/algorithm-and-problem-solving-level-1.jpg" alt="Certificate: Algorithm and Problem Solving — Level 1 — Ali Shahin, Apr 2025" loading="lazy" decoding="async" width="1400" height="990"></span>
+            <span class="cert-thumb"><img src="certs/algorithm-and-problem-solving-level-1.jpg" alt="Certificate: Algorithm and Problem Solving — Level 1 — Ali Shahin, Apr 2025" loading="lazy" decoding="async" width="1400" height="990"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Algorithm and Problem Solving — Level 1</span>
               <span class="cert-issuer">Ali Shahin</span>
@@ -560,7 +697,7 @@
         </li>
         <li class="cert-card" data-cat="code">
           <button type="button" class="cert-btn" data-full="certs/java-programming-1.jpg" data-sub="Edraak · Nov 2025" aria-label="View Java Programming 1 certificate full size">
-            <span class="cert-thumb"><img src="certs/java-programming-1.jpg" alt="Certificate: Java Programming 1 — Edraak, Nov 2025" loading="lazy" decoding="async" width="1034" height="704"></span>
+            <span class="cert-thumb"><img src="certs/java-programming-1.jpg" alt="Certificate: Java Programming 1 — Edraak, Nov 2025" loading="lazy" decoding="async" width="1034" height="704"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Java Programming 1</span>
               <span class="cert-issuer">Edraak</span>
@@ -570,7 +707,7 @@
         </li>
         <li class="cert-card" data-cat="code">
           <button type="button" class="cert-btn" data-full="certs/database-fundamentals.jpg" data-sub="ITI Platform (Mahara-Tech) · Apr 2026" aria-label="View Database Fundamentals certificate full size">
-            <span class="cert-thumb"><img src="certs/database-fundamentals.jpg" alt="Certificate: Database Fundamentals — ITI Platform (Mahara-Tech), Apr 2026" loading="lazy" decoding="async" width="1400" height="990"></span>
+            <span class="cert-thumb"><img src="certs/database-fundamentals.jpg" alt="Certificate: Database Fundamentals — ITI Platform (Mahara-Tech), Apr 2026" loading="lazy" decoding="async" width="1400" height="990"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Database Fundamentals</span>
               <span class="cert-issuer">ITI Platform (Mahara-Tech)</span>
@@ -580,7 +717,7 @@
         </li>
         <li class="cert-card" data-cat="code">
           <button type="button" class="cert-btn" data-full="certs/word-processing.jpg" data-sub="Edraak · Sep 2025" aria-label="View Word Processing certificate full size">
-            <span class="cert-thumb"><img src="certs/word-processing.jpg" alt="Certificate: Word Processing — Edraak, Sep 2025" loading="lazy" decoding="async" width="997" height="700"></span>
+            <span class="cert-thumb"><img src="certs/word-processing.jpg" alt="Certificate: Word Processing — Edraak, Sep 2025" loading="lazy" decoding="async" width="997" height="700"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Word Processing</span>
               <span class="cert-issuer">Edraak</span>
@@ -590,7 +727,7 @@
         </li>
         <li class="cert-card" data-cat="code">
           <button type="button" class="cert-btn" data-full="certs/word-powerpoint-windows-10-outlook-2019.jpg" data-sub="Microsoft Egypt · Jun 2025" aria-label="View Word, PowerPoint, Windows 10, Outlook 2019 certificate full size">
-            <span class="cert-thumb"><img src="certs/word-powerpoint-windows-10-outlook-2019.jpg" alt="Certificate: Word, PowerPoint, Windows 10, Outlook 2019 — Microsoft Egypt, Jun 2025" loading="lazy" decoding="async" width="787" height="1400"></span>
+            <span class="cert-thumb"><img src="certs/word-powerpoint-windows-10-outlook-2019.jpg" alt="Certificate: Word, PowerPoint, Windows 10, Outlook 2019 — Microsoft Egypt, Jun 2025" loading="lazy" decoding="async" width="787" height="1400"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Word, PowerPoint, Windows 10, Outlook 2019</span>
               <span class="cert-issuer">Microsoft Egypt</span>
@@ -600,7 +737,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/digital-marketing-120-hour-summer-training-95.jpg" data-sub="NTI / ITIDA · Sep 2026" aria-label="View Digital Marketing — 120-hour summer training (95%) certificate full size">
-            <span class="cert-thumb"><img src="certs/digital-marketing-120-hour-summer-training-95.jpg" alt="Certificate: Digital Marketing — 120-hour summer training (95%) — NTI / ITIDA, Sep 2026" loading="lazy" decoding="async" width="1400" height="1082"></span>
+            <span class="cert-thumb"><img src="certs/digital-marketing-120-hour-summer-training-95.jpg" alt="Certificate: Digital Marketing — 120-hour summer training (95%) — NTI / ITIDA, Sep 2026" loading="lazy" decoding="async" width="1400" height="1082"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Digital Marketing — 120-hour summer training (95%)</span>
               <span class="cert-issuer">NTI / ITIDA</span>
@@ -610,7 +747,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/getting-started-as-a-freelancer-mostaql.jpg" data-sub="ITI Platform (Mahara-Tech) · Sep 2026" aria-label="View Getting Started as a Freelancer (Mostaql) certificate full size">
-            <span class="cert-thumb"><img src="certs/getting-started-as-a-freelancer-mostaql.jpg" alt="Certificate: Getting Started as a Freelancer (Mostaql) — ITI Platform (Mahara-Tech), Sep 2026" loading="lazy" decoding="async" width="1080" height="778"></span>
+            <span class="cert-thumb"><img src="certs/getting-started-as-a-freelancer-mostaql.jpg" alt="Certificate: Getting Started as a Freelancer (Mostaql) — ITI Platform (Mahara-Tech), Sep 2026" loading="lazy" decoding="async" width="1080" height="778"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Getting Started as a Freelancer (Mostaql)</span>
               <span class="cert-issuer">ITI Platform (Mahara-Tech)</span>
@@ -620,7 +757,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/getting-started-as-a-freelancer-upwork.jpg" data-sub="ITI Platform (Mahara-Tech) · Sep 2026" aria-label="View Getting Started as a Freelancer (Upwork) certificate full size">
-            <span class="cert-thumb"><img src="certs/getting-started-as-a-freelancer-upwork.jpg" alt="Certificate: Getting Started as a Freelancer (Upwork) — ITI Platform (Mahara-Tech), Sep 2026" loading="lazy" decoding="async" width="1080" height="761"></span>
+            <span class="cert-thumb"><img src="certs/getting-started-as-a-freelancer-upwork.jpg" alt="Certificate: Getting Started as a Freelancer (Upwork) — ITI Platform (Mahara-Tech), Sep 2026" loading="lazy" decoding="async" width="1080" height="761"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Getting Started as a Freelancer (Upwork)</span>
               <span class="cert-issuer">ITI Platform (Mahara-Tech)</span>
@@ -630,7 +767,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/freelancing-basics.jpg" data-sub="ITI Platform (Mahara-Tech) · Sep 2026" aria-label="View Freelancing Basics certificate full size">
-            <span class="cert-thumb"><img src="certs/freelancing-basics.jpg" alt="Certificate: Freelancing Basics — ITI Platform (Mahara-Tech), Sep 2026" loading="lazy" decoding="async" width="1080" height="764"></span>
+            <span class="cert-thumb"><img src="certs/freelancing-basics.jpg" alt="Certificate: Freelancing Basics — ITI Platform (Mahara-Tech), Sep 2026" loading="lazy" decoding="async" width="1080" height="764"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Freelancing Basics</span>
               <span class="cert-issuer">ITI Platform (Mahara-Tech)</span>
@@ -640,7 +777,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/getting-started-as-a-freelancer-khamsat.jpg" data-sub="ITI Platform (Mahara-Tech) · Sep 2026" aria-label="View Getting Started as a Freelancer (Khamsat) certificate full size">
-            <span class="cert-thumb"><img src="certs/getting-started-as-a-freelancer-khamsat.jpg" alt="Certificate: Getting Started as a Freelancer (Khamsat) — ITI Platform (Mahara-Tech), Sep 2026" loading="lazy" decoding="async" width="1080" height="763"></span>
+            <span class="cert-thumb"><img src="certs/getting-started-as-a-freelancer-khamsat.jpg" alt="Certificate: Getting Started as a Freelancer (Khamsat) — ITI Platform (Mahara-Tech), Sep 2026" loading="lazy" decoding="async" width="1080" height="763"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Getting Started as a Freelancer (Khamsat)</span>
               <span class="cert-issuer">ITI Platform (Mahara-Tech)</span>
@@ -650,7 +787,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/content-writing.jpg" data-sub="Anwar Resala, Heliopolis · Jun 2025" aria-label="View Content Writing certificate full size">
-            <span class="cert-thumb"><img src="certs/content-writing.jpg" alt="Certificate: Content Writing — Anwar Resala, Heliopolis, Jun 2025" loading="lazy" decoding="async" width="1400" height="1005"></span>
+            <span class="cert-thumb"><img src="certs/content-writing.jpg" alt="Certificate: Content Writing — Anwar Resala, Heliopolis, Jun 2025" loading="lazy" decoding="async" width="1400" height="1005"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Content Writing</span>
               <span class="cert-issuer">Anwar Resala, Heliopolis</span>
@@ -660,7 +797,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/cv-and-linkedin-optimization.jpg" data-sub="SEC Initiative · Jul 2025" aria-label="View CV &amp; LinkedIn Optimization certificate full size">
-            <span class="cert-thumb"><img src="certs/cv-and-linkedin-optimization.jpg" alt="Certificate: CV & LinkedIn Optimization — SEC Initiative, Jul 2025" loading="lazy" decoding="async" width="787" height="1400"></span>
+            <span class="cert-thumb"><img src="certs/cv-and-linkedin-optimization.jpg" alt="Certificate: CV & LinkedIn Optimization — SEC Initiative, Jul 2025" loading="lazy" decoding="async" width="787" height="1400"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">CV &amp; LinkedIn Optimization</span>
               <span class="cert-issuer">SEC Initiative</span>
@@ -670,7 +807,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/soft-skills-interviewing-leadership-time-management.jpg" data-sub="Mar 2025" aria-label="View Soft Skills: interviewing, leadership, time management certificate full size">
-            <span class="cert-thumb"><img src="certs/soft-skills-interviewing-leadership-time-management.jpg" alt="Certificate: Soft Skills: interviewing, leadership, time management, Mar 2025" loading="lazy" decoding="async" width="1400" height="990"></span>
+            <span class="cert-thumb"><img src="certs/soft-skills-interviewing-leadership-time-management.jpg" alt="Certificate: Soft Skills: interviewing, leadership, time management, Mar 2025" loading="lazy" decoding="async" width="1400" height="990"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Soft Skills: interviewing, leadership, time management</span>
               
@@ -680,7 +817,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/business-etiquette.jpg" data-sub="almentor · Dec 2025" aria-label="View Business Etiquette certificate full size">
-            <span class="cert-thumb"><img src="certs/business-etiquette.jpg" alt="Certificate: Business Etiquette — almentor, Dec 2025" loading="lazy" decoding="async" width="1280" height="900"></span>
+            <span class="cert-thumb"><img src="certs/business-etiquette.jpg" alt="Certificate: Business Etiquette — almentor, Dec 2025" loading="lazy" decoding="async" width="1280" height="900"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Business Etiquette</span>
               <span class="cert-issuer">almentor</span>
@@ -690,7 +827,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/mastering-job-interviews.jpg" data-sub="almentor · Dec 2025" aria-label="View Mastering Job Interviews certificate full size">
-            <span class="cert-thumb"><img src="certs/mastering-job-interviews.jpg" alt="Certificate: Mastering Job Interviews — almentor, Dec 2025" loading="lazy" decoding="async" width="1280" height="900"></span>
+            <span class="cert-thumb"><img src="certs/mastering-job-interviews.jpg" alt="Certificate: Mastering Job Interviews — almentor, Dec 2025" loading="lazy" decoding="async" width="1280" height="900"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Mastering Job Interviews</span>
               <span class="cert-issuer">almentor</span>
@@ -700,7 +837,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/effective-communication-skills.jpg" data-sub="almentor · Dec 2025" aria-label="View Effective Communication Skills certificate full size">
-            <span class="cert-thumb"><img src="certs/effective-communication-skills.jpg" alt="Certificate: Effective Communication Skills — almentor, Dec 2025" loading="lazy" decoding="async" width="1280" height="900"></span>
+            <span class="cert-thumb"><img src="certs/effective-communication-skills.jpg" alt="Certificate: Effective Communication Skills — almentor, Dec 2025" loading="lazy" decoding="async" width="1280" height="900"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Effective Communication Skills</span>
               <span class="cert-issuer">almentor</span>
@@ -710,7 +847,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/persuasion-and-influencing-skills.jpg" data-sub="almentor · Dec 2025" aria-label="View Persuasion and Influencing Skills certificate full size">
-            <span class="cert-thumb"><img src="certs/persuasion-and-influencing-skills.jpg" alt="Certificate: Persuasion and Influencing Skills — almentor, Dec 2025" loading="lazy" decoding="async" width="1280" height="900"></span>
+            <span class="cert-thumb"><img src="certs/persuasion-and-influencing-skills.jpg" alt="Certificate: Persuasion and Influencing Skills — almentor, Dec 2025" loading="lazy" decoding="async" width="1280" height="900"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Persuasion and Influencing Skills</span>
               <span class="cert-issuer">almentor</span>
@@ -720,7 +857,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/business-etiquette-and-body-language.jpg" data-sub="almentor · Dec 2025" aria-label="View Business Etiquette and Body Language certificate full size">
-            <span class="cert-thumb"><img src="certs/business-etiquette-and-body-language.jpg" alt="Certificate: Business Etiquette and Body Language — almentor, Dec 2025" loading="lazy" decoding="async" width="1280" height="900"></span>
+            <span class="cert-thumb"><img src="certs/business-etiquette-and-body-language.jpg" alt="Certificate: Business Etiquette and Body Language — almentor, Dec 2025" loading="lazy" decoding="async" width="1280" height="900"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Business Etiquette and Body Language</span>
               <span class="cert-issuer">almentor</span>
@@ -730,7 +867,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/university-readiness-skills-8-h.jpg" data-sub="Misk Skills · 2024" aria-label="View University Readiness Skills (8 h) certificate full size">
-            <span class="cert-thumb"><img src="certs/university-readiness-skills-8-h.jpg" alt="Certificate: University Readiness Skills (8 h) — Misk Skills, 2024" loading="lazy" decoding="async" width="972" height="704"></span>
+            <span class="cert-thumb"><img src="certs/university-readiness-skills-8-h.jpg" alt="Certificate: University Readiness Skills (8 h) — Misk Skills, 2024" loading="lazy" decoding="async" width="972" height="704"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">University Readiness Skills (8 h)</span>
               <span class="cert-issuer">Misk Skills</span>
@@ -740,7 +877,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/how-to-be-hr-round-72.jpg" data-sub="Omnia Ashraf · Mar 2025" aria-label="View How to Be HR — Round 72 certificate full size">
-            <span class="cert-thumb"><img src="certs/how-to-be-hr-round-72.jpg" alt="Certificate: How to Be HR — Round 72 — Omnia Ashraf, Mar 2025" loading="lazy" decoding="async" width="1400" height="999"></span>
+            <span class="cert-thumb"><img src="certs/how-to-be-hr-round-72.jpg" alt="Certificate: How to Be HR — Round 72 — Omnia Ashraf, Mar 2025" loading="lazy" decoding="async" width="1400" height="999"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">How to Be HR — Round 72</span>
               <span class="cert-issuer">Omnia Ashraf</span>
@@ -750,7 +887,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/occupational-safety-and-health-osha-80-h.jpg" data-sub="ZAD Academy · Egyptian Volunteer Bank · Sep 2025" aria-label="View Occupational Safety and Health (OSHA, 80 h) certificate full size">
-            <span class="cert-thumb"><img src="certs/occupational-safety-and-health-osha-80-h.jpg" alt="Certificate: Occupational Safety and Health (OSHA, 80 h) — ZAD Academy · Egyptian Volunteer Bank, Sep 2025" loading="lazy" decoding="async" width="1080" height="812"></span>
+            <span class="cert-thumb"><img src="certs/occupational-safety-and-health-osha-80-h.jpg" alt="Certificate: Occupational Safety and Health (OSHA, 80 h) — ZAD Academy · Egyptian Volunteer Bank, Sep 2025" loading="lazy" decoding="async" width="1080" height="812"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Occupational Safety and Health (OSHA, 80 h)</span>
               <span class="cert-issuer">ZAD Academy &middot; Egyptian Volunteer Bank</span>
@@ -760,7 +897,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/financial-inclusion-and-banking-operations.jpg" data-sub="Banque Misr · Egyptian Banking System Model" aria-label="View Financial inclusion &amp; banking operations certificate full size">
-            <span class="cert-thumb"><img src="certs/financial-inclusion-and-banking-operations.jpg" alt="Certificate: Financial inclusion & banking operations — Banque Misr · Egyptian Banking System Model" loading="lazy" decoding="async" width="787" height="1400"></span>
+            <span class="cert-thumb"><img src="certs/financial-inclusion-and-banking-operations.jpg" alt="Certificate: Financial inclusion & banking operations — Banque Misr · Egyptian Banking System Model" loading="lazy" decoding="async" width="787" height="1400"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Financial inclusion &amp; banking operations</span>
               <span class="cert-issuer">Banque Misr &middot; Egyptian Banking System Model</span>
@@ -770,7 +907,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/youth-and-atheism-conference-participation.jpg" data-sub="Ministry of Youth and Sports · Dec 2025" aria-label="View Youth and atheism conference — participation certificate full size">
-            <span class="cert-thumb"><img src="certs/youth-and-atheism-conference-participation.jpg" alt="Certificate: Youth and atheism conference — participation — Ministry of Youth and Sports, Dec 2025" loading="lazy" decoding="async" width="1280" height="904"></span>
+            <span class="cert-thumb"><img src="certs/youth-and-atheism-conference-participation.jpg" alt="Certificate: Youth and atheism conference — participation — Ministry of Youth and Sports, Dec 2025" loading="lazy" decoding="async" width="1280" height="904"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Youth and atheism conference — participation</span>
               <span class="cert-issuer">Ministry of Youth and Sports</span>
@@ -780,7 +917,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/human-resources-from-the-legal-side.jpg" data-sub="Arab Law Council · Aug 2025" aria-label="View Human Resources from the legal side certificate full size">
-            <span class="cert-thumb"><img src="certs/human-resources-from-the-legal-side.jpg" alt="Certificate: Human Resources from the legal side — Arab Law Council, Aug 2025" loading="lazy" decoding="async" width="952" height="639"></span>
+            <span class="cert-thumb"><img src="certs/human-resources-from-the-legal-side.jpg" alt="Certificate: Human Resources from the legal side — Arab Law Council, Aug 2025" loading="lazy" decoding="async" width="952" height="639"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Human Resources from the legal side</span>
               <span class="cert-issuer">Arab Law Council</span>
@@ -790,7 +927,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/cyber-blackmail-course.jpg" data-sub="Arab Law Council · 2025" aria-label="View Cyber Blackmail course certificate full size">
-            <span class="cert-thumb"><img src="certs/cyber-blackmail-course.jpg" alt="Certificate: Cyber Blackmail course — Arab Law Council, 2025" loading="lazy" decoding="async" width="1400" height="989"></span>
+            <span class="cert-thumb"><img src="certs/cyber-blackmail-course.jpg" alt="Certificate: Cyber Blackmail course — Arab Law Council, 2025" loading="lazy" decoding="async" width="1400" height="989"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Cyber Blackmail course</span>
               <span class="cert-issuer">Arab Law Council</span>
@@ -800,7 +937,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/international-commercial-arbitration.jpg" data-sub="Arab Law Council · 2025" aria-label="View International Commercial Arbitration certificate full size">
-            <span class="cert-thumb"><img src="certs/international-commercial-arbitration.jpg" alt="Certificate: International Commercial Arbitration — Arab Law Council, 2025" loading="lazy" decoding="async" width="1400" height="990"></span>
+            <span class="cert-thumb"><img src="certs/international-commercial-arbitration.jpg" alt="Certificate: International Commercial Arbitration — Arab Law Council, 2025" loading="lazy" decoding="async" width="1400" height="990"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">International Commercial Arbitration</span>
               <span class="cert-issuer">Arab Law Council</span>
@@ -810,7 +947,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/legal-contract-drafting.jpg" data-sub="Arab Law Council · 2025" aria-label="View Legal Contract Drafting certificate full size">
-            <span class="cert-thumb"><img src="certs/legal-contract-drafting.jpg" alt="Certificate: Legal Contract Drafting — Arab Law Council, 2025" loading="lazy" decoding="async" width="1400" height="990"></span>
+            <span class="cert-thumb"><img src="certs/legal-contract-drafting.jpg" alt="Certificate: Legal Contract Drafting — Arab Law Council, 2025" loading="lazy" decoding="async" width="1400" height="990"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Legal Contract Drafting</span>
               <span class="cert-issuer">Arab Law Council</span>
@@ -820,7 +957,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/international-law-and-international-business-management.jpg" data-sub="Arab Law Council · 2025" aria-label="View International Law &amp; International Business Management certificate full size">
-            <span class="cert-thumb"><img src="certs/international-law-and-international-business-management.jpg" alt="Certificate: International Law & International Business Management — Arab Law Council, 2025" loading="lazy" decoding="async" width="1400" height="990"></span>
+            <span class="cert-thumb"><img src="certs/international-law-and-international-business-management.jpg" alt="Certificate: International Law & International Business Management — Arab Law Council, 2025" loading="lazy" decoding="async" width="1400" height="990"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">International Law &amp; International Business Management</span>
               <span class="cert-issuer">Arab Law Council</span>
@@ -830,7 +967,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/the-art-of-active-listening.jpg" data-sub="Edraak · Jul 2025" aria-label="View The Art of Active Listening certificate full size">
-            <span class="cert-thumb"><img src="certs/the-art-of-active-listening.jpg" alt="Certificate: The Art of Active Listening — Edraak, Jul 2025" loading="lazy" decoding="async" width="994" height="706"></span>
+            <span class="cert-thumb"><img src="certs/the-art-of-active-listening.jpg" alt="Certificate: The Art of Active Listening — Edraak, Jul 2025" loading="lazy" decoding="async" width="994" height="706"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">The Art of Active Listening</span>
               <span class="cert-issuer">Edraak</span>
@@ -840,7 +977,7 @@
         </li>
         <li class="cert-card" data-cat="pro">
           <button type="button" class="cert-btn" data-full="certs/strategic-planning.jpg" data-sub="Edraak · Jun 2025" aria-label="View Strategic Planning certificate full size">
-            <span class="cert-thumb"><img src="certs/strategic-planning.jpg" alt="Certificate: Strategic Planning — Edraak, Jun 2025" loading="lazy" decoding="async" width="1400" height="992"></span>
+            <span class="cert-thumb"><img src="certs/strategic-planning.jpg" alt="Certificate: Strategic Planning — Edraak, Jun 2025" loading="lazy" decoding="async" width="1400" height="992"><span class="cert-open">Open<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             <span class="cert-body">
               <span class="cert-name">Strategic Planning</span>
               <span class="cert-issuer">Edraak</span>
@@ -924,6 +1061,10 @@
         <p class="eyebrow eyebrow-light"><span class="idx">06</span> Contact</p>
         <h2>Got a dataset that needs a straight answer?</h2>
         <p class="contact-note">Email is the fastest way to reach me. I answer every message that is not a form letter.</p>
+        <button type="button" class="copy-btn" data-copy="nadym1761@gmail.com">
+          <span class="copy-btn-label">Copy email address</span>
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 3.5V2.6A1.6 1.6 0 0 0 9.4 1H2.6A1.6 1.6 0 0 0 1 2.6v6.8A1.6 1.6 0 0 0 2.6 11h.9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        </button>
       </div>
       <ul class="contact-links reveal" style="--i:1">
         <li>
@@ -957,9 +1098,11 @@
       </ul>
     </div>
     <div class="wrap">
+      <p class="wordmark" aria-hidden="true"><span>Mohamed</span><em>Nady</em></p>
       <footer class="footer">
         <p>&copy; 2026 Mohamed Nady Mousa<span class="footer-ar" lang="ar" dir="rtl">محمد نادي</span></p>
         <p>Hand-written HTML and CSS. No template.</p>
+        <p class="footer-clock"><span class="clock-dot" aria-hidden="true"></span><span id="localClock">Egypt</span></p>
       </footer>
     </div>
   </section>
@@ -1015,10 +1158,30 @@
   <dialog class="lightbox" id="lightbox" aria-label="Certificate viewer">
     <div class="lightbox-inner">
       <button type="button" class="lightbox-close" data-close aria-label="Close certificate">&times;</button>
-      <img class="lightbox-img" alt="">
-      <p class="lightbox-cap"></p>
+      <button type="button" class="lb-nav lb-prev" data-prev aria-label="Previous certificate">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="lb-nav lb-next" data-next aria-label="Next certificate">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <figure class="lb-figure">
+        <img class="lightbox-img" alt="">
+      </figure>
+      <div class="lb-bar">
+        <p class="lightbox-cap"></p>
+        <p class="lb-count" aria-live="polite"></p>
+      </div>
     </div>
   </dialog>
+
+<nav class="rail" aria-label="Section shortcuts">
+  <a href="#top" class="rail-link" data-target="top"><span class="rail-n">00</span><span class="rail-l">Top</span></a>
+  <a href="#work" class="rail-link" data-target="work"><span class="rail-n">01</span><span class="rail-l">Work</span></a>
+  <a href="#about" class="rail-link" data-target="about"><span class="rail-n">02</span><span class="rail-l">About</span></a>
+  <a href="#certificates" class="rail-link" data-target="certificates"><span class="rail-n">03</span><span class="rail-l">Certificates</span></a>
+  <a href="#experience" class="rail-link" data-target="experience"><span class="rail-n">04</span><span class="rail-l">Experience</span></a>
+  <a href="#contact" class="rail-link" data-target="contact"><span class="rail-n">06</span><span class="rail-l">Contact</span></a>
+</nav>
 
 <script src="script.js" defer></script>
 </body>
