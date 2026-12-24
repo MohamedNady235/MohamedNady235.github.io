@@ -200,6 +200,7 @@
       workCards.forEach(function (card) {
         if (card.getBoundingClientRect().top - line <= 0) active = card;
       });
+      if (!active) active = workCards[0];
       wiLinks.forEach(function (link) {
         var on = !!active && link.getAttribute("href") === "#" + active.id;
         link.classList.toggle("is-on", on);

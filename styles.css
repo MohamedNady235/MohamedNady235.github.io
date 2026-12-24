@@ -707,7 +707,7 @@ button { font: inherit; color: inherit; }
   padding: 42px 16px 12px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: linear-gradient(180deg, rgba(8, 10, 13, 0.62), rgba(8, 10, 13, 0.3));
+  background: #0e1218;
 }
 .wc-viz::before {
   content: "Fig. " attr(data-fig);
