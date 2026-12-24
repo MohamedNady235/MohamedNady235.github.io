@@ -979,6 +979,12 @@ a { color: inherit; }
   color: var(--muted);
 }
 
+.footer-ar {
+  margin-inline-start: 0.9em;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 /* ---------- motion ---------- */
 
 .hero-anim {
