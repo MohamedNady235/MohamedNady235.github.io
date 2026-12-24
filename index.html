@@ -32,7 +32,7 @@
 <link rel="preload" href="fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="fonts.css" />
-<link rel="stylesheet" href="styles.css?v=10" />
+<link rel="stylesheet" href="styles.css?v=11" />
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -253,25 +253,8 @@
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           </div>
-          <div class="wc-viz" aria-hidden="true" data-fig="01">
-            <svg class="viz" viewBox="0 0 230 160" role="presentation" focusable="false">
-            <defs><linearGradient id="rocFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/>
-              <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
-            </linearGradient></defs>
-            <g class="viz-grid" stroke="currentColor" stroke-width=".6" opacity=".22" fill="none">
-              <path d="M30 14V128M30 128H214"/>
-              <path d="M30 42H214M30 70H214M30 99H214" stroke-dasharray="2 7"/>
-              <path d="M68 14V128M106 14V128M144 14V128M182 14V128" stroke-dasharray="2 7"/>
-            </g>
-            <path d="M30 128 214 14" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity=".38" fill="none"/>
-            <path class="viz-fill" d="M30 128 C 74 128 84 112 100 86 C 120 54 156 24 214 14 L214 128 Z" fill="url(#rocFill)"/>
-            <path class="draw" pathLength="1" d="M30 128 C 74 128 84 112 100 86 C 120 54 156 24 214 14" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="100" cy="86" r="4.6" fill="var(--accent)"/>
-            <circle cx="100" cy="86" r="9" fill="none" stroke="var(--accent)" stroke-width="1" opacity=".45"/>
-            <text x="112" y="76" class="viz-txt">0.841</text>
-            <text x="30" y="150" class="viz-txt viz-txt-dim">ROC &#183; test set</text>
-          </svg>
+          <div class="wc-viz" data-fig="01">
+            <img src="fig-portuguese.jpg" alt="ROC curves for the five classifiers on the Portuguese student test set" width="900" height="788" loading="lazy" decoding="async">
           </div>
         </article>
 
@@ -302,23 +285,8 @@
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           </div>
-          <div class="wc-viz" aria-hidden="true" data-fig="02">
-            <svg class="viz" viewBox="0 0 230 160" role="presentation" focusable="false">
-            <g class="viz-grid" stroke="currentColor" stroke-width=".6" opacity=".22" fill="none">
-              <path d="M24 14V132M24 132H216"/>
-              <path d="M24 44H216M24 74H216M24 103H216" stroke-dasharray="2 7"/>
-            </g>
-            <g fill="var(--accent)" opacity=".55">
-              <circle cx="52" cy="118" r="2.6"/><circle cx="70" cy="112" r="2.6"/><circle cx="66" cy="98" r="2.6"/>
-              <circle cx="92" cy="104" r="2.6"/><circle cx="88" cy="86" r="2.6"/><circle cx="110" cy="92" r="2.6"/>
-              <circle cx="104" cy="70" r="2.6"/><circle cx="130" cy="76" r="2.6"/><circle cx="126" cy="58" r="2.6"/>
-              <circle cx="150" cy="62" r="2.6"/><circle cx="148" cy="44" r="2.6"/><circle cx="172" cy="48" r="2.6"/>
-              <circle cx="166" cy="30" r="2.6"/><circle cx="192" cy="36" r="2.6"/><circle cx="120" cy="112" r="2.6"/>
-              <circle cx="86" cy="120" r="2.6"/><circle cx="142" cy="92" r="2.6"/><circle cx="186" cy="22" r="2.6"/>
-            </g>
-            <path class="draw" pathLength="1" d="M24 128 L216 20" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
-            <text x="24" y="150" class="viz-txt viz-txt-dim">R&#178; 0.9766 &#183; 9,644 rows</text>
-          </svg>
+          <div class="wc-viz" data-fig="02">
+            <img src="fig-adidas.jpg" alt="Feature importance from the gradient-boosted model on the Adidas sales data" width="1200" height="720" loading="lazy" decoding="async">
           </div>
         </article>
 
@@ -349,25 +317,8 @@
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           </div>
-          <div class="wc-viz" aria-hidden="true" data-fig="03">
-            <svg class="viz" viewBox="0 0 230 160" role="presentation" focusable="false">
-            <g fill="none" stroke="currentColor" stroke-width="1" opacity=".4">
-              <path d="M92 62 H124 M92 70 H124 M92 78 H124 M92 86 H124 M92 94 H124"/>
-              <path d="M124 62 H156 M124 70 H156 M124 78 H156 M124 86 H156 M124 94 H156"/>
-              <path d="M92 24 H156 M92 32 H156"/>
-            </g>
-            <g class="viz-box" stroke="var(--accent)" stroke-width="1.6" fill="rgba(229,139,95,.06)">
-              <rect x="18" y="18" width="68" height="34" rx="4"/>
-              <rect x="18" y="60" width="68" height="40" rx="4"/>
-              <rect x="162" y="42" width="52" height="34" rx="4"/>
-            </g>
-            <g class="viz-txt">
-              <text x="26" y="34">orders</text><text x="26" y="76">order_lines</text><text x="170" y="58">stock</text>
-            </g>
-            <path class="draw" pathLength="1" d="M86 35 H124 V79 H162" stroke="var(--accent)" stroke-width="1.6" fill="none" stroke-dasharray="1" opacity=".9"/>
-            <text x="18" y="132" class="viz-txt viz-txt-dim">10 tables &#183; 9 views &#183; 12 procs</text>
-            <text x="18" y="148" class="viz-txt viz-txt-dim">60+ queries</text>
-          </svg>
+          <div class="wc-viz" data-fig="03">
+            <img src="fig-pharmacy.jpg" alt="Entity relationship diagram of the ten-table pharmacy schema" width="900" height="863" loading="lazy" decoding="async">
           </div>
         </article>
 
@@ -397,28 +348,8 @@
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           </div>
-          <div class="wc-viz" aria-hidden="true" data-fig="04">
-            <svg class="viz" viewBox="0 0 230 160" role="presentation" focusable="false">
-            <g class="viz-box" stroke="currentColor" stroke-width="1.6" fill="none" opacity=".55">
-              <path d="M30 34 h34 v76 h-34 z"/>
-              <path d="M96 48 h34 v62 h-34 z"/>
-              <path d="M162 62 h34 v48 h-34 z"/>
-            </g>
-            <g fill="var(--accent)" opacity=".75">
-              <rect x="31" y="82" width="32" height="27"/>
-              <rect x="97" y="80" width="32" height="29"/>
-              <rect x="163" y="86" width="32" height="23"/>
-            </g>
-            <g stroke="var(--accent)" stroke-width="1.8" fill="none" stroke-linecap="round">
-              <path class="draw" pathLength="1" d="M66 58 C 78 44, 84 40, 94 40" marker-end=""/>
-              <path class="draw" pathLength="1" d="M132 66 C 146 56, 150 54, 160 54"/>
-            </g>
-            <g class="viz-txt viz-txt-dim">
-              <text x="34" y="126">3L</text><text x="100" y="126">5L</text><text x="166" y="126">2L</text>
-              <text x="30" y="26">BFS</text><text x="96" y="40">IDS</text><text x="162" y="54">UCS</text>
-            </g>
-            <text x="30" y="148" class="viz-txt viz-txt-dim">expanded nodes &#183; cost</text>
-          </svg>
+          <div class="wc-viz" data-fig="04">
+            <img src="fig-jug.jpg" alt="Nodes expanded by BFS, DFS, IDS and UCS on a 4L and 3L jug problem" width="1200" height="720" loading="lazy" decoding="async">
           </div>
         </article>
 
@@ -450,21 +381,8 @@
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           </div>
-          <div class="wc-viz" aria-hidden="true" data-fig="05">
-            <svg class="viz" viewBox="0 0 230 160" role="presentation" focusable="false">
-            <g class="viz-grid" stroke="currentColor" stroke-width=".6" opacity=".22" fill="none">
-              <path d="M24 14V132M24 132H216"/>
-              <path d="M24 44H216M24 74H216M24 103H216" stroke-dasharray="2 7"/>
-            </g>
-            <g fill="var(--accent)" opacity=".72">
-              <rect x="56" y="26" width="48" height="106"/>
-              <rect x="136" y="104" width="48" height="28"/>
-            </g>
-            <text x="56" y="18" class="viz-txt">70%</text>
-            <text x="136" y="96" class="viz-txt">30%</text>
-            <text x="56" y="146" class="viz-txt viz-txt-dim">champions</text>
-            <text x="136" y="146" class="viz-txt viz-txt-dim">rest</text>
-            </svg>
+          <div class="wc-viz" data-fig="05">
+            <img src="fig-retail.jpg" alt="KMeans segments by share of revenue on the Online Retail II customers" width="900" height="504" loading="lazy" decoding="async">
           </div>
         </article>
       </div>
@@ -1379,6 +1297,6 @@
   <a href="#contact" class="rail-link" data-target="contact"><span class="rail-n">06</span><span class="rail-l">Contact</span></a>
 </nav>
 
-<script src="script.js?v=10" defer></script>
+<script src="script.js?v=11" defer></script>
 </body>
 </html>
