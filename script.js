@@ -31,7 +31,7 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+    }, { threshold: 0.01, rootMargin: "0px 0px -6% 0px" });
     revealables.forEach(function (el) { revealObserver.observe(el); });
   } else {
     revealables.forEach(function (el) { el.classList.add("is-visible"); });
