@@ -32,7 +32,7 @@
 <link rel="preload" href="fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="fonts.css" />
-<link rel="stylesheet" href="styles.css?v=9" />
+<link rel="stylesheet" href="styles.css?v=10" />
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -184,7 +184,7 @@
     <div class="wrap">
       <header class="section-head reveal">
         <p class="eyebrow"><span class="idx">01</span> Selected work</p>
-        <h2>Four projects, each with the report to match.</h2>
+        <h2>Five projects, each with the report to match.</h2>
         <p class="section-lede">Every repository below ends in a written report, because a number without its method is just a guess.</p>
       </header>
 
@@ -217,6 +217,13 @@
             <span class="wi-c">Algorithms</span>
           </span>
         </a>
+        <a class="wi-item" href="#work-05">
+          <span class="wi-n" aria-hidden="true">05</span>
+          <span class="wi-body">
+            <span class="wi-t">Online Retail II Customer Analytics</span>
+            <span class="wi-c">Customer analytics</span>
+          </span>
+        </a>
       </nav>
       <div class="work-stack">
         <article class="work-card reveal" id="work-01" style="--i:0; --s:0">
@@ -224,7 +231,7 @@
           <div class="wc-text">
           <div class="card-head">
             <p class="card-cat">Machine learning</p>
-            <span class="card-index" aria-hidden="true">01 <i>/ 04</i></span>
+            <span class="card-index" aria-hidden="true">01 <i>/ 05</i></span>
           </div>
           <h3>Portuguese Student Performance</h3>
           <p class="card-body">
@@ -273,7 +280,7 @@
           <div class="wc-text">
           <div class="card-head">
             <p class="card-cat">Big data</p>
-            <span class="card-index" aria-hidden="true">02 <i>/ 04</i></span>
+            <span class="card-index" aria-hidden="true">02 <i>/ 05</i></span>
           </div>
           <h3>Adidas US Sales Analysis</h3>
           <p class="card-body">
@@ -320,7 +327,7 @@
           <div class="wc-text">
           <div class="card-head">
             <p class="card-cat">Databases</p>
-            <span class="card-index" aria-hidden="true">03 <i>/ 04</i></span>
+            <span class="card-index" aria-hidden="true">03 <i>/ 05</i></span>
           </div>
           <h3>Pharmacy Management Database</h3>
           <p class="card-body">
@@ -369,7 +376,7 @@
           <div class="wc-text">
           <div class="card-head">
             <p class="card-cat">Algorithms</p>
-            <span class="card-index" aria-hidden="true">04 <i>/ 04</i></span>
+            <span class="card-index" aria-hidden="true">04 <i>/ 05</i></span>
           </div>
           <h3>Water Jug Problem Solver</h3>
           <p class="card-body">
@@ -412,6 +419,52 @@
             </g>
             <text x="30" y="148" class="viz-txt viz-txt-dim">expanded nodes &#183; cost</text>
           </svg>
+          </div>
+        </article>
+
+        <article class="work-card reveal" id="work-05" style="--i:4; --s:4">
+          <span class="wc-ghost" aria-hidden="true">05</span>
+          <div class="wc-text">
+          <div class="card-head">
+            <p class="card-cat">Customer analytics</p>
+            <span class="card-index" aria-hidden="true">05 <i>/ 05</i></span>
+          </div>
+          <h3>Online Retail II Customer Analytics</h3>
+          <p class="card-body">
+            1.07M transactions from a UK online gift retailer, cleaned down to
+            775,543 rows and taken through a full PySpark pipeline: RDD, DataFrame
+            and Spark SQL, then segmentation and prediction in MLlib. RFM in SQL
+            puts 1,576 Champions behind about 70% of the revenue, KMeans splits
+            the base in two at silhouette 0.5991, and gradient-boosted trees
+            predict a repeat purchase in the next 90 days at ROC-AUC 0.8643 on the
+            hold-out. Cross-validation is the honest number: 0.7727 across 3 folds.
+          </p>
+          <dl class="card-metrics">
+            <div><dt>ROC-AUC</dt><dd>0.8643</dd></div>
+            <div><dt>Silhouette</dt><dd>0.5991</dd></div>
+            <div><dt>Clean rows</dt><dd>775,543</dd></div>
+          </dl>
+          <p class="card-tags">PySpark &middot; Spark SQL &middot; Spark MLlib</p>
+          <a class="card-link" href="https://github.com/MohamedNady235/Online-Retail-II-Customer-Analytics" target="_blank" rel="noopener">
+            Repository
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          </div>
+          <div class="wc-viz" aria-hidden="true" data-fig="05">
+            <svg class="viz" viewBox="0 0 230 160" role="presentation" focusable="false">
+            <g class="viz-grid" stroke="currentColor" stroke-width=".6" opacity=".22" fill="none">
+              <path d="M24 14V132M24 132H216"/>
+              <path d="M24 44H216M24 74H216M24 103H216" stroke-dasharray="2 7"/>
+            </g>
+            <g fill="var(--accent)" opacity=".72">
+              <rect x="56" y="26" width="48" height="106"/>
+              <rect x="136" y="104" width="48" height="28"/>
+            </g>
+            <text x="56" y="18" class="viz-txt">70%</text>
+            <text x="136" y="96" class="viz-txt">30%</text>
+            <text x="56" y="146" class="viz-txt viz-txt-dim">1,576 champions</text>
+            <text x="136" y="146" class="viz-txt viz-txt-dim">4,276 rest</text>
+            </svg>
           </div>
         </article>
       </div>
@@ -1326,6 +1379,6 @@
   <a href="#contact" class="rail-link" data-target="contact"><span class="rail-n">06</span><span class="rail-l">Contact</span></a>
 </nav>
 
-<script src="script.js?v=9" defer></script>
+<script src="script.js?v=10" defer></script>
 </body>
 </html>

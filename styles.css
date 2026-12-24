@@ -606,7 +606,7 @@ button { font: inherit; color: inherit; }
 
 .work-index {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1px;
   margin-bottom: clamp(20px, 2.8vw, 30px);
   background: var(--line);
@@ -634,7 +634,7 @@ button { font: inherit; color: inherit; }
   transition: color 0.3s ease;
 }
 .wi-body { display: grid; gap: 4px; min-width: 0; }
-.wi-t { font-size: 13px; line-height: 1.3; font-weight: 500; letter-spacing: -0.005em; }
+.wi-t { font-size: 12.5px; line-height: 1.3; font-weight: 500; letter-spacing: -0.005em; }
 .wi-c {
   font-family: var(--font-mono);
   font-size: 9px;
