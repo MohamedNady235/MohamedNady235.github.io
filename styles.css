@@ -1084,6 +1084,11 @@ button { font: inherit; color: inherit; }
   .cert-preview { display: block; position: sticky; top: calc(var(--header-h) + 26px); }
 }
 
+@media (max-width: 420px) {
+  .card-metrics dt { font-size: 8.5px; letter-spacing: 0.05em; }
+  .card-metrics > div { padding: 0 10px; }
+}
+
 @media (max-width: 720px) {
   .card-metrics > div { padding: 0 12px; }
   .card-metrics dt { letter-spacing: 0.08em; }
