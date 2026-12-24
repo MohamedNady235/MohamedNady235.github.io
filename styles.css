@@ -1119,6 +1119,46 @@ button { font: inherit; color: inherit; }
 }
 .vol-card p { position: relative; margin-top: 10px; font-size: 0.97rem; line-height: 1.62; color: var(--ink-2); max-width: 46ch; }
 
+/* ---------- volunteering photos ---------- */
+
+.vol-photos { margin-top: 22px; }
+.vol-photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.vol-photo {
+  position: relative;
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.vol-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: saturate(0.94) contrast(1.02);
+  transition: transform 0.9s var(--ease), filter 0.5s ease;
+}
+.vol-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 12, 15, 0) 58%, rgba(10, 12, 15, 0.34));
+  transition: opacity 0.5s ease;
+}
+.vol-photo:hover img { transform: scale(1.035); filter: saturate(1) contrast(1.02); }
+.vol-photo:hover::after { opacity: 0.6; }
+.vol-photos figcaption {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 /* ---------- contact ---------- */
 
 .contact {
@@ -1285,6 +1325,7 @@ button { font: inherit; color: inherit; }
   .also { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .xp { grid-template-columns: minmax(0, 1fr); }
   .vol-list { grid-template-columns: minmax(0, 1fr); }
+  .vol-photo-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .wc-ghost { font-size: clamp(3.4rem, 13vw, 6rem); opacity: 0.9; }
 }
 
