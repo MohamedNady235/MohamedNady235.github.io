@@ -32,7 +32,7 @@
 <link rel="preload" href="fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="fonts.css" />
-<link rel="stylesheet" href="styles.css?v=6" />
+<link rel="stylesheet" href="styles.css?v=7" />
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -188,13 +188,43 @@
         <p class="section-lede">Every repository below ends in a written report, because a number without its method is just a guess.</p>
       </header>
 
+      <nav class="work-index reveal" aria-label="Projects in this section">
+        <a class="wi-item is-on" href="#work-01" aria-current="true">
+          <span class="wi-n" aria-hidden="true">01</span>
+          <span class="wi-body">
+            <span class="wi-t">Portuguese Student Performance</span>
+            <span class="wi-c">Machine learning</span>
+          </span>
+        </a>
+        <a class="wi-item" href="#work-02">
+          <span class="wi-n" aria-hidden="true">02</span>
+          <span class="wi-body">
+            <span class="wi-t">Adidas US Sales Analysis</span>
+            <span class="wi-c">Big data</span>
+          </span>
+        </a>
+        <a class="wi-item" href="#work-03">
+          <span class="wi-n" aria-hidden="true">03</span>
+          <span class="wi-body">
+            <span class="wi-t">Pharmacy Management Database</span>
+            <span class="wi-c">Databases</span>
+          </span>
+        </a>
+        <a class="wi-item" href="#work-04">
+          <span class="wi-n" aria-hidden="true">04</span>
+          <span class="wi-body">
+            <span class="wi-t">Water Jug Problem Solver</span>
+            <span class="wi-c">Algorithms</span>
+          </span>
+        </a>
+      </nav>
       <div class="work-stack">
-        <article class="work-card reveal" style="--i:0; --s:0">
+        <article class="work-card reveal" id="work-01" style="--i:0; --s:0">
           <span class="wc-ghost" aria-hidden="true">01</span>
           <div class="wc-text">
           <div class="card-head">
             <p class="card-cat">Machine learning</p>
-            <span class="card-index" aria-hidden="true">01</span>
+            <span class="card-index" aria-hidden="true">01 <i>/ 04</i></span>
           </div>
           <h3>Portuguese Student Performance</h3>
           <p class="card-body">
@@ -216,7 +246,7 @@
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           </div>
-          <div class="wc-viz" aria-hidden="true">
+          <div class="wc-viz" aria-hidden="true" data-fig="01">
             <svg class="viz" viewBox="0 0 230 160" role="presentation" focusable="false">
             <defs><linearGradient id="rocFill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/>
@@ -238,12 +268,12 @@
           </div>
         </article>
 
-        <article class="work-card reveal" style="--i:1; --s:1">
+        <article class="work-card reveal" id="work-02" style="--i:1; --s:1">
           <span class="wc-ghost" aria-hidden="true">02</span>
           <div class="wc-text">
           <div class="card-head">
             <p class="card-cat">Big data</p>
-            <span class="card-index" aria-hidden="true">02</span>
+            <span class="card-index" aria-hidden="true">02 <i>/ 04</i></span>
           </div>
           <h3>Adidas US Sales Analysis</h3>
           <p class="card-body">
@@ -265,7 +295,7 @@
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           </div>
-          <div class="wc-viz" aria-hidden="true">
+          <div class="wc-viz" aria-hidden="true" data-fig="02">
             <svg class="viz" viewBox="0 0 230 160" role="presentation" focusable="false">
             <g class="viz-grid" stroke="currentColor" stroke-width=".6" opacity=".22" fill="none">
               <path d="M24 14V132M24 132H216"/>
@@ -285,12 +315,12 @@
           </div>
         </article>
 
-        <article class="work-card reveal" style="--i:2; --s:2">
+        <article class="work-card reveal" id="work-03" style="--i:2; --s:2">
           <span class="wc-ghost" aria-hidden="true">03</span>
           <div class="wc-text">
           <div class="card-head">
             <p class="card-cat">Databases</p>
-            <span class="card-index" aria-hidden="true">03</span>
+            <span class="card-index" aria-hidden="true">03 <i>/ 04</i></span>
           </div>
           <h3>Pharmacy Management Database</h3>
           <p class="card-body">
@@ -312,7 +342,7 @@
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           </div>
-          <div class="wc-viz" aria-hidden="true">
+          <div class="wc-viz" aria-hidden="true" data-fig="03">
             <svg class="viz" viewBox="0 0 230 160" role="presentation" focusable="false">
             <g fill="none" stroke="currentColor" stroke-width="1" opacity=".4">
               <path d="M92 62 H124 M92 70 H124 M92 78 H124 M92 86 H124 M92 94 H124"/>
@@ -334,12 +364,12 @@
           </div>
         </article>
 
-        <article class="work-card reveal" style="--i:3; --s:3">
+        <article class="work-card reveal" id="work-04" style="--i:3; --s:3">
           <span class="wc-ghost" aria-hidden="true">04</span>
           <div class="wc-text">
           <div class="card-head">
             <p class="card-cat">Algorithms</p>
-            <span class="card-index" aria-hidden="true">04</span>
+            <span class="card-index" aria-hidden="true">04 <i>/ 04</i></span>
           </div>
           <h3>Water Jug Problem Solver</h3>
           <p class="card-body">
@@ -360,7 +390,7 @@
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           </div>
-          <div class="wc-viz" aria-hidden="true">
+          <div class="wc-viz" aria-hidden="true" data-fig="04">
             <svg class="viz" viewBox="0 0 230 160" role="presentation" focusable="false">
             <g class="viz-box" stroke="currentColor" stroke-width="1.6" fill="none" opacity=".55">
               <path d="M30 34 h34 v76 h-34 z"/>
@@ -1296,6 +1326,6 @@
   <a href="#contact" class="rail-link" data-target="contact"><span class="rail-n">06</span><span class="rail-l">Contact</span></a>
 </nav>
 
-<script src="script.js?v=6" defer></script>
+<script src="script.js?v=7" defer></script>
 </body>
 </html>

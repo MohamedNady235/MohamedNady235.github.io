@@ -190,6 +190,33 @@
     });
   }
 
+  /* ---------- work index: which project is in view ---------- */
+  var wiLinks = Array.prototype.slice.call(document.querySelectorAll(".wi-item"));
+  var workCards = Array.prototype.slice.call(document.querySelectorAll(".work-card[id]"));
+  if (wiLinks.length && workCards.length) {
+    var syncWork = function () {
+      var line = window.innerHeight * 0.36;
+      var active = null;
+      workCards.forEach(function (card) {
+        if (card.getBoundingClientRect().top - line <= 0) active = card;
+      });
+      wiLinks.forEach(function (link) {
+        var on = !!active && link.getAttribute("href") === "#" + active.id;
+        link.classList.toggle("is-on", on);
+        if (on) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    var workTick = false;
+    window.addEventListener("scroll", function () {
+      if (workTick) return;
+      workTick = true;
+      window.requestAnimationFrame(function () { workTick = false; syncWork(); });
+    }, { passive: true });
+    window.addEventListener("resize", syncWork);
+    syncWork();
+  }
+
   /* ---------- certificates: filter, preview, lightbox ---------- */
   var rows = Array.prototype.slice.call(document.querySelectorAll(".cert-row"));
   var rowBtn = function (row) { return row.querySelector(".cert-row-btn"); };
