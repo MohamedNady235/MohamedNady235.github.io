@@ -1727,3 +1727,24 @@ button { font: inherit; color: inherit; }
   .cursor { display: none; }
   .tilt { transform: none; }
 }
+
+/* case-study link on each project card */
+.card-case {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 18px 18px 0 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(229, 139, 95, 0.35);
+  padding-bottom: 3px;
+  transition: color 0.25s ease, border-color 0.25s ease, gap 0.3s var(--ease);
+}
+.card-case .ico { width: 13px; height: 13px; transition: transform 0.3s var(--ease); }
+.card-case:hover, .card-case:focus-visible { color: var(--ink); border-color: var(--ink); gap: 11px; }
+.card-case:hover .ico { transform: translateX(2px); }
+@media (max-width: 560px) { .card-case { margin: 16px 16px 0 0; } }
