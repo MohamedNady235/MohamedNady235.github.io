@@ -1289,7 +1289,7 @@ button { font: inherit; color: inherit; }
 /* ---------- volunteering photos ---------- */
 
 .vol-photos { margin-top: 22px; }
-.vol-photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.vol-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .vol-photo {
   position: relative;
   margin: 0;
@@ -1492,7 +1492,19 @@ button { font: inherit; color: inherit; }
   .also { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .xp { grid-template-columns: minmax(0, 1fr); }
   .vol-list { grid-template-columns: minmax(0, 1fr); }
-  .vol-photo-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .vol-photo-grid {
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    grid-template-columns: none;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .vol-photo-grid::-webkit-scrollbar { display: none; }
+  .vol-photo { scroll-snap-align: start; }
   .wc-ghost { font-size: clamp(3.4rem, 13vw, 6rem); opacity: 0.9; }
 }
 
