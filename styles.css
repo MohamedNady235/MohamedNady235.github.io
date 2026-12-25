@@ -409,6 +409,11 @@ button { font: inherit; color: inherit; }
 
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 3.4vw, 34px); }
 
+/* three actions on a phone: share the row evenly instead of one orphan pill */
+@media (max-width: 560px) {
+  .hero-cta .btn { flex: 1 1 40%; justify-content: center; }
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
