@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portuguese Student Performance — case study — Mohamed Nady</title>
+<meta name="description" content="Can a model flag the students who will fail, using only what is known before the grades arrive?" />
+<meta name="author" content="Mohamed Nady Mousa" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0c0f" />
+<link rel="canonical" href="https://mohamednady235.github.io/work/portuguese-student-performance.html" />
+<link rel="alternate" hreflang="en" href="https://mohamednady235.github.io/work/portuguese-student-performance.html" />
+<link rel="alternate" hreflang="ar" href="https://mohamednady235.github.io/ar/work/portuguese-student-performance.html" />
+<link rel="alternate" hreflang="x-default" href="https://mohamednady235.github.io/work/portuguese-student-performance.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Mohamed Nady Mousa" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Portuguese Student Performance — case study" />
+<meta property="og:description" content="Can a model flag the students who will fail, using only what is known before the grades arrive?" />
+<meta property="og:url" content="https://mohamednady235.github.io/work/portuguese-student-performance.html" />
+<meta property="og:image" content="https://mohamednady235.github.io/og/cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Mohamed Nady — data analysis and machine learning" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Portuguese Student Performance — case study" />
+<meta name="twitter:description" content="Can a model flag the students who will fail, using only what is known before the grades arrive?" />
+<meta name="twitter:image" content="https://mohamednady235.github.io/og/cover.png" />
+<link rel="stylesheet" href="/fonts.css" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/work/case.css" />
+</head>
+<body>
+<div class="case-top">
+  <div class="wrap">
+    <a class="case-back" href="/#work"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> All work</a>
+    <a class="case-brand" href="/">Mohamed <i>Nady</i></a>
+  </div>
+</div>
+<main>
+  <div class="wrap">
+    <header class="case-hero">
+      <p class="case-eyebrow"><b>Case study 01</b><span>Machine learning</span></p>
+      <h1>Portuguese Student Performance</h1>
+      <p class="case-standfirst">Can a model flag the students who will fail, using only what is known before the grades arrive?</p>
+      <dl class="case-meta"><div><dt>Dataset</dt><dd>UCI student performance</dd></div><div><dt>Records</dt><dd>374</dd></div><div><dt>Method</dt><dd>Five classifiers, 5-fold CV</dd></div><div><dt>Best test ROC-AUC</dt><dd>0.841</dd></div></dl>
+    </header>
+    <div class="case-body">
+      <p class="case-lead">Thirty students out of 374 fail the Portuguese course in this dataset. A model that misses them is useless,
+  and a model that flags everyone is worse than useless, because someone has to act on each flag. The work here is a
+  fair comparison of five classifiers under that constraint, with the grade columns removed from the inputs so the
+  model cannot read the answer.</p>
+      <section class="case-sec"><span class="num">01</span><h2>The question</h2>
+    <p>Which students are at risk of failing, decided from information that exists <em>before</em> the final grade:
+    family background, study habits, absences, previous failures. The target is the final grade G3 split at 10,
+    the pass mark.</p>
+    <p>The dataset carries G1 and G2 as well, the first and second period grades. Both are close to G3 and both are
+    unavailable at the moment a warning would be useful, so all three grade columns are dropped. What is left is a
+    harder problem, and the only version of it that could run in a real term.</p></section><section class="case-sec"><span class="num">02</span><h2>The data</h2>
+    <p>374 student records, 30 original features encoded to 39 model inputs. The class split is the whole difficulty:
+    344 pass, 30 fail. Any model can reach 92% accuracy by predicting "pass" every time, which is why accuracy is
+    reported but never used to choose between models.</p>
+    <p>Features cover school and family context, study time, past failures, absences, health, and social indicators.
+    Nothing is synthesised: the file is the public UCI dataset as published.</p></section><section class="case-sec"><span class="num">03</span><h2>The method</h2>
+    <p>Five classifiers: a Dummy baseline, logistic regression, a decision tree, a random forest and k-nearest
+    neighbours. They are ranked by macro F1 under 5-fold cross-validation, because macro F1 gives the failing class
+    the same weight as the passing one. The chosen model is then scored once on a held-out test set.</p>
+    <p>Logistic regression won the comparison, which is the useful result: on 374 rows with a 30-case minority class,
+    the simplest model that can express a linear boundary beats the ones that can memorise.</p></section>
+      <div class="case-stats"><div><b>0.606</b><span>CV macro F1</span></div><div><b>0.841</b><span>Test ROC-AUC</span></div><div><b>0.83</b><span>Fail recall</span></div><div><b>0.31</b><span>Fail precision</span></div></div>
+      <figure class="case-fig">
+        <img src="/fig-portuguese.jpg" alt="ROC curves for the five classifiers on the Portuguese student test set" width="1200" height="800" loading="lazy" decoding="async" />
+        <figcaption>ROC curves, test set. Logistic regression sits above the other four across the useful threshold range.</figcaption>
+      </figure>
+      <p>On the test set the model reached 84% accuracy, macro F1 0.68, ROC-AUC 0.841 and recall 0.83 on the failing
+   class: five of the six failing students were caught. The precision figure tells the other half of the story —
+   0.31 means roughly two false alarms for every real one.</p>
+   <p>Feature importance pointed at higher-education aspiration, previous failures, alcohol consumption, school type,
+   health, age and absences. Those are correlations in one school system, not causes, and the report says so.</p>
+      <div class="case-limits"><section class="case-sec"><span class="num">Limits</span><h2>What this does not do</h2><p>The test set holds six failing students. Five caught of six is a good headline and a fragile one: a single
+   different split moves it by a whole student. Fail precision of 0.31 is the number an advisor would feel — three
+   flags to find one student who fails.</p>
+   <p>There is no threshold tuning, no cost analysis for a missed student against a false alarm, and no fairness
+   audit across the demographic columns. The dataset is one Portuguese secondary school, so nothing here transfers
+   to another school without re-fitting. The model is a triage aid for a human advisor, and the repository says
+   plainly that it should never decide a student's future.</p></section></div>
+      <div class="case-foot">
+        <a class="btn" href="https://github.com/MohamedNady235/Portuguese-Student-Performance" target="_blank" rel="noopener">Repository<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="case-next" href="/work/adidas-us-sales.html">Next case<b>Adidas US Sales Analysis</b></a>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

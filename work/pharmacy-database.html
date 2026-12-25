@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pharmacy Management Database — case study — Mohamed Nady</title>
+<meta name="description" content="One SQL Server schema that can answer a pharmacy chain&#x27;s stock, prescription and revenue questions." />
+<meta name="author" content="Mohamed Nady Mousa" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0c0f" />
+<link rel="canonical" href="https://mohamednady235.github.io/work/pharmacy-database.html" />
+<link rel="alternate" hreflang="en" href="https://mohamednady235.github.io/work/pharmacy-database.html" />
+<link rel="alternate" hreflang="ar" href="https://mohamednady235.github.io/ar/work/pharmacy-database.html" />
+<link rel="alternate" hreflang="x-default" href="https://mohamednady235.github.io/work/pharmacy-database.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Mohamed Nady Mousa" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Pharmacy Management Database — case study" />
+<meta property="og:description" content="One SQL Server schema that can answer a pharmacy chain&#x27;s stock, prescription and revenue questions." />
+<meta property="og:url" content="https://mohamednady235.github.io/work/pharmacy-database.html" />
+<meta property="og:image" content="https://mohamednady235.github.io/og/cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Mohamed Nady — data analysis and machine learning" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Pharmacy Management Database — case study" />
+<meta name="twitter:description" content="One SQL Server schema that can answer a pharmacy chain&#x27;s stock, prescription and revenue questions." />
+<meta name="twitter:image" content="https://mohamednady235.github.io/og/cover.png" />
+<link rel="stylesheet" href="/fonts.css" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/work/case.css" />
+</head>
+<body>
+<div class="case-top">
+  <div class="wrap">
+    <a class="case-back" href="/#work"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> All work</a>
+    <a class="case-brand" href="/">Mohamed <i>Nady</i></a>
+  </div>
+</div>
+<main>
+  <div class="wrap">
+    <header class="case-hero">
+      <p class="case-eyebrow"><b>Case study 03</b><span>Databases</span></p>
+      <h1>Pharmacy Management Database</h1>
+      <p class="case-standfirst">One SQL Server schema that can answer a pharmacy chain&#x27;s stock, prescription and revenue questions.</p>
+      <dl class="case-meta"><div><dt>Platform</dt><dd>SQL Server / T-SQL</dd></div><div><dt>Tables</dt><dd>10</dd></div><div><dt>Objects</dt><dd>60+ queries, 9 views, 12 procedures</dd></div><div><dt>Status</dt><dd>Runs end to end</dd></div></dl>
+    </header>
+    <div class="case-body">
+      <p class="case-lead">A pharmacy chain asks three kinds of question: what do we stock at this branch, what was prescribed to this
+  customer, and what did we earn. A schema that cannot answer all three in one place forces the answers into
+  spreadsheets. This one is built to answer them in SQL, with the keys and constraints that keep the answers right.</p>
+      <section class="case-sec"><span class="num">01</span><h2>The design</h2>
+    <p>Ten tables: supplier, customer, branch, medicine, pharmacist, prescription and its lines, orders and their
+    lines, and a stock table linking medicines to the branches that carry them. Foreign keys and check constraints
+    are declared, not implied, so the database refuses bad rows instead of storing them.</p>
+    <p>Order lines keep the unit price at the time of the order rather than reading it from the medicine table. Prices
+    change; an order that silently reprices itself is a wrong invoice.</p></section><section class="case-sec"><span class="num">02</span><h2>The objects</h2>
+    <p>60+ queries covering the ground a working analyst needs: aggregates, <code>GROUP BY</code> and
+    <code>HAVING</code>, every join type, and subqueries with <code>IN</code>, <code>EXISTS</code>,
+    <code>ANY</code> and <code>ALL</code>. Nine views, including an order summary that totals each order. Twelve
+    stored procedures, including <code>AddOrderLine</code>, which writes a line and keeps price and quantity
+    consistent in one transaction-shaped step.</p>
+    <p>The outer joins exist for a reason: a medicine with no orders, or an order whose line was removed, is exactly
+    what a stock question turns on.</p></section><section class="case-sec"><span class="num">03</span><h2>The data</h2>
+    <p>Sample data sized to be readable and joinable: 5 suppliers, 20 customers, 5 branches, 20 medicines, 10
+    pharmacists, 20 prescriptions, 20 orders with their lines, 20 stock rows. Prices, medicines, suppliers, branches
+    and pharmacists are the original values; order dates and customer addresses did not exist in the starting script
+    and were generated to match the rest of the data.</p></section>
+      <div class="case-stats"><div><b>10</b><span>Tables</span></div><div><b>60+</b><span>Queries</span></div><div><b>9</b><span>Views</span></div><div><b>12</b><span>Procedures</span></div></div>
+      <figure class="case-fig">
+        <img src="/fig-pharmacy.jpg" alt="Entity relationship diagram of the ten-table pharmacy schema" width="1200" height="800" loading="lazy" decoding="async" />
+        <figcaption>The schema. Stock is a separate table because a medicine and a branch are many-to-many.</figcaption>
+      </figure>
+      <p>The repository ships the schema, the sample data, the queries, the views and the procedures as separate files
+   that run in order, plus the ERD. Every file starts with <code>USE PharmacyDB;</code>, so the set can be opened in
+   any order once the schema exists, and the schema is safe to re-run.</p>
+      <div class="case-limits"><section class="case-sec"><span class="num">Limits</span><h2>What this does not do</h2><p>The sample data is synthetic where the original script had nothing to copy, which is stated in the README rather
+   than passed off as real. <code>AddOrderLine</code> writes the line but does not yet decrement stock, so stock is a
+   record of what was received, not a live balance.</p>
+   <p>There is no doctor table, and an order is not linked to the prescription it fulfils, so a pharmacist cannot
+   check one against the other. Foreign keys are declared but not indexed beyond the primary keys, which is fine at
+   sample scale and wrong at production scale. All four are listed as the next things to add, in the order they would
+   matter.</p></section></div>
+      <div class="case-foot">
+        <a class="btn" href="https://github.com/MohamedNady235/Pharmacy-Database-Project" target="_blank" rel="noopener">Repository<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="case-next" href="/work/water-jug-solver.html">Next case<b>Water Jug Problem Solver</b></a>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

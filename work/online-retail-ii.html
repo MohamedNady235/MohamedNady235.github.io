@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Online Retail II Customer Analytics — case study — Mohamed Nady</title>
+<meta name="description" content="Who are the customers worth keeping, and will a given customer buy again in the next 90 days?" />
+<meta name="author" content="Mohamed Nady Mousa" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0c0f" />
+<link rel="canonical" href="https://mohamednady235.github.io/work/online-retail-ii.html" />
+<link rel="alternate" hreflang="en" href="https://mohamednady235.github.io/work/online-retail-ii.html" />
+<link rel="alternate" hreflang="ar" href="https://mohamednady235.github.io/ar/work/online-retail-ii.html" />
+<link rel="alternate" hreflang="x-default" href="https://mohamednady235.github.io/work/online-retail-ii.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Mohamed Nady Mousa" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Online Retail II Customer Analytics — case study" />
+<meta property="og:description" content="Who are the customers worth keeping, and will a given customer buy again in the next 90 days?" />
+<meta property="og:url" content="https://mohamednady235.github.io/work/online-retail-ii.html" />
+<meta property="og:image" content="https://mohamednady235.github.io/og/cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Mohamed Nady — data analysis and machine learning" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Online Retail II Customer Analytics — case study" />
+<meta name="twitter:description" content="Who are the customers worth keeping, and will a given customer buy again in the next 90 days?" />
+<meta name="twitter:image" content="https://mohamednady235.github.io/og/cover.png" />
+<link rel="stylesheet" href="/fonts.css" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/work/case.css" />
+</head>
+<body>
+<div class="case-top">
+  <div class="wrap">
+    <a class="case-back" href="/#work"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> All work</a>
+    <a class="case-brand" href="/">Mohamed <i>Nady</i></a>
+  </div>
+</div>
+<main>
+  <div class="wrap">
+    <header class="case-hero">
+      <p class="case-eyebrow"><b>Case study 05</b><span>Customer analytics</span></p>
+      <h1>Online Retail II Customer Analytics</h1>
+      <p class="case-standfirst">Who are the customers worth keeping, and will a given customer buy again in the next 90 days?</p>
+      <dl class="case-meta"><div><dt>Dataset</dt><dd>UCI Online Retail II (id 502)</dd></div><div><dt>Raw rows</dt><dd>1,067,371</dd></div><div><dt>Clean rows</dt><dd>775,543</dd></div><div><dt>Customers</dt><dd>5,852</dd></div></dl>
+    </header>
+    <div class="case-body">
+      <p class="case-lead">A UK gift retailer's two years of transactions, taken from raw export to a retention answer. The pipeline is
+  seven reproducible stages in PySpark, and every number it produces is written to a machine-readable
+  <code>metrics.json</code> so the claims can be re-run rather than trusted.</p>
+      <section class="case-sec"><span class="num">01</span><h2>The question</h2>
+    <p>Two questions, one dataset. First: who are the customers worth keeping, answered twice — once with an SQL RFM
+    ranking, once with KMeans clustering, so the two methods can disagree in public. Second: will a customer buy
+    again within 90 days, answered with a classifier and a split that respects time.</p></section><section class="case-sec"><span class="num">02</span><h2>The data</h2>
+    <p>1,067,371 rows, 8 columns, 93.2 MB as Spark reads it, covering 2009-12-01 to 2011-12-09. Cleaning is a funnel,
+    not a filter: duplicates, nulls, cancellations, returns and non-product codes are removed in that order and the
+    row count is reported after each step, ending at 775,543 rows, £17,011,272 of revenue and 5,852 identified
+    customers.</p>
+    <p>22.8% of rows carry no customer ID. They cannot join an RFM table or be modelled, so they are dropped — and
+    the revenue that leaves with them is stated in the same stage rather than buried.</p></section><section class="case-sec"><span class="num">03</span><h2>The method</h2>
+    <p>Seven stages: dataset selection, preprocessing, RDD, DataFrame, Spark SQL, machine learning, final results.
+    The RFM table is built in SQL with <code>NTILE</code> scoring; KMeans runs on log-transformed frequency and
+    monetary values, because without the log nearly every customer lands in one cluster. The 90-day target is built
+    from rows strictly after a cutoff date, with every feature computed from rows on or before it.</p></section>
+      <div class="case-stats"><div><b>70%</b><span>Revenue from 1,576 champions</span></div><div><b>0.5991</b><span>KMeans silhouette, k=2</span></div><div><b>0.8643</b><span>Hold-out ROC-AUC</span></div><div><b>0.7727</b><span>3-fold CV ROC-AUC</span></div></div>
+      <figure class="case-fig">
+        <img src="/fig-retail.jpg" alt="KMeans segments by share of revenue on the Online Retail II customers" width="1200" height="800" loading="lazy" decoding="async" />
+        <figcaption>Revenue share by segment. The top segment is small and carries most of the money.</figcaption>
+      </figure>
+      <p>RFM puts 1,576 champions behind £11,885,695 — about 70% of revenue from under a fifth of the customers.
+   KMeans independently finds two clusters at silhouette 0.5991, which is a strong split for behavioural data.
+   Repeat buyers carry 97% of revenue.</p>
+   <p>The 90-day classifier reaches ROC-AUC 0.8643 on the hold-out and 0.7727 under 3-fold cross-validation. Both
+   are reported because the gap between them is the honest range: 0.77 to 0.86.</p>
+      <div class="case-limits"><section class="case-sec"><span class="num">Limits</span><h2>What this does not do</h2><p>The hold-out split is optimistic — it is a random split of a dataset with time structure — and the repository
+   says so next to the number instead of in a footnote. 0.7727 from cross-validation is the figure to quote.</p>
+   <p>Dropping rows without a customer ID removes 22.8% of the data, and with it the anonymous retail trade that may
+   behave differently from the identified one. Two years of one retailer is a narrow base for a retention claim, and
+   the champion segment is a snapshot: the pipeline scores customers at one cutoff, not continuously.</p></section></div>
+      <div class="case-foot">
+        <a class="btn" href="https://github.com/MohamedNady235/Online-Retail-II-Customer-Analytics" target="_blank" rel="noopener">Repository<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="case-next" href="/work/portuguese-student-performance.html">Next case<b>Portuguese Student Performance</b></a>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

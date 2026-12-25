@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Adidas US Sales Analysis — case study — Mohamed Nady</title>
+<meta name="description" content="What actually moves operating profit in 9,644 US sales records, and can the record predict it?" />
+<meta name="author" content="Mohamed Nady Mousa" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0c0f" />
+<link rel="canonical" href="https://mohamednady235.github.io/work/adidas-us-sales.html" />
+<link rel="alternate" hreflang="en" href="https://mohamednady235.github.io/work/adidas-us-sales.html" />
+<link rel="alternate" hreflang="ar" href="https://mohamednady235.github.io/ar/work/adidas-us-sales.html" />
+<link rel="alternate" hreflang="x-default" href="https://mohamednady235.github.io/work/adidas-us-sales.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Mohamed Nady Mousa" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Adidas US Sales Analysis — case study" />
+<meta property="og:description" content="What actually moves operating profit in 9,644 US sales records, and can the record predict it?" />
+<meta property="og:url" content="https://mohamednady235.github.io/work/adidas-us-sales.html" />
+<meta property="og:image" content="https://mohamednady235.github.io/og/cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Mohamed Nady — data analysis and machine learning" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Adidas US Sales Analysis — case study" />
+<meta name="twitter:description" content="What actually moves operating profit in 9,644 US sales records, and can the record predict it?" />
+<meta name="twitter:image" content="https://mohamednady235.github.io/og/cover.png" />
+<link rel="stylesheet" href="/fonts.css" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/work/case.css" />
+</head>
+<body>
+<div class="case-top">
+  <div class="wrap">
+    <a class="case-back" href="/#work"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> All work</a>
+    <a class="case-brand" href="/">Mohamed <i>Nady</i></a>
+  </div>
+</div>
+<main>
+  <div class="wrap">
+    <header class="case-hero">
+      <p class="case-eyebrow"><b>Case study 02</b><span>Big data</span></p>
+      <h1>Adidas US Sales Analysis</h1>
+      <p class="case-standfirst">What actually moves operating profit in 9,644 US sales records, and can the record predict it?</p>
+      <dl class="case-meta"><div><dt>Dataset</dt><dd>Adidas US sales</dd></div><div><dt>Records</dt><dd>9,644</dd></div><div><dt>Method</dt><dd>PySpark, Spark SQL, MLlib</dd></div><div><dt>Sales covered</dt><dd>$899.9M</dd></div></dl>
+    </header>
+    <div class="case-body">
+      <p class="case-lead">A sales table already tells you what sold. The question worth asking is what the operating profit depends on,
+  and whether that dependency can be learned well enough to be useful. This project takes the record through the
+  Spark stack — RDD, DataFrame, SQL, MLlib — and then asks how much of the model's accuracy is real.</p>
+      <section class="case-sec"><span class="num">01</span><h2>The question</h2>
+    <p>Operating profit is the column to explain. It is close to sales by construction, so a model can look excellent
+    while having learned almost nothing a business does not already know. The analysis is built to expose that
+    rather than to hide it.</p></section><section class="case-sec"><span class="num">02</span><h2>The data</h2>
+    <p>9,644 cleaned records, 20 columns, about $899.9M of sales across US states, cities, retailers, products and
+    sales methods. The raw workbook was cleaned for invalid records, missing values, duplicates and outliers before
+    anything was modelled; the cleaned CSV is committed alongside the notebooks.</p></section><section class="case-sec"><span class="num">03</span><h2>The method</h2>
+    <p>Four passes over the same data, each one deliberate. RDD transformations for the low-level aggregation,
+    DataFrames for structured aggregation, Spark SQL with window functions for the regional, retailer, product and
+    quarterly views, then MLlib for four regressors predicting operating profit.</p>
+    <p>The four passes are not duplication: they are the same questions asked in three different execution models,
+    which is what the Spark material is meant to demonstrate, followed by the modelling question on top.</p></section>
+      <div class="case-stats"><div><b>0.9694</b><span>Best R² (RF)</span></div><div><b>9,840.53</b><span>RMSE</span></div><div><b>20</b><span>Columns after cleaning</span></div><div><b>$899.9M</b><span>Sales in scope</span></div></div>
+      <figure class="case-fig">
+        <img src="/fig-adidas.jpg" alt="Feature importance from the tree ensemble on the Adidas sales data" width="1200" height="800" loading="lazy" decoding="async" />
+        <figcaption>Feature importance. The top three are all sales-derived, which is the finding and the caveat at once.</figcaption>
+      </figure>
+      <p>The repo's results table ranks random forest first at R² 0.9694 and RMSE 9,840.53, with gradient-boosted trees
+   within noise of it (0.9688 / 9,944.23), then a decision tree at 0.9533 and linear regression last at 0.9098.
+   The tree ensembles earn their place; the gap to linear regression is the part worth reading.</p>
+   <p>Feature importance lands on price × units, units sold and a sales flag. That is the honest conclusion: the
+   strongest predictors of operating profit are sales figures sitting next to it in the same row. The model is a
+   good description of the table, not a causal account of the business.</p>
+      <div class="case-limits"><section class="case-sec"><span class="num">Limits</span><h2>What this does not do</h2><p>Because the leading features are near-duplicates of the target, R² 0.97 overstates what was learned. The
+   repository states the caveat in the same breath as the result, which is the right place for it.</p>
+   <p>There is no time-based split, so the score says nothing about predicting a future quarter. Geography and
+   retailer are treated as plain categoricals with no correction for how unevenly the data covers them. A defensible
+   next step would be a model that predicts profit from inputs available before the sale — price, product, channel,
+   region — with the sales totals removed.</p></section></div>
+      <div class="case-foot">
+        <a class="btn" href="https://github.com/MohamedNady235/Adidas-US-Sales-Analysis" target="_blank" rel="noopener">Repository<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="case-next" href="/work/pharmacy-database.html">Next case<b>Pharmacy Management Database</b></a>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

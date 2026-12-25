@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Water Jug Problem Solver — case study — Mohamed Nady</title>
+<meta name="description" content="Four uninformed searches, one problem, and a measured answer to &quot;does the algorithm actually matter?&quot;" />
+<meta name="author" content="Mohamed Nady Mousa" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0c0f" />
+<link rel="canonical" href="https://mohamednady235.github.io/work/water-jug-solver.html" />
+<link rel="alternate" hreflang="en" href="https://mohamednady235.github.io/work/water-jug-solver.html" />
+<link rel="alternate" hreflang="ar" href="https://mohamednady235.github.io/ar/work/water-jug-solver.html" />
+<link rel="alternate" hreflang="x-default" href="https://mohamednady235.github.io/work/water-jug-solver.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Mohamed Nady Mousa" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Water Jug Problem Solver — case study" />
+<meta property="og:description" content="Four uninformed searches, one problem, and a measured answer to &quot;does the algorithm actually matter?&quot;" />
+<meta property="og:url" content="https://mohamednady235.github.io/work/water-jug-solver.html" />
+<meta property="og:image" content="https://mohamednady235.github.io/og/cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Mohamed Nady — data analysis and machine learning" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Water Jug Problem Solver — case study" />
+<meta name="twitter:description" content="Four uninformed searches, one problem, and a measured answer to &quot;does the algorithm actually matter?&quot;" />
+<meta name="twitter:image" content="https://mohamednady235.github.io/og/cover.png" />
+<link rel="stylesheet" href="/fonts.css" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/work/case.css" />
+</head>
+<body>
+<div class="case-top">
+  <div class="wrap">
+    <a class="case-back" href="/#work"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> All work</a>
+    <a class="case-brand" href="/">Mohamed <i>Nady</i></a>
+  </div>
+</div>
+<main>
+  <div class="wrap">
+    <header class="case-hero">
+      <p class="case-eyebrow"><b>Case study 04</b><span>Algorithms</span></p>
+      <h1>Water Jug Problem Solver</h1>
+      <p class="case-standfirst">Four uninformed searches, one problem, and a measured answer to &quot;does the algorithm actually matter?&quot;</p>
+      <dl class="case-meta"><div><dt>Course</dt><dd>Artificial Intelligence</dd></div><div><dt>Algorithms</dt><dd>BFS, DFS, IDS, UCS</dd></div><div><dt>Interface</dt><dd>Python / Tkinter</dd></div><div><dt>Measures</dt><dd>Nodes, time, steps, cost</dd></div></dl>
+    </header>
+    <div class="case-body">
+      <p class="case-lead">The water jug problem is small enough to solve by hand and structured enough to expose the difference between
+  search strategies. The interesting output is not the solution — it is the cost of finding it, measured four ways
+  on the same state space.</p>
+      <section class="case-sec"><span class="num">01</span><h2>The problem</h2>
+    <p>Two jugs with different capacities, a target volume, and six legal moves: fill either jug, empty either jug,
+    pour one into the other until the source empties or the target fills. A state is the pair of volumes; the search
+    space is finite and small, which is what makes the comparison clean.</p></section><section class="case-sec"><span class="num">02</span><h2>The method</h2>
+    <p>Breadth-first search, depth-first search, iterative deepening and uniform cost search over the same state
+    representation and the same six actions, so any difference in the numbers comes from the strategy alone. Each run
+    records nodes expanded, execution time, solution length and total cost.</p>
+    <p>BFS and DFS are compared for completeness and memory; IDS for whether repeated depth-limited passes cost more
+    than the memory they save; UCS for what happens when step cost stops being uniform.</p></section><section class="case-sec"><span class="num">03</span><h2>The interface</h2>
+    <p>A Tkinter window takes the capacities and the target, runs the chosen search and plays the solution back as an
+    animation with play, pause, step and reset. The animation is not decoration: watching the pours is how you check
+    that the move sequence is legal.</p></section>
+      <div class="case-stats"><div><b>4</b><span>Search algorithms</span></div><div><b>6</b><span>Legal moves</span></div><div><b>1</b><span>Shared state model</span></div><div><b>0</b><span>Heuristics</span></div></div>
+      <figure class="case-fig">
+        <img src="/fig-jug.jpg" alt="Nodes expanded by BFS, DFS, IDS and UCS on a 4L and 3L jug problem" width="1200" height="800" loading="lazy" decoding="async" />
+        <figcaption>Nodes expanded on the same instance. The ordering is the result; the absolute numbers are small by design.</figcaption>
+      </figure>
+      <p>On the same instance the four strategies expand very different numbers of nodes to reach the same solution,
+   which is the point of the exercise: uninformed search is not one algorithm with variations, it is a set of
+   trade-offs between memory, work and optimality.</p>
+      <div class="case-limits"><section class="case-sec"><span class="num">Limits</span><h2>What this does not do</h2><p>This was a five-person course project, and the contribution split is published in the repository: the state
+   representation and six actions, BFS and DFS, the GUI and animation, the testing, and the two searches I wrote —
+   IDS and UCS.</p>
+   <p>The searches are uninformed, so there is no heuristic and no comparison against A*, which is the obvious next
+   step and the one that would make the numbers interesting at scale. The state space is tiny, so absolute timings
+   are noise; only the node counts are worth reading. The GUI is Tkinter and desktop-only.</p></section></div>
+      <div class="case-foot">
+        <a class="btn" href="https://github.com/MohamedNady235/Water-Jug-Problem-Solver" target="_blank" rel="noopener">Repository<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="case-next" href="/work/online-retail-ii.html">Next case<b>Online Retail II Customer Analytics</b></a>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

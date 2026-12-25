@@ -1,0 +1,47 @@
+
+/* case-study pages: same tokens as the site, one centred reading column */
+main .wrap{max-width:840px}
+.case-top{position:sticky;top:0;z-index:20;background:rgba(10,12,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.case-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+.case-top a{color:var(--ink);text-decoration:none}
+.case-back{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:8px;transition:color .25s ease}
+.case-back:hover{color:var(--accent-bright)}
+.case-brand{font-family:var(--font-display);font-size:20px;letter-spacing:.01em}
+.case-brand i{color:var(--accent);font-style:italic}
+.case-hero{padding:clamp(48px,9vw,104px) 0 clamp(28px,5vw,44px)}
+.case-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 22px}
+.case-eyebrow b{color:var(--accent);font-weight:500}
+.case-hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(38px,6.4vw,76px);line-height:1.02;letter-spacing:-.01em;margin:0 0 22px;max-width:16ch}
+.case-standfirst{font-size:clamp(17px,2.1vw,22px);line-height:1.5;color:var(--ink-2);max-width:44ch;margin:0}
+.case-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:clamp(32px,5vw,52px) 0 0}
+.case-meta div{background:var(--bg);padding:16px 18px}
+.case-meta dt{font-family:var(--font-mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+.case-meta dd{margin:0;font-size:15px;color:var(--ink)}
+.case-body{padding:clamp(40px,6vw,72px) 0 0}
+.case-lead{font-size:clamp(17px,1.9vw,20px);line-height:1.72;color:var(--ink-2);max-width:68ch;margin:0 0 clamp(36px,5vw,56px)}
+.case-sec{max-width:68ch;margin:0 0 clamp(40px,6vw,64px)}
+.case-sec h2{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3.4vw,38px);line-height:1.12;margin:0 0 16px}
+.case-sec .num{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--accent);display:block;margin:0 0 10px}
+.case-sec p{margin:0 0 16px;line-height:1.75;color:var(--ink-2)}
+.case-sec p:last-child{margin-bottom:0}
+.case-sec code{font-family:var(--font-mono);font-size:.88em;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink)}
+.case-fig{margin:0 0 clamp(40px,6vw,64px)}
+.case-fig img{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:block}
+.case-fig figcaption{font-family:var(--font-mono);font-size:11px;line-height:1.7;color:var(--muted);margin-top:12px;max-width:70ch}
+.case-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 clamp(40px,6vw,64px)}
+.case-stats div{background:var(--surface);padding:20px 18px}
+.case-stats b{display:block;font-family:var(--font-display);font-size:clamp(24px,3vw,34px);line-height:1;color:var(--ink);margin-bottom:8px}
+.case-stats span{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.case-limits{background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(40px,6vw,64px) 0;margin:0 0 clamp(40px,6vw,64px)}
+.case-limits .case-sec{margin-bottom:0}
+.case-foot{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding:0 0 clamp(56px,8vw,96px)}
+.case-next{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s ease}
+.case-next:hover{color:var(--accent-bright)}
+.case-next b{display:block;font-family:var(--font-display);font-size:20px;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:6px}
+@media (max-width:760px){
+  .case-meta,.case-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case-hero h1{max-width:22ch}
+}
+@media (max-width:420px){
+  .case-meta dd{font-size:14px}
+}
