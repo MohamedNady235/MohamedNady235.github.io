@@ -583,4 +583,8 @@ document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('.lang-switch') : null;
   if (!a) return;
   try { localStorage.setItem('mn-lang', a.getAttribute('hreflang') || ''); } catch (err) {}
+  // keep the visitor on the section they are reading when they switch language
+  if (window.location.hash.length > 1) {
+    a.setAttribute('href', a.getAttribute('href').split('#')[0] + window.location.hash);
+  }
 }, true);

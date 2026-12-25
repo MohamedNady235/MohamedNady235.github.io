@@ -37,7 +37,7 @@
 <link rel="stylesheet" href="fonts.css" />
 <link rel="stylesheet" href="styles.css?v=13" />
 <script>document.documentElement.classList.add('js');</script>
-<script>try{if(localStorage.getItem('mn-lang')==='ar'){location.replace('/ar/');}}catch(e){}</script>
+<script>try{if(localStorage.getItem('mn-lang')==='ar'){location.replace('/ar/'+location.hash);}}catch(e){}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1313,7 +1313,7 @@
   <a href="#contact" class="rail-link" data-target="contact"><span class="rail-n">06</span><span class="rail-l">Contact</span></a>
 </nav>
 
-<script src="script.js?v=12" defer></script>
+<script src="script.js?v=13" defer></script>
   <!-- GoatCounter: cookieless visit counter, async so it never blocks first paint -->
   <script data-goatcounter="https://mohamednady.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
