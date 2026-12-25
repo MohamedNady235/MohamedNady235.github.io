@@ -36,7 +36,7 @@
 <link rel="preload" href="/fonts/Amiri-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/fonts.css" />
-<link rel="stylesheet" href="/styles.css?v=13" />
+<link rel="stylesheet" href="/styles.css?v=14" />
 <link rel="stylesheet" href="/ar/ar.css?v=1" />
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -47,9 +47,9 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="محمد نادي، إلى الأعلى">
+    <a class="brand" href="#top">
       <span class="brand-mark" aria-hidden="true">MN</span>
-      <span class="brand-text">Mohamed Nady</span>
+      <span class="brand-text">Mohamed Nady</span><span class="sr-only">، إلى الأعلى</span>
     </a>
     <nav class="nav" aria-label="الأقسام">
       <ul>
@@ -112,6 +112,10 @@
           <span class="hero-now-k">الآن</span>
           <span class="hero-now-v">PySpark و Power BI و Tableau</span>
         </p>
+        <p class="hero-now hero-open hero-anim" style="--d:.46s">
+          <span class="hero-now-k">متاح لـ</span>
+          <span class="hero-now-v">تدريب في تحليل البيانات</span>
+        </p>
         <div class="hero-cta hero-anim" style="--d:.48s">
           <a class="btn btn-primary" href="#work">
             شاهد أعمالي
@@ -149,22 +153,22 @@
         <div class="metric">
           <dt>مبيعات محلَّلة</dt>
           <dd><span class="num" data-count="899.9" data-decimals="1" data-prefix="$" data-suffix="M">$899.9M</span></dd>
-          <p class="metric-note">Adidas US، 9,644 سجل</p>
+          <dd class="metric-note">Adidas US، 9,644 سجل</dd>
         </div>
         <div class="metric">
           <dt>ROC-AUC على الاختبار</dt>
           <dd><span class="num" data-count="0.841" data-decimals="3">0.841</span></dd>
-          <p class="metric-note">موديل أداء الطلاب</p>
+          <dd class="metric-note">موديل أداء الطلاب</dd>
         </div>
         <div class="metric">
           <dt>أفضل R&sup2;</dt>
           <dd><span class="num" data-count="0.9694" data-decimals="4">0.9694</span></dd>
-          <p class="metric-note">موديل انحدار الربح</p>
+          <dd class="metric-note">موديل انحدار الربح</dd>
         </div>
         <div class="metric">
           <dt>استعلامات SQL</dt>
           <dd><span class="num" data-count="60" data-decimals="0" data-suffix="+">60+</span></dd>
-          <p class="metric-note">قاعدة بيانات الصيدلية</p>
+          <dd class="metric-note">قاعدة بيانات الصيدلية</dd>
         </div>
       </dl>
     </div>
@@ -1086,6 +1090,22 @@
           </div>
         </li>
       </ul>
+
+      <div class="edu reveal">
+        <p class="eyebrow edu-eyebrow">التعليم</p>
+        <ul class="xp-list">
+          <li class="xp" style="--i:0">
+            <div class="xp-meta">
+              <span class="xp-org">جامعة بني سويف الوطنية</span>
+              <span class="xp-when">التخرج المتوقع 2027</span>
+            </div>
+            <div class="xp-body">
+              <h3>علوم الحاسب والذكاء الاصطناعي</h3>
+              <p>الفرقة الثالثة، مصر. التخرج المتوقع 2027.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
