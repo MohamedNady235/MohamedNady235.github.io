@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>محمد نادي — تحليل البيانات وتعلّم الآلة</title>
+<meta name="description" content="محمد نادي — طالب علوم حاسب وذكاء اصطناعي في جامعة بني سويف الوطنية، مصر. مشاريع Python وSQL وPySpark، ولكل مشروع تقرير مكتوب." />
+<meta name="author" content="Mohamed Nady Mousa" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="google-site-verification" content="kb2Ti0weC_UFuwkC9F93dwc26p4SBU3a2EVrWBrBwA8" />
+<meta name="theme-color" content="#0b0d10" />
+<link rel="canonical" href="https://mohamednady235.github.io/ar/" />
+<link rel="alternate" hreflang="en" href="https://mohamednady235.github.io/" />
+<link rel="alternate" hreflang="ar" href="https://mohamednady235.github.io/ar/" />
+<link rel="alternate" hreflang="x-default" href="https://mohamednady235.github.io/" />
+<meta property="og:type" content="profile" />
+<meta property="og:site_name" content="Mohamed Nady Mousa" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="محمد نادي — تحليل البيانات وتعلّم الآلة" />
+<meta property="og:description" content="محمد نادي — طالب علوم حاسب وذكاء اصطناعي في جامعة بني سويف الوطنية، مصر. مشاريع Python وSQL وPySpark، ولكل مشروع تقرير مكتوب." />
+<meta property="og:url" content="https://mohamednady235.github.io/ar/" />
+<meta property="og:image" content="https://mohamednady235.github.io/portrait.jpg" />
+<meta property="og:image:width" content="640" />
+<meta property="og:image:height" content="800" />
+<meta property="og:image:alt" content="Mohamed Nady Mousa" />
+<meta property="profile:first_name" content="Mohamed" />
+<meta property="profile:last_name" content="Nady Mousa" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="محمد نادي — تحليل البيانات وتعلّم الآلة" />
+<meta name="twitter:description" content="محمد نادي — طالب علوم حاسب وذكاء اصطناعي في جامعة بني سويف الوطنية، مصر. مشاريع Python وSQL وPySpark، ولكل مشروع تقرير مكتوب." />
+<meta name="twitter:image" content="https://mohamednady235.github.io/portrait.jpg" />
+<meta name="twitter:image:alt" content="Mohamed Nady Mousa" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="/fonts/IBMPlexSansArabic-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Amiri-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/fonts.css" />
+<link rel="stylesheet" href="/styles.css?v=13" />
+<link rel="stylesheet" href="/ar/ar.css?v=1" />
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="محمد نادي، إلى الأعلى">
+      <span class="brand-mark" aria-hidden="true">MN</span>
+      <span class="brand-text">Mohamed Nady</span>
+    </a>
+    <nav class="nav" aria-label="الأقسام">
+      <ul>
+        <li><a href="#work">أعمالي</a></li>
+        <li><a href="#about">نبذة</a></li>
+        <li class="nav-cert"><a href="#certificates">الشهادات</a></li>
+        <li><a href="#experience">الخبرة</a></li>
+        <li class="nav-vol"><a href="#volunteering">التطوّع</a></li>
+        <li><a href="#contact">تواصل</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch" href="/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+    <a class="header-mail" href="mailto:nadym1761@gmail.com">
+      <span>راسلني</span>
+      <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <button class="menu-btn" type="button" aria-label="افتح القائمة" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-btn-bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="الأقسام">
+    <ul>
+      <li><a href="#work"><span class="mm-n">01</span><span>أعمالي</span></a></li>
+      <li><a href="#about"><span class="mm-n">02</span><span>نبذة</span></a></li>
+      <li><a href="#certificates"><span class="mm-n">03</span><span>الشهادات</span></a></li>
+      <li><a href="#experience"><span class="mm-n">04</span><span>الخبرة</span></a></li>
+      <li><a href="#volunteering"><span class="mm-n">05</span><span>التطوّع</span></a></li>
+      <li><a href="#contact"><span class="mm-n">06</span><span>تواصل</span></a></li>
+    </ul>
+  </nav>
+  <div class="mm-foot">
+    <span class="mm-foot-label">البريد</span>
+    <a href="mailto:nadym1761@gmail.com">nadym1761@gmail.com</a>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-inner">
+      <div class="hero-top">
+        <p class="eyebrow hero-eyebrow hero-anim" style="--d:.05s">
+          <span class="dot" aria-hidden="true"></span>
+          <span>علوم الحاسب والذكاء الاصطناعي<span class="sep">&nbsp;/&nbsp;</span>السنة الثالثة<span class="sep">&nbsp;/&nbsp;</span>مصر</span>
+        </p>
+        <h1 class="hero-title">
+          <span class="hero-line"><span class="hero-word" aria-hidden="true"><span class="lt" style="--d:0.120s">M</span><span class="lt" style="--d:0.165s">o</span><span class="lt" style="--d:0.210s">h</span><span class="lt" style="--d:0.255s">a</span><span class="lt" style="--d:0.300s">m</span><span class="lt" style="--d:0.345s">e</span><span class="lt" style="--d:0.390s">d</span></span><span class="sr-only">Mohamed</span></span>
+          <span class="hero-line hero-line-2"><span class="hero-word" aria-hidden="true"><em><span class="lt" style="--d:0.500s">N</span><span class="lt" style="--d:0.545s">a</span><span class="lt" style="--d:0.590s">d</span><span class="lt" style="--d:0.635s">y</span></em><svg class="hero-swash" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M2 10 C 62 3, 156 2, 298 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="sr-only">Nady</span></span>
+        </h1>
+        <p class="hero-role hero-anim" style="--d:.3s">تحليل البيانات، وتعلّم الآلة، والكتابة عنها.</p>
+        <p class="hero-lede hero-anim" style="--d:.38s">
+          آخذ البيانات من ملفها الخام إلى موديل أستطيع شرحه: تنظيف، واستكشاف، ومقارنة بين الموديلات بالتحقّق المتقاطع، وتقرير يقول أين يفشل الموديل لا أين ينجح فقط.
+        </p>
+        <p class="hero-now hero-anim" style="--d:.44s">
+          <span class="hero-now-k">الآن</span>
+          <span class="hero-now-v">PySpark و Power BI و Tableau</span>
+        </p>
+        <div class="hero-cta hero-anim" style="--d:.48s">
+          <a class="btn btn-primary" href="#work">
+            شاهد أعمالي
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://drive.google.com/uc?export=download&amp;id=1hJookleaRDWmIeO3Ye_aIK8SVKJDO8Qz" download>
+            حمّل السيرة الذاتية
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5m0 0 3-3m-3 3-3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="mailto:nadym1761@gmail.com">راسلني</a>
+        </div>
+      </div>
+
+      <figure class="hero-portrait hero-anim" style="--d:.54s">
+        <div class="portrait-frame">
+          <picture>
+            <source srcset="/portrait.webp" type="image/webp" />
+            <img src="/portrait.jpg" width="640" height="800" alt="صورة نصفية لمحمد نادي ينظر إلى الكاميرا." decoding="async" fetchpriority="high" />
+          </picture>
+          <span class="portrait-scan" aria-hidden="true"></span>
+          <span class="portrait-corner c1" aria-hidden="true"></span>
+          <span class="portrait-corner c2" aria-hidden="true"></span>
+          <span class="portrait-corner c3" aria-hidden="true"></span>
+          <span class="portrait-corner c4" aria-hidden="true"></span>
+        </div>
+        <figcaption class="portrait-cap">
+          <span>السنة الثالثة</span>
+          <span>حاسب وذكاء اصطناعي</span>
+          <span>مصر</span>
+        </figcaption>
+      </figure>
+      </div>
+
+      <dl class="metrics-strip hero-anim" style="--d:.56s">
+        <div class="metric">
+          <dt>مبيعات محلَّلة</dt>
+          <dd><span class="num" data-count="899.9" data-decimals="1" data-prefix="$" data-suffix="M">$899.9M</span></dd>
+          <p class="metric-note">Adidas US، 9,644 سجل</p>
+        </div>
+        <div class="metric">
+          <dt>ROC-AUC على الاختبار</dt>
+          <dd><span class="num" data-count="0.841" data-decimals="3">0.841</span></dd>
+          <p class="metric-note">موديل أداء الطلاب</p>
+        </div>
+        <div class="metric">
+          <dt>أفضل R&sup2;</dt>
+          <dd><span class="num" data-count="0.9766" data-decimals="4">0.9766</span></dd>
+          <p class="metric-note">موديل انحدار الربح</p>
+        </div>
+        <div class="metric">
+          <dt>استعلامات SQL</dt>
+          <dd><span class="num" data-count="60" data-decimals="0" data-suffix="+">60+</span></dd>
+          <p class="metric-note">قاعدة بيانات الصيدلية</p>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+        <span class="ticker-item">Python</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">pandas</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">scikit-learn</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">PySpark</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">Spark SQL</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">T-SQL</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">SQL Server</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">Power BI</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">Tableau</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">Excel</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">Power Query</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">Matplotlib</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+        <span class="ticker-item">Git</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+    </div>
+  </div>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="idx">01</span> أعمال مختارة</p>
+        <h2>خمسة مشاريع، ولكل مشروع تقريره.</h2>
+        <p class="section-lede">كل مستودع بالأسفل ينتهي بتقرير مكتوب، لأن رقمًا بلا طريقة قياسه مجرد تخمين.</p>
+      </header>
+
+      <nav class="work-index reveal" aria-label="المشاريع في هذا القسم">
+        <a class="wi-item is-on" href="#work-01" aria-current="true">
+          <span class="wi-n" aria-hidden="true">01</span>
+          <span class="wi-body">
+            <span class="wi-t">Portuguese Student Performance</span>
+            <span class="wi-c">تعلّم الآلة</span>
+          </span>
+        </a>
+        <a class="wi-item" href="#work-02">
+          <span class="wi-n" aria-hidden="true">02</span>
+          <span class="wi-body">
+            <span class="wi-t">Adidas US Sales Analysis</span>
+            <span class="wi-c">بيانات ضخمة</span>
+          </span>
+        </a>
+        <a class="wi-item" href="#work-03">
+          <span class="wi-n" aria-hidden="true">03</span>
+          <span class="wi-body">
+            <span class="wi-t">Pharmacy Management Database</span>
+            <span class="wi-c">قواعد بيانات</span>
+          </span>
+        </a>
+        <a class="wi-item" href="#work-04">
+          <span class="wi-n" aria-hidden="true">04</span>
+          <span class="wi-body">
+            <span class="wi-t">Water Jug Problem Solver</span>
+            <span class="wi-c">خوارزميات</span>
+          </span>
+        </a>
+        <a class="wi-item" href="#work-05">
+          <span class="wi-n" aria-hidden="true">05</span>
+          <span class="wi-body">
+            <span class="wi-t">Online Retail II Customer Analytics</span>
+            <span class="wi-c">تحليلات العملاء</span>
+          </span>
+        </a>
+      </nav>
+      <div class="work-stack">
+        <article class="work-card reveal" id="work-01" style="--i:0; --s:0">
+          <span class="wc-ghost" aria-hidden="true">01</span>
+          <div class="wc-text">
+          <div class="card-head">
+            <p class="card-cat">تعلّم الآلة</p>
+            <span class="card-index" aria-hidden="true">01 <i>/ 05</i></span>
+          </div>
+          <h3>Portuguese Student Performance</h3>
+          <p class="card-body">
+            تنقيب في بيانات 374 طالبًا لتحديد المعرّضين لخطر الرسوب. استُبعدت الدرجات السابقة والنهائية من المدخلات حتى لا يرى الموديل الإجابة، وقُورنت خمسة مصنّفات بالتحقّق المتقاطع الخماسي. تقدّم الانحدار اللوجستي: ROC-AUC على الاختبار 0.841، واستدعاء 83% لفئة الراسبين، وهي الفئة التي تهم حين تكون القسمة 344 ناجحًا مقابل 30 راسبًا.
+          </p>
+          <dl class="card-metrics">
+            <div><dt>دقة Macro F1</dt><dd>0.68</dd></div>
+            <div><dt>ROC-AUC</dt><dd>0.841</dd></div>
+            <div><dt>استدعاء الراسبين</dt><dd>83%</dd></div>
+          </dl>
+          <p class="card-tags">Python &middot; scikit-learn &middot; pandas &middot; Matplotlib</p>
+          <a class="card-link" href="https://github.com/MohamedNady235/Portuguese-Student-Performance" target="_blank" rel="noopener">
+            المستودع
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          </div>
+          <div class="wc-viz" data-fig="01">
+            <img src="/fig-portuguese.jpg" alt="ROC curves for the five classifiers on the Portuguese student test set" width="900" height="788" loading="lazy" decoding="async">
+          </div>
+        </article>
+
+        <article class="work-card reveal" id="work-02" style="--i:1; --s:1">
+          <span class="wc-ghost" aria-hidden="true">02</span>
+          <div class="wc-text">
+          <div class="card-head">
+            <p class="card-cat">بيانات ضخمة</p>
+            <span class="card-index" aria-hidden="true">02 <i>/ 05</i></span>
+          </div>
+          <h3>Adidas US Sales Analysis</h3>
+          <p class="card-body">
+            تحليل شامل لـ 9,644 سجل مبيعات أمريكية بقيمة تقارب 899.9 مليون دولار. تنظيف، وتحويلات RDD، وتجميع بـ DataFrame، وSpark SQL بدوال النوافذ، ثم أربعة موديلات انحدار في MLlib للتنبؤ بربح التشغيل. كان الأفضل Gradient-Boosted Trees بـ R² 0.9766 وRMSE 8,604، مع تحفّظ مكتوب في التقرير: أقوى المتغيرات أرقام مبيعات قريبة من الهدف.
+          </p>
+          <dl class="card-metrics">
+            <div><dt>أفضل R&sup2;</dt><dd>0.9766</dd></div>
+            <div><dt>RMSE</dt><dd>8,604</dd></div>
+            <div><dt>الموديلات</dt><dd>4</dd></div>
+          </dl>
+          <p class="card-tags">PySpark &middot; Spark SQL &middot; Spark MLlib</p>
+          <a class="card-link" href="https://github.com/MohamedNady235/Adidas-US-Sales-Analysis" target="_blank" rel="noopener">
+            المستودع
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          </div>
+          <div class="wc-viz" data-fig="02">
+            <img src="/fig-adidas.jpg" alt="Feature importance from the gradient-boosted model on the Adidas sales data" width="1200" height="720" loading="lazy" decoding="async">
+          </div>
+        </article>
+
+        <article class="work-card reveal" id="work-03" style="--i:2; --s:2">
+          <span class="wc-ghost" aria-hidden="true">03</span>
+          <div class="wc-text">
+          <div class="card-head">
+            <p class="card-cat">قواعد بيانات</p>
+            <span class="card-index" aria-hidden="true">03 <i>/ 05</i></span>
+          </div>
+          <h3>Pharmacy Management Database</h3>
+          <p class="card-body">
+            مخطّط T-SQL من عشرة جداول لسلسلة صيدليات، أُعيد بناؤه من سكربت بداية لم يكن ليبقى في الاستخدام الحقيقي: الطلبات مقسومة إلى رأس وسطور، وسعر الوحدة منسوخ على كل سطر ليحفظ الطلب القديم سعره، وقيود على المخزون، وإجماليات الطلب نُقلت إلى View. يأتي مع ERD، وأكثر من 60 استعلامًا، و9 Views، و12 إجراءً مخزّنًا.
+          </p>
+          <dl class="card-metrics">
+            <div><dt>الجداول</dt><dd>10</dd></div>
+            <div><dt>الاستعلامات</dt><dd>60+</dd></div>
+            <div><dt>الإجراءات</dt><dd>12</dd></div>
+          </dl>
+          <p class="card-tags">T-SQL &middot; SQL Server &middot; ERD</p>
+          <a class="card-link" href="https://github.com/MohamedNady235/Pharmacy-Database-Project" target="_blank" rel="noopener">
+            المستودع
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          </div>
+          <div class="wc-viz" data-fig="03">
+            <img src="/fig-pharmacy.jpg" alt="Entity relationship diagram of the ten-table pharmacy schema" width="900" height="863" loading="lazy" decoding="async">
+          </div>
+        </article>
+
+        <article class="work-card reveal" id="work-04" style="--i:3; --s:3">
+          <span class="wc-ghost" aria-hidden="true">04</span>
+          <div class="wc-text">
+          <div class="card-head">
+            <p class="card-cat">خوارزميات</p>
+            <span class="card-index" aria-hidden="true">04 <i>/ 05</i></span>
+          </div>
+          <h3>Water Jug Problem Solver</h3>
+          <p class="card-body">
+            مشروع جماعي يحل مشكلة الوعاءين بأربع خوارزميات بحث غير مُعلِمة: BFS وDFS والتعميق التكراري والبحث بالتكلفة الموحّدة. أنا كتبت تنفيذ IDS وUCS. التطبيق يأخذ سعات الأوعية والهدف، ويحرّك السكب، ويقارن الخوارزميات الأربع في عدد العُقد المفتوحة ووقت التشغيل وطول الحل والتكلفة الكلية.
+          </p>
+          <dl class="card-metrics">
+            <div><dt>الخوارزميات</dt><dd>4</dd></div>
+            <div><dt>العمليات</dt><dd>6</dd></div>
+            <div><dt>واجهة رسومية</dt><dd>متحركة</dd></div>
+          </dl>
+          <p class="card-tags">Python &middot; Tkinter &middot; Search</p>
+          <a class="card-link" href="https://github.com/MohamedNady235/Water-Jug-Problem-Solver" target="_blank" rel="noopener">
+            المستودع
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          </div>
+          <div class="wc-viz" data-fig="04">
+            <img src="/fig-jug.jpg" alt="Nodes expanded by BFS, DFS, IDS and UCS on a 4L and 3L jug problem" width="1200" height="720" loading="lazy" decoding="async">
+          </div>
+        </article>
+
+        <article class="work-card reveal" id="work-05" style="--i:4; --s:4">
+          <span class="wc-ghost" aria-hidden="true">05</span>
+          <div class="wc-text">
+          <div class="card-head">
+            <p class="card-cat">تحليلات العملاء</p>
+            <span class="card-index" aria-hidden="true">05 <i>/ 05</i></span>
+          </div>
+          <h3>Online Retail II Customer Analytics</h3>
+          <p class="card-body">
+            1.07 مليون معاملة من متجر هدايا بريطاني على الإنترنت، نُظّفت إلى 775,543 صفًا ومرّت بمسار PySpark كامل: RDD وDataFrame وSpark SQL، ثم تقسيم العملاء والتنبؤ في MLlib. تحليل RFM بـ SQL يضع 1,576 عميلًا من فئة Champions خلف نحو 70% من الإيرادات، وKMeans يقسم القاعدة نصفين عند silhouette 0.5991، وGradient-Boosted Trees يتنبأ بشراء متكرر خلال 90 يومًا بـ ROC-AUC 0.8643 على الـ hold-out. والرقم الأصدق هو التحقّق المتقاطع: 0.7727 على 3 folds.
+          </p>
+          <dl class="card-metrics">
+            <div><dt>ROC-AUC</dt><dd>0.8643</dd></div>
+            <div><dt>Silhouette</dt><dd>0.5991</dd></div>
+            <div><dt>صفوف نظيفة</dt><dd>775,543</dd></div>
+          </dl>
+          <p class="card-tags">PySpark &middot; Spark SQL &middot; Spark MLlib</p>
+          <a class="card-link" href="https://github.com/MohamedNady235/Online-Retail-II-Customer-Analytics" target="_blank" rel="noopener">
+            المستودع
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          </div>
+          <div class="wc-viz" data-fig="05">
+            <img src="/fig-retail.jpg" alt="KMeans segments by share of revenue on the Online Retail II customers" width="900" height="504" loading="lazy" decoding="async">
+          </div>
+        </article>
+      </div>
+
+      <div class="also reveal">
+        <p class="eyebrow">أيضًا بنيتُ</p>
+        <ul class="also-list">
+          <li>
+            <a href="https://github.com/MohamedNady235/Misuo" target="_blank" rel="noopener">
+              <span class="also-title">لوحة مبيعات MISUO</span>
+              <span class="also-desc">لوحة في Excel لمتجر أثاث: جداول محورية، وبطاقات مؤشرات، ورسوم، ومقاطع تصفية على 82 طلبًا منظّفًا.</span>
+              <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/MohamedNady235/CPU-Scheduling-Simulator" target="_blank" rel="noopener">
+              <span class="also-title">محاكي جدولة المعالج</span>
+              <span class="also-desc">مجدوِل FCFS بـ Python بواجهة Tkinter ومخطط Gantt، يعرض وقت الإنجاز والدوران والانتظار.</span>
+              <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+          <li class="also-plain">
+            <span class="also-title">موقع مطعم شجرة الدر</span>
+            <span class="also-desc">موقع للمطعم، مبني حول طريقة قراءة الصفحات والتنقّل فيها.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="about">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="idx">02</span> نبذة</p>
+        <h2>بيانات نظيفة، وموديلات صادقة، وتقرير مكتوب كما يجب.</h2>
+      </header>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>
+            أنا طالب في السنة الثالثة بكلية علوم الحاسب والذكاء الاصطناعي في جامعة بني سويف الوطنية بمصر، وأتخرّج في 2027. معظم ما أبنيه يبدأ كملف خام وينتهي بتقرير مكتوب: أنظّف البيانات، وأفحصها، وأقارن الموديلات كما ينبغي، ثم أقول ما تدعمه النتائج وما لا تدعمه.
+          </p>
+          <p>
+            الجزء الأخير هو ما يهمّني. مشروع أداء الطلاب يعمل على 344 ناجحًا مقابل 30 راسبًا، فدقّة 84% لا تعني الكثير وحدها؛ الرقم الذي يستحق المتابعة هو استدعاء 83% لفئة الراسبين، والتقرير يقول بصراحة إن ستة طلاب راسبين في مجموعة الاختبار عدد أقل من أن يُوثق به. موديل Adidas يسجّل R² 0.9766، والتقرير يشرح لماذا يجامله هذا الرقم.
+          </p>
+          <p>
+            أتعمّق الآن في البيانات الضخمة بـ PySpark، وفي لوحات المعلومات بـ Power BI وTableau.
+          </p>
+          <p class="about-note">
+            خارج الدراسة أعمل على دبلومة تحليل بيانات، وحدةً بعد أخرى، وأحتفظ بالشهادات.
+          </p>
+        </div>
+        <div class="skills reveal" style="--i:1">
+          <h3 class="skills-title">الأدوات</h3>
+          <dl>
+            <div class="skill-row"><dt>اللغات</dt><dd>Python, SQL (T-SQL), C++, Java</dd></div>
+            <div class="skill-row"><dt>التحليل</dt><dd>pandas, NumPy, Matplotlib, scikit-learn</dd></div>
+            <div class="skill-row"><dt>الإحصاء</dt><dd>تحليل وصفي، وتقييم الموديلات، والتحقّق المتقاطع</dd></div>
+            <div class="skill-row"><dt>بيانات ضخمة</dt><dd>PySpark (RDD, DataFrame, Spark SQL), Spark MLlib</dd></div>
+            <div class="skill-row"><dt>قواعد البيانات</dt><dd>تصميم مخططات ERD على Microsoft SQL Server</dd></div>
+            <div class="skill-row"><dt>التقارير</dt><dd>Power BI, Tableau, Excel, Power Query</dd></div>
+            <div class="skill-row"><dt>أخرى</dt><dd dir="ltr">Git, GitHub, HTML &amp; CSS</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+      <ol class="process reveal">
+        <li class="process-step"><span class="process-n">01</span><span class="process-t">الملف الخام</span><span class="process-d">الملف الفوضوي كما يصل.</span></li>
+        <li class="process-step"><span class="process-n">02</span><span class="process-t">تنظيف وفحص</span><span class="process-d">الأنواع، والتكرار، والقيم الناقصة، والقيم الشاذة.</span></li>
+        <li class="process-step"><span class="process-n">03</span><span class="process-t">استكشاف</span><span class="process-d">التوزيعات، والعلاقات، وأول الرسوم.</span></li>
+        <li class="process-step"><span class="process-n">04</span><span class="process-t">مقارنة الموديلات</span><span class="process-d">بالتحقّق المتقاطع، وبالمقياس الذي يناسب السؤال.</span></li>
+        <li class="process-step"><span class="process-n">05</span><span class="process-t">كتابة التقرير</span><span class="process-d">ما تدعمه النتيجة وما لا تدعمه.</span></li>
+      </ol>
+  </section>
+
+  <section class="section" id="certificates">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="idx">03</span> الشهادات</p>
+        <h2>تدريب أستطيع إثباته.</h2>
+        <p class="section-lede">كل شهادة بالأسفل أنهيتها فعلًا، وعليها الجهة والتاريخ. اختر مجالًا، وانزل في القائمة، واضغط أي صف ليفتح بالحجم الكامل.</p>
+      </header>
+      <div class="cert-bar reveal">
+        <div class="chips" role="group" aria-label="تصفية الشهادات حسب المجال">
+          <button type="button" class="chip is-on" data-filter="highlights" aria-pressed="true">المختارة<span class="chip-n">6</span></button>
+          <button type="button" class="chip" data-filter="data" aria-pressed="false">بيانات وذكاء أعمال<span class="chip-n">6</span></button>
+          <button type="button" class="chip" data-filter="ai" aria-pressed="false">ذكاء اصطناعي وسحابة<span class="chip-n">13</span></button>
+          <button type="button" class="chip" data-filter="code" aria-pressed="false">برمجة<span class="chip-n">8</span></button>
+          <button type="button" class="chip" data-filter="pro" aria-pressed="false">مهني<span class="chip-n">25</span></button>
+          <button type="button" class="chip" data-filter="all" aria-pressed="false">الكل<span class="chip-n">52</span></button>
+        </div>
+        <p class="cert-hint">52 شهادة، الأحدث أولًا.</p>
+      </div>
+      <div class="cert-layout">
+        <ul class="cert-list reveal">
+        <li class="cert-row" data-cat="data" data-feat="1">
+          <button type="button" class="cert-row-btn" data-full="/certs/tableau.jpg" data-sub="Mazen Analytics · Data Analysis Diploma 5 · Nov 2026" aria-label="عرض شهادة Tableau بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">01</span>
+            <span class="cr-main">
+              <span class="cr-name">Tableau</span>
+              <span class="cr-issuer">Mazen Analytics &middot; Data Analysis Diploma 5</span>
+            </span>
+            <span class="cr-date">Nov 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="data">
+          <button type="button" class="cert-row-btn" data-full="/certs/excel-for-data-analysis.jpg" data-sub="Mazen Analytics · Data Analysis Diploma 5 · Sep 2026" aria-label="عرض شهادة Excel for Data Analysis بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">02</span>
+            <span class="cr-main">
+              <span class="cr-name">Excel for Data Analysis</span>
+              <span class="cr-issuer">Mazen Analytics &middot; Data Analysis Diploma 5</span>
+            </span>
+            <span class="cr-date">Sep 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="data">
+          <button type="button" class="cert-row-btn" data-full="/certs/statistics.jpg" data-sub="Mazen Analytics · Data Analysis Diploma 5 · Sep 2026" aria-label="عرض شهادة Statistics بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">03</span>
+            <span class="cr-main">
+              <span class="cr-name">Statistics</span>
+              <span class="cr-issuer">Mazen Analytics &middot; Data Analysis Diploma 5</span>
+            </span>
+            <span class="cr-date">Sep 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="data">
+          <button type="button" class="cert-row-btn" data-full="/certs/business-basics.jpg" data-sub="Mazen Analytics · Data Analysis Diploma 5 · Sep 2026" aria-label="عرض شهادة Business Basics بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">04</span>
+            <span class="cr-main">
+              <span class="cr-name">Business Basics</span>
+              <span class="cr-issuer">Mazen Analytics &middot; Data Analysis Diploma 5</span>
+            </span>
+            <span class="cr-date">Sep 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="data" data-feat="1">
+          <button type="button" class="cert-row-btn" data-full="/certs/excel-with-copilot-ai-driven-data-analysis.jpg" data-sub="LinkedIn Learning · Sep 2026" aria-label="عرض شهادة Excel with Copilot: AI-Driven Data Analysis بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">05</span>
+            <span class="cr-main">
+              <span class="cr-name">Excel with Copilot: AI-Driven Data Analysis</span>
+              <span class="cr-issuer">LinkedIn Learning</span>
+            </span>
+            <span class="cr-date">Sep 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="data">
+          <button type="button" class="cert-row-btn" data-full="/certs/sql-server-database.jpg" data-sub="M3aarf · Aug 2026" aria-label="عرض شهادة SQL Server database بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">06</span>
+            <span class="cr-main">
+              <span class="cr-name">SQL Server database</span>
+              <span class="cr-issuer">M3aarf</span>
+            </span>
+            <span class="cr-date">Aug 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="ai">
+          <button type="button" class="cert-row-btn" data-full="/certs/internet-of-things-technology-and-applications.jpg" data-sub="Huawei ICT Academy · Dec 2026" aria-label="عرض شهادة Internet of Things Technology and Applications بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">07</span>
+            <span class="cr-main">
+              <span class="cr-name">Internet of Things Technology and Applications</span>
+              <span class="cr-issuer">Huawei ICT Academy</span>
+            </span>
+            <span class="cr-date">Dec 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="ai" data-feat="1">
+          <button type="button" class="cert-row-btn" data-full="/certs/hcia-security-v4-0.jpg" data-sub="Huawei ICT Academy · Dec 2026" aria-label="عرض شهادة HCIA-Security V4.0 بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">08</span>
+            <span class="cr-main">
+              <span class="cr-name">HCIA-Security V4.0</span>
+              <span class="cr-issuer">Huawei ICT Academy</span>
+            </span>
+            <span class="cr-date">Dec 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="ai">
+          <button type="button" class="cert-row-btn" data-full="/certs/cloud-computing-development-and-basic-concepts.jpg" data-sub="Huawei ICT Academy · Nov 2026" aria-label="عرض شهادة Cloud Computing: Development and Basic Concepts بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">09</span>
+            <span class="cr-main">
+              <span class="cr-name">Cloud Computing: Development and Basic Concepts</span>
+              <span class="cr-issuer">Huawei ICT Academy</span>
+            </span>
+            <span class="cr-date">Nov 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="ai" data-feat="1">
+          <button type="button" class="cert-row-btn" data-full="/certs/web-development-using-python-and-generative-ai-126-h.jpg" data-sub="Information Technology Institute (ITI) · Aug 2026" aria-label="عرض شهادة Web Development Using Python &amp; Generative AI (126 h) بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">10</span>
+            <span class="cr-main">
+              <span class="cr-name">Web Development Using Python &amp; Generative AI (126 h)</span>
+              <span class="cr-issuer">Information Technology Institute (ITI)</span>
+            </span>
+            <span class="cr-date">Aug 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="ai">
+          <button type="button" class="cert-row-btn" data-full="/certs/generative-ai-summer-internship.jpg" data-sub="CIB · Jul 2026" aria-label="عرض شهادة Generative AI — summer internship بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">11</span>
+            <span class="cr-main">
+              <span class="cr-name">Generative AI — summer internship</span>
+              <span class="cr-issuer">CIB</span>
+            </span>
+            <span class="cr-date">Jul 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="ai">
+          <button type="button" class="cert-row-btn" data-full="/certs/ai-literacy-empower-yourself.jpg" data-sub="MCIT · Microsoft · Fast Lane · Jun 2026" aria-label="عرض شهادة AI Literacy — Empower Yourself بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">12</span>
+            <span class="cr-main">
+              <span class="cr-name">AI Literacy — Empower Yourself</span>
+              <span class="cr-issuer">MCIT &middot; Microsoft &middot; Fast Lane</span>
+            </span>
+            <span class="cr-date">Jun 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="ai">
+          <button type="button" class="cert-row-btn" data-full="/certs/build-with-ai-workshop.jpg" data-sub="Google Developer Groups On Campus · Arab Open University" aria-label="عرض شهادة Build with AI workshop بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">13</span>
+            <span class="cr-main">
+              <span class="cr-name">Build with AI workshop</span>
+              <span class="cr-issuer">Google Developer Groups On Campus &middot; Arab Open University</span>
+            </span>
+            <span class="cr-date"></span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="ai">
+          <button type="button" class="cert-row-btn" data-full="/certs/ai-first-steps.jpg" data-sub="ZAD for Training · Mar 2026" aria-label="عرض شهادة AI First Steps بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">14</span>
+            <span class="cr-main">
+              <span class="cr-name">AI First Steps</span>
+              <span class="cr-issuer">ZAD for Training</span>
+            </span>
+            <span class="cr-date">Mar 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="ai">
+          <button type="button" class="cert-row-btn" data-full="/certs/introduction-to-artificial-intelligence.jpg" data-sub="Edraak · Nov 2025" aria-label="عرض شهادة Introduction to Artificial Intelligence بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">15</span>
+            <span class="cr-main">
+              <span class="cr-name">Introduction to Artificial Intelligence</span>
+              <span class="cr-issuer">Edraak</span>
+            </span>
+            <span class="cr-date">Nov 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="ai">
+          <button type="button" class="cert-row-btn" data-full="/certs/ai-for-beginners.jpg" data-sub="HP LIFE · 2025" aria-label="عرض شهادة AI for Beginners بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">16</span>
+            <span class="cr-main">
+              <span class="cr-name">AI for Beginners</span>
+              <span class="cr-issuer">HP LIFE</span>
+            </span>
+            <span class="cr-date">2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="ai">
+          <button type="button" class="cert-row-btn" data-full="/certs/master-computer-science-diploma-65-h.jpg" data-sub="Microsoft Certified Professional · 2026" aria-label="عرض شهادة Master Computer Science Diploma (65 h) بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">17</span>
+            <span class="cr-main">
+              <span class="cr-name">Master Computer Science Diploma (65 h)</span>
+              <span class="cr-issuer">Microsoft Certified Professional</span>
+            </span>
+            <span class="cr-date">2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="ai">
+          <button type="button" class="cert-row-btn" data-full="/certs/introduction-to-cybersecurity.jpg" data-sub="Cisco Networking Academy · Nexus Tech Academy · Mar 2025" aria-label="عرض شهادة Introduction to Cybersecurity بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">18</span>
+            <span class="cr-main">
+              <span class="cr-name">Introduction to Cybersecurity</span>
+              <span class="cr-issuer">Cisco Networking Academy &middot; Nexus Tech Academy</span>
+            </span>
+            <span class="cr-date">Mar 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="ai">
+          <button type="button" class="cert-row-btn" data-full="/certs/english-for-it-1.jpg" data-sub="Cisco Networking Academy · Nexus Tech Academy · Feb 2025" aria-label="عرض شهادة English for IT 1 بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">19</span>
+            <span class="cr-main">
+              <span class="cr-name">English for IT 1</span>
+              <span class="cr-issuer">Cisco Networking Academy &middot; Nexus Tech Academy</span>
+            </span>
+            <span class="cr-date">Feb 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="code" data-feat="1">
+          <button type="button" class="cert-row-btn" data-full="/certs/programming-using-c-level-1.jpg" data-sub="ProgrammingAdvices · Jun 2025" aria-label="عرض شهادة Programming Using C++ — Level 1 بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">20</span>
+            <span class="cr-main">
+              <span class="cr-name">Programming Using C++ — Level 1</span>
+              <span class="cr-issuer">ProgrammingAdvices</span>
+            </span>
+            <span class="cr-date">Jun 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="code">
+          <button type="button" class="cert-row-btn" data-full="/certs/algorithms-and-problem-solving-level-1.jpg" data-sub="ProgrammingAdvices · Jun 2025" aria-label="عرض شهادة Algorithms &amp; Problem-Solving — Level 1 بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">21</span>
+            <span class="cr-main">
+              <span class="cr-name">Algorithms &amp; Problem-Solving — Level 1</span>
+              <span class="cr-issuer">ProgrammingAdvices</span>
+            </span>
+            <span class="cr-date">Jun 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="code">
+          <button type="button" class="cert-row-btn" data-full="/certs/programming-foundations-level-1.jpg" data-sub="ProgrammingAdvices · Apr 2025" aria-label="عرض شهادة Programming Foundations — Level 1 بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">22</span>
+            <span class="cr-main">
+              <span class="cr-name">Programming Foundations — Level 1</span>
+              <span class="cr-issuer">ProgrammingAdvices</span>
+            </span>
+            <span class="cr-date">Apr 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="code">
+          <button type="button" class="cert-row-btn" data-full="/certs/algorithm-and-problem-solving-level-1.jpg" data-sub="Ali Shahin · Apr 2025" aria-label="عرض شهادة Algorithm and Problem Solving — Level 1 بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">23</span>
+            <span class="cr-main">
+              <span class="cr-name">Algorithm and Problem Solving — Level 1</span>
+              <span class="cr-issuer">Ali Shahin</span>
+            </span>
+            <span class="cr-date">Apr 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="code">
+          <button type="button" class="cert-row-btn" data-full="/certs/java-programming-1.jpg" data-sub="Edraak · Nov 2025" aria-label="عرض شهادة Java Programming 1 بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">24</span>
+            <span class="cr-main">
+              <span class="cr-name">Java Programming 1</span>
+              <span class="cr-issuer">Edraak</span>
+            </span>
+            <span class="cr-date">Nov 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="code">
+          <button type="button" class="cert-row-btn" data-full="/certs/database-fundamentals.jpg" data-sub="ITI Platform (Mahara-Tech) · Apr 2026" aria-label="عرض شهادة Database Fundamentals بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">25</span>
+            <span class="cr-main">
+              <span class="cr-name">Database Fundamentals</span>
+              <span class="cr-issuer">ITI Platform (Mahara-Tech)</span>
+            </span>
+            <span class="cr-date">Apr 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="code">
+          <button type="button" class="cert-row-btn" data-full="/certs/word-processing.jpg" data-sub="Edraak · Sep 2025" aria-label="عرض شهادة Word Processing بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">26</span>
+            <span class="cr-main">
+              <span class="cr-name">Word Processing</span>
+              <span class="cr-issuer">Edraak</span>
+            </span>
+            <span class="cr-date">Sep 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="code">
+          <button type="button" class="cert-row-btn" data-full="/certs/word-powerpoint-windows-10-outlook-2019.jpg" data-sub="Microsoft Egypt · Jun 2025" aria-label="عرض شهادة Word, PowerPoint, Windows 10, Outlook 2019 بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">27</span>
+            <span class="cr-main">
+              <span class="cr-name">Word, PowerPoint, Windows 10, Outlook 2019</span>
+              <span class="cr-issuer">Microsoft Egypt</span>
+            </span>
+            <span class="cr-date">Jun 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro" data-feat="1">
+          <button type="button" class="cert-row-btn" data-full="/certs/digital-marketing-120-hour-summer-training-95.jpg" data-sub="NTI / ITIDA · Sep 2026" aria-label="عرض شهادة Digital Marketing — 120-hour summer training (95%) بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">28</span>
+            <span class="cr-main">
+              <span class="cr-name">Digital Marketing — 120-hour summer training (95%)</span>
+              <span class="cr-issuer">NTI / ITIDA</span>
+            </span>
+            <span class="cr-date">Sep 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/getting-started-as-a-freelancer-mostaql.jpg" data-sub="ITI Platform (Mahara-Tech) · Sep 2026" aria-label="عرض شهادة Getting Started as a Freelancer (Mostaql) بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">29</span>
+            <span class="cr-main">
+              <span class="cr-name">Getting Started as a Freelancer (Mostaql)</span>
+              <span class="cr-issuer">ITI Platform (Mahara-Tech)</span>
+            </span>
+            <span class="cr-date">Sep 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/getting-started-as-a-freelancer-upwork.jpg" data-sub="ITI Platform (Mahara-Tech) · Sep 2026" aria-label="عرض شهادة Getting Started as a Freelancer (Upwork) بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">30</span>
+            <span class="cr-main">
+              <span class="cr-name">Getting Started as a Freelancer (Upwork)</span>
+              <span class="cr-issuer">ITI Platform (Mahara-Tech)</span>
+            </span>
+            <span class="cr-date">Sep 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/freelancing-basics.jpg" data-sub="ITI Platform (Mahara-Tech) · Sep 2026" aria-label="عرض شهادة Freelancing Basics بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">31</span>
+            <span class="cr-main">
+              <span class="cr-name">Freelancing Basics</span>
+              <span class="cr-issuer">ITI Platform (Mahara-Tech)</span>
+            </span>
+            <span class="cr-date">Sep 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/getting-started-as-a-freelancer-khamsat.jpg" data-sub="ITI Platform (Mahara-Tech) · Sep 2026" aria-label="عرض شهادة Getting Started as a Freelancer (Khamsat) بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">32</span>
+            <span class="cr-main">
+              <span class="cr-name">Getting Started as a Freelancer (Khamsat)</span>
+              <span class="cr-issuer">ITI Platform (Mahara-Tech)</span>
+            </span>
+            <span class="cr-date">Sep 2026</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/content-writing.jpg" data-sub="Anwar Resala, Heliopolis · Jun 2025" aria-label="عرض شهادة Content Writing بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">33</span>
+            <span class="cr-main">
+              <span class="cr-name">Content Writing</span>
+              <span class="cr-issuer">Anwar Resala, Heliopolis</span>
+            </span>
+            <span class="cr-date">Jun 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/cv-and-linkedin-optimization.jpg" data-sub="SEC Initiative · Jul 2025" aria-label="عرض شهادة CV &amp; LinkedIn Optimization بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">34</span>
+            <span class="cr-main">
+              <span class="cr-name">CV &amp; LinkedIn Optimization</span>
+              <span class="cr-issuer">SEC Initiative</span>
+            </span>
+            <span class="cr-date">Jul 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/soft-skills-interviewing-leadership-time-management.jpg" data-sub="Mar 2025" aria-label="عرض شهادة Soft Skills: interviewing, leadership, time management بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">35</span>
+            <span class="cr-main">
+              <span class="cr-name">Soft Skills: interviewing, leadership, time management</span>
+              <span class="cr-issuer"></span>
+            </span>
+            <span class="cr-date">Mar 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/business-etiquette.jpg" data-sub="almentor · Dec 2025" aria-label="عرض شهادة Business Etiquette بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">36</span>
+            <span class="cr-main">
+              <span class="cr-name">Business Etiquette</span>
+              <span class="cr-issuer">almentor</span>
+            </span>
+            <span class="cr-date">Dec 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/mastering-job-interviews.jpg" data-sub="almentor · Dec 2025" aria-label="عرض شهادة Mastering Job Interviews بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">37</span>
+            <span class="cr-main">
+              <span class="cr-name">Mastering Job Interviews</span>
+              <span class="cr-issuer">almentor</span>
+            </span>
+            <span class="cr-date">Dec 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/effective-communication-skills.jpg" data-sub="almentor · Dec 2025" aria-label="عرض شهادة Effective Communication Skills بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">38</span>
+            <span class="cr-main">
+              <span class="cr-name">Effective Communication Skills</span>
+              <span class="cr-issuer">almentor</span>
+            </span>
+            <span class="cr-date">Dec 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/persuasion-and-influencing-skills.jpg" data-sub="almentor · Dec 2025" aria-label="عرض شهادة Persuasion and Influencing Skills بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">39</span>
+            <span class="cr-main">
+              <span class="cr-name">Persuasion and Influencing Skills</span>
+              <span class="cr-issuer">almentor</span>
+            </span>
+            <span class="cr-date">Dec 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/business-etiquette-and-body-language.jpg" data-sub="almentor · Dec 2025" aria-label="عرض شهادة Business Etiquette and Body Language بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">40</span>
+            <span class="cr-main">
+              <span class="cr-name">Business Etiquette and Body Language</span>
+              <span class="cr-issuer">almentor</span>
+            </span>
+            <span class="cr-date">Dec 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/university-readiness-skills-8-h.jpg" data-sub="Misk Skills · 2024" aria-label="عرض شهادة University Readiness Skills (8 h) بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">41</span>
+            <span class="cr-main">
+              <span class="cr-name">University Readiness Skills (8 h)</span>
+              <span class="cr-issuer">Misk Skills</span>
+            </span>
+            <span class="cr-date">2024</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/how-to-be-hr-round-72.jpg" data-sub="Omnia Ashraf · Mar 2025" aria-label="عرض شهادة How to Be HR — Round 72 بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">42</span>
+            <span class="cr-main">
+              <span class="cr-name">How to Be HR — Round 72</span>
+              <span class="cr-issuer">Omnia Ashraf</span>
+            </span>
+            <span class="cr-date">Mar 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/occupational-safety-and-health-osha-80-h.jpg" data-sub="ZAD Academy · Egyptian Volunteer Bank · Sep 2025" aria-label="عرض شهادة Occupational Safety and Health (OSHA, 80 h) بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">43</span>
+            <span class="cr-main">
+              <span class="cr-name">Occupational Safety and Health (OSHA, 80 h)</span>
+              <span class="cr-issuer">ZAD Academy &middot; Egyptian Volunteer Bank</span>
+            </span>
+            <span class="cr-date">Sep 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/financial-inclusion-and-banking-operations.jpg" data-sub="Banque Misr · Egyptian Banking System Model" aria-label="عرض شهادة Financial inclusion &amp; banking operations بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">44</span>
+            <span class="cr-main">
+              <span class="cr-name">Financial inclusion &amp; banking operations</span>
+              <span class="cr-issuer">Banque Misr &middot; Egyptian Banking System Model</span>
+            </span>
+            <span class="cr-date"></span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/youth-and-atheism-conference-participation.jpg" data-sub="Ministry of Youth and Sports · Dec 2025" aria-label="عرض شهادة Youth and atheism conference — participation بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">45</span>
+            <span class="cr-main">
+              <span class="cr-name">Youth and atheism conference — participation</span>
+              <span class="cr-issuer">Ministry of Youth and Sports</span>
+            </span>
+            <span class="cr-date">Dec 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/human-resources-from-the-legal-side.jpg" data-sub="Arab Law Council · Aug 2025" aria-label="عرض شهادة Human Resources from the legal side بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">46</span>
+            <span class="cr-main">
+              <span class="cr-name">Human Resources from the legal side</span>
+              <span class="cr-issuer">Arab Law Council</span>
+            </span>
+            <span class="cr-date">Aug 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/cyber-blackmail-course.jpg" data-sub="Arab Law Council · 2025" aria-label="عرض شهادة Cyber Blackmail course بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">47</span>
+            <span class="cr-main">
+              <span class="cr-name">Cyber Blackmail course</span>
+              <span class="cr-issuer">Arab Law Council</span>
+            </span>
+            <span class="cr-date">2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/international-commercial-arbitration.jpg" data-sub="Arab Law Council · 2025" aria-label="عرض شهادة International Commercial Arbitration بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">48</span>
+            <span class="cr-main">
+              <span class="cr-name">International Commercial Arbitration</span>
+              <span class="cr-issuer">Arab Law Council</span>
+            </span>
+            <span class="cr-date">2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/legal-contract-drafting.jpg" data-sub="Arab Law Council · 2025" aria-label="عرض شهادة Legal Contract Drafting بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">49</span>
+            <span class="cr-main">
+              <span class="cr-name">Legal Contract Drafting</span>
+              <span class="cr-issuer">Arab Law Council</span>
+            </span>
+            <span class="cr-date">2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/international-law-and-international-business-management.jpg" data-sub="Arab Law Council · 2025" aria-label="عرض شهادة International Law &amp; International Business Management بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">50</span>
+            <span class="cr-main">
+              <span class="cr-name">International Law &amp; International Business Management</span>
+              <span class="cr-issuer">Arab Law Council</span>
+            </span>
+            <span class="cr-date">2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/the-art-of-active-listening.jpg" data-sub="Edraak · Jul 2025" aria-label="عرض شهادة The Art of Active Listening بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">51</span>
+            <span class="cr-main">
+              <span class="cr-name">The Art of Active Listening</span>
+              <span class="cr-issuer">Edraak</span>
+            </span>
+            <span class="cr-date">Jul 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        <li class="cert-row" data-cat="pro">
+          <button type="button" class="cert-row-btn" data-full="/certs/strategic-planning.jpg" data-sub="Edraak · Jun 2025" aria-label="عرض شهادة Strategic Planning بالحجم الكامل">
+            <span class="cr-idx" aria-hidden="true">52</span>
+            <span class="cr-main">
+              <span class="cr-name">Strategic Planning</span>
+              <span class="cr-issuer">Edraak</span>
+            </span>
+            <span class="cr-date">Jun 2025</span>
+            <span class="cr-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </li>
+        </ul>
+        <aside class="cert-preview" aria-hidden="true">
+          <div class="cp-frame">
+            <img class="cp-img" alt="" decoding="async">
+          </div>
+          <div class="cp-meta">
+            <p class="cp-cap"></p>
+            <p class="cp-hint">مرّر على الصف لمعاينته، واضغط ليفتح بالحجم الكامل.</p>
+          </div>
+        </aside>
+      </div>
+      <div class="cert-foot reveal">
+        <p class="cert-count" aria-live="polite">عرض 6 من 52</p>
+        <button type="button" class="cert-more" data-more aria-expanded="false">
+          <span class="cm-label">اعرض الـ 52</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="experience">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="idx">04</span> الخبرة</p>
+        <h2>تدريب في بنك، وبرنامج تدريب قومي.</h2>
+      </header>
+      <ul class="xp-list">
+        <li class="xp reveal" style="--i:0">
+          <div class="xp-meta">
+            <span class="xp-org">CIB</span>
+            <span class="xp-when">تدريب</span>
+          </div>
+          <div class="xp-body">
+            <h3>تحليل البيانات</h3>
+            <p>
+              عمل تحليلي مباشر مع محترفين، على تحديات أعمال حقيقية.
+            </p>
+          </div>
+        </li>
+        <li class="xp reveal" style="--i:1">
+          <div class="xp-meta">
+            <span class="xp-org">NTI / ITIDA</span>
+            <span class="xp-when">Aug &ndash; Sep 2026</span>
+          </div>
+          <div class="xp-body">
+            <h3>برنامج تدريب صيفي</h3>
+            <p>
+              برنامج 120 ساعة من NTI / ITIDA، أُكمل بنسبة 95%.
+            </p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="volunteering">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="idx">05</span> التطوّع</p>
+        <h2>عمل مجتمعي، إلى جانب الدراسة.</h2>
+        <p class="section-lede">
+          دعم إنساني وفعاليات مجتمعية، معظمها خارج الدراسة.
+        </p>
+      </header>
+      <ul class="vol-list">
+        <li class="vol-card reveal" style="--i:0">
+          <p class="vol-org">Egyptian Red Crescent</p>
+          <h3>دعم إنساني</h3>
+          <p>
+            دعم في أوقات الطوارئ، ومساعدة في إيصال الخدمات الأساسية إلى المجتمعات المحتاجة.
+          </p>
+        </li>
+        <li class="vol-card reveal" style="--i:1">
+          <p class="vol-org">مبادرات مجتمعية</p>
+          <h3>توعية تعليمية وصحية</h3>
+          <p>
+            تنظيم فعاليات للسكان المحليين حول الوعي التعليمي والصحي.
+          </p>
+        </li>
+      </ul>
+
+      <figure class="vol-photos reveal">
+        <div class="vol-photo-grid">
+          <div class="vol-photo">
+            <img src="/photos/volunteering-1.jpg"
+                 srcset="/photos/volunteering-1-640.jpg 640w, /photos/volunteering-1.jpg 1280w"
+                 sizes="(max-width: 720px) 92vw, 44vw"
+                 width="1280" height="960" loading="lazy" decoding="async"
+                 alt="Two Egyptian Red Crescent volunteers in orange and red vests talking with a man through the window of a white van.">
+          </div>
+          <div class="vol-photo">
+            <img src="/photos/volunteering-2.jpg"
+                 srcset="/photos/volunteering-2-640.jpg 640w, /photos/volunteering-2.jpg 1280w"
+                 sizes="(max-width: 720px) 92vw, 44vw"
+                 width="1280" height="960" loading="lazy" decoding="async"
+                 alt="Egyptian Red Crescent volunteers beside a van, one holding a booklet while speaking to the driver.">
+          </div>
+        </div>
+        <figcaption>Egyptian Red Crescent &middot; في الميدان</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner">
+      <div class="reveal">
+        <p class="eyebrow eyebrow-light"><span class="idx">06</span> تواصل</p>
+        <h2>عندك بيانات تحتاج إجابة صريحة؟</h2>
+        <p class="contact-note">البريد أسرع طريقة للوصول إليّ. أردّ على كل رسالة ليست رسالة جماعية.</p>
+        <button type="button" class="copy-btn" data-copy="nadym1761@gmail.com">
+          <span class="copy-btn-label">انسخ البريد الإلكتروني</span>
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 3.5V2.6A1.6 1.6 0 0 0 9.4 1H2.6A1.6 1.6 0 0 0 1 2.6v6.8A1.6 1.6 0 0 0 2.6 11h.9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        </button>
+      </div>
+      <ul class="contact-links reveal" style="--i:1">
+        <li>
+          <a href="mailto:nadym1761@gmail.com">
+            <span class="label">البريد</span>
+            <span class="value">nadym1761@gmail.com</span>
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="tel:+201125638322">
+            <span class="label">الهاتف</span>
+            <span class="value">01125638322</span>
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/mohamed-nady-36449b381" target="_blank" rel="noopener">
+            <span class="label">LinkedIn</span>
+            <span class="value">mohamed-nady-36449b381</span>
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/MohamedNady235" target="_blank" rel="noopener">
+            <span class="label">GitHub</span>
+            <span class="value">github.com/MohamedNady235</span>
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://drive.google.com/uc?export=download&amp;id=1hJookleaRDWmIeO3Ye_aIK8SVKJDO8Qz" download>
+            <span class="label">السيرة الذاتية</span>
+            <span class="value">حمّل ملف PDF</span>
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5m0 0 3-3m-3 3-3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="wrap">
+      <p class="wordmark" aria-hidden="true"><span>Mohamed</span><em>Nady</em></p>
+      <footer class="footer">
+        <p>&copy; 2026 Mohamed Nady Mousa<span class="footer-ar" lang="ar" dir="rtl">محمد نادي</span></p>
+        <p>HTML وCSS مكتوبة بيدي. بدون قالب.</p>
+        <p class="footer-clock"><span class="clock-dot" aria-hidden="true"></span><span id="localClock">Egypt</span></p>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://mohamednady235.github.io/#webpage",
+      "url": "https://mohamednady235.github.io/ar/",
+      "name": "محمد نادي — تحليل البيانات وتعلّم الآلة",
+      "inLanguage": "ar",
+      "isPartOf": { "@id": "https://mohamednady235.github.io/#website" },
+      "mainEntity": { "@id": "https://mohamednady235.github.io/#person" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mohamednady235.github.io/#website",
+      "url": "https://mohamednady235.github.io/",
+      "name": "Mohamed Nady Mousa",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mohamednady235.github.io/#person",
+      "name": "Mohamed Nady Mousa",
+      "alternateName": ["Mohamed Nady", "محمد نادي", "محمد نادي موسى"],
+      "url": "https://mohamednady235.github.io/",
+      "image": "https://mohamednady235.github.io/portrait.jpg",
+      "jobTitle": "Data analysis and machine learning",
+      "description": "Third-year Computer Science and Artificial Intelligence student at Beni-Suef National University, Egypt, working in data analysis and machine learning.",
+      "email": "mailto:nadym1761@gmail.com",
+      "telephone": "+201125638322",
+      "address": { "@type": "PostalAddress", "addressCountry": "EG" },
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Beni-Suef National University"
+      },
+      "knowsLanguage": ["en", "ar"],
+      "knowsAbout": ["Data analysis", "Machine learning", "Python", "SQL", "PySpark", "Power BI", "Tableau", "scikit-learn", "Statistics", "Microsoft SQL Server"],
+      "sameAs": [
+        "https://github.com/MohamedNady235",
+        "https://www.linkedin.com/in/mohamed-nady-36449b381"
+      ]
+    }
+  ]
+}
+</script>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Certificate viewer">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" data-close aria-label="Close certificate">&times;</button>
+      <button type="button" class="lb-nav lb-prev" data-prev aria-label="Previous certificate">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="lb-nav lb-next" data-next aria-label="Next certificate">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <figure class="lb-figure">
+        <img class="lightbox-img" alt="">
+      </figure>
+      <div class="lb-bar">
+        <p class="lightbox-cap"></p>
+        <p class="lb-count" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+
+<nav class="rail" aria-label="اختصارات الأقسام">
+  <a href="#top" class="rail-link" data-target="top"><span class="rail-n">00</span><span class="rail-l">أعلى</span></a>
+  <a href="#work" class="rail-link" data-target="work"><span class="rail-n">01</span><span class="rail-l">أعمالي</span></a>
+  <a href="#about" class="rail-link" data-target="about"><span class="rail-n">02</span><span class="rail-l">نبذة</span></a>
+  <a href="#certificates" class="rail-link" data-target="certificates"><span class="rail-n">03</span><span class="rail-l">الشهادات</span></a>
+  <a href="#experience" class="rail-link" data-target="experience"><span class="rail-n">04</span><span class="rail-l">الخبرة</span></a>
+  <a href="#volunteering" class="rail-link" data-target="volunteering"><span class="rail-n">05</span><span class="rail-l">التطوّع</span></a>
+  <a href="#contact" class="rail-link" data-target="contact"><span class="rail-n">06</span><span class="rail-l">تواصل</span></a>
+</nav>
+
+<script src="/script.js?v=12" defer></script>
+  <!-- GoatCounter: cookieless visit counter, async so it never blocks first paint -->
+  <script data-goatcounter="https://mohamednady.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Arabic edition — type, direction and spacing overrides.
+   Loaded only by /ar/ (after styles.css).
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/Amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/Amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/IBMPlexSansArabic-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/IBMPlexSansArabic-500.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/IBMPlexSansArabic-600.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+html[lang="ar"] {
+  --font-body: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  --font-display: 'Amiri', 'Instrument Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Sans Arabic', 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Arabic needs a taller line and no tracking */
+html[lang="ar"] body { line-height: 1.75; }
+html[lang="ar"] p { line-height: 1.9; }
+html[lang="ar"] .eyebrow,
+html[lang="ar"] .metric dt,
+html[lang="ar"] .card-metrics dt,
+html[lang="ar"] .skill-row dt,
+html[lang="ar"] .ticker-item,
+html[lang="ar"] .portrait-cap,
+html[lang="ar"] .cr-idx,
+html[lang="ar"] .cr-date,
+html[lang="ar"] .brand-mark,
+html[lang="ar"] .rail-l,
+html[lang="ar"] .rail-n,
+html[lang="ar"] .mm-n,
+html[lang="ar"] .contact-links .label,
+html[lang="ar"] .hero-now-k,
+html[lang="ar"] .step-k,
+html[lang="ar"] .footer,
+html[lang="ar"] .cert-tabs button,
+html[lang="ar"] .btn,
+html[lang="ar"] .lang-switch,
+html[lang="ar"] .header-mail { letter-spacing: 0; }
+
+html[lang="ar"] .eyebrow { font-size: 12px; }
+html[lang="ar"] .metric dt,
+html[lang="ar"] .card-metrics dt { font-size: 11px; }
+html[lang="ar"] .skill-row dt { font-size: 11.5px; }
+html[lang="ar"] .ticker-item { font-size: 13px; }
+html[lang="ar"] .btn { font-size: 14px; }
+html[lang="ar"] .hero-tag { line-height: 1.6; }
+
+/* ---------- mirroring ---------- */
+
+html[lang="ar"] .nav { margin-left: 0; margin-right: auto; }
+html[lang="ar"] .nav a::after { left: 100%; right: 0; }
+html[lang="ar"] .nav a:hover::after,
+html[lang="ar"] .nav a.active::after { left: 0; right: 0; }
+
+html[lang="ar"] .rail { right: auto; left: 18px; }
+
+html[lang="ar"] .hero-line-2 { padding-left: 0; padding-right: clamp(0px, 7vw, 110px); }
+
+html[lang="ar"] .metric { border-right: 0; border-left: 1px solid var(--line); }
+html[lang="ar"] .metric:first-child { padding-left: clamp(12px, 2vw, 26px); padding-right: 0; }
+html[lang="ar"] .metric:last-child { border-left: 0; padding-right: clamp(12px, 2vw, 26px); padding-left: 0; }
+html[lang="ar"] .metric::before { left: auto; right: 0; }
+
+html[lang="ar"] .card-metrics > div { border-left: 0; border-right: 1px solid var(--line); }
+html[lang="ar"] .card-metrics > div:first-child { padding-left: 18px; padding-right: 0; border-right: 0; }
+
+html[lang="ar"] .skill-row { padding-left: 0; padding-right: 0; }
+html[lang="ar"] .skill-row:hover { padding-left: 0; padding-right: 8px; }
+
+html[lang="ar"] .cert-row-btn { text-align: right; transition: padding-right 0.4s var(--ease), background 0.4s ease; }
+html[lang="ar"] .cert-row-btn:hover,
+html[lang="ar"] .cert-row-btn:focus-visible {
+  background: linear-gradient(270deg, var(--accent-wash), rgba(229, 139, 95, 0) 72%);
+  padding-left: 6px;
+  padding-right: 14px;
+}
+html[lang="ar"] .cr-date { text-align: left; }
+html[lang="ar"] .cr-go { transform: translate(4px, 4px); }
+
+html[lang="ar"] .contact-links li a:hover { padding-left: 0; padding-right: 8px; }
+
+html[lang="ar"] .ticker-track { animation-direction: reverse; }
+
+/* the Latin name keeps its own display face and tracking */
+html[lang="ar"] .hero-title,
+html[lang="ar"] .brand-text { font-family: 'Instrument Serif', Georgia, serif; letter-spacing: normal; }
+
+/* keep Latin runs un-mirrored inside the RTL flow */
+html[lang="ar"] .hero-word,
+html[lang="ar"] .brand-text,
+html[lang="ar"] .wordmark span,
+html[lang="ar"] .wordmark em,
+html[lang="ar"] .ticker-item { direction: ltr; unicode-bidi: isolate; }
+html[lang="ar"] .hero-line,
+html[lang="ar"] .hero-line-2 { text-align: right; }
+
+/* counters and latin-only chips keep their reading order */
+html[lang="ar"] .card-index { direction: ltr; unicode-bidi: isolate; }
+html[lang="ar"] .hero-now-v { text-transform: none; }
+html[lang="ar"] .wc-viz::before { left: auto; right: 16px; }
+
+/* keep split-animation words unbroken (Arabic breaks inside a word when the box is narrow) */
+html[lang="ar"] .split .w,
+html[lang="ar"] .split .w > span { white-space: nowrap; }
+
+/* giant footer name keeps Latin reading order */
+html[lang="ar"] .wordmark { direction: ltr; }
