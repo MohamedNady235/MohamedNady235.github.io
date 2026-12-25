@@ -2,6 +2,7 @@
 (function () {
   "use strict";
 
+  var AR_LANG = document.documentElement.lang === "ar";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -290,17 +291,19 @@
 
     if (countEl) {
       var area = currentFilter === "all" ? "" : " \u00b7 " + areaName(currentFilter);
-      countEl.textContent = shown + " of " + rows.length + " shown" + area;
+      countEl.textContent = AR_LANG
+        ? shown + " من " + rows.length + " شهادة" + area
+        : shown + " of " + rows.length + " shown" + area;
     }
     if (moreBtn && moreLabel) {
       var needsMore = matched.length > LIMIT;
       moreBtn.hidden = !needsMore;
       moreBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
       if (expanded) {
-        moreLabel.textContent = "Show fewer";
+        moreLabel.textContent = AR_LANG ? "اعرض أقل" : "Show fewer";
       } else {
-        var areaTxt = currentFilter === "all" ? "" : " in " + areaName(currentFilter);
-        moreLabel.textContent = "Show all " + matched.length + areaTxt;
+        var areaTxt = currentFilter === "all" ? "" : (AR_LANG ? " في " : " in ") + areaName(currentFilter);
+        moreLabel.textContent = (AR_LANG ? "اعرض كل " : "Show all ") + matched.length + areaTxt;
       }
     }
     if (foot) foot.hidden = false;
@@ -574,3 +577,10 @@
     });
   }
 })();
+
+/* language switch: remember the visitor's choice */
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('.lang-switch') : null;
+  if (!a) return;
+  try { localStorage.setItem('mn-lang', a.getAttribute('hreflang') || ''); } catch (err) {}
+}, true);
