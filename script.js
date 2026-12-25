@@ -558,7 +558,7 @@
       mobileMenu.classList.toggle("is-open", open);
       document.documentElement.classList.toggle("menu-open", open);
       if (open) {
-        var first = mobileMenu.querySelector("a");
+        var first = Array.prototype.slice.call(mobileMenu.querySelectorAll("a")).filter(function (a) { return a.offsetParent !== null; })[0];
         if (first) first.focus({ preventScroll: true });
       } else if (returnFocus) {
         menuBtn.focus({ preventScroll: true });
