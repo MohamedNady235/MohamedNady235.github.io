@@ -159,7 +159,7 @@
         </div>
         <div class="metric">
           <dt>Best R&sup2;</dt>
-          <dd><span class="num" data-count="0.9766" data-decimals="4">0.9766</span></dd>
+          <dd><span class="num" data-count="0.9694" data-decimals="4">0.9694</span></dd>
           <p class="metric-note">Sales-profit regressor</p>
         </div>
         <div class="metric">
@@ -280,13 +280,13 @@
             End-to-end analysis of 9,644 US sales records worth about $899.9M.
             Cleaning, RDD transformations, DataFrame aggregation and Spark SQL
             with window functions, then four regressors in MLlib predicting
-            operating profit. Gradient-boosted trees were best at R&sup2; 0.9766 and
-            RMSE 8,604, with one caveat written into the report: the strongest
+            operating profit. Random forest came out best at R&sup2; 0.9694 and
+            RMSE 9,840.53, with one caveat written into the report: the strongest
             features are sales figures sitting close to the target.
           </p>
           <dl class="card-metrics">
-            <div><dt>Best R&sup2;</dt><dd>0.9766</dd></div>
-            <div><dt>RMSE</dt><dd>8,604</dd></div>
+            <div><dt>Best R&sup2;</dt><dd>0.9694</dd></div>
+            <div><dt>RMSE</dt><dd>9,840.53</dd></div>
             <div><dt>Models</dt><dd>4</dd></div>
           </dl>
           <p class="card-tags">PySpark &middot; Spark SQL &middot; Spark MLlib</p>
@@ -447,7 +447,7 @@
             runs at 344 pass against 30 fail, so 84% accuracy means little on its
             own; the number worth watching is 83% recall on the failing class, and
             the report says plainly that six failing students in the test set is
-            too few to trust. The Adidas model scores R&sup2; 0.9766, and the report
+            too few to trust. The Adidas model scores R&sup2; 0.9694, and the report
             says why that number flatters it.
           </p>
           <p>
