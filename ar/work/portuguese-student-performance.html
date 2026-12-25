@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portuguese Student Performance — دراسة حالة — محمد نادي</title>
+<meta name="description" content="هل يقدر موديل يحدّد الطلبة اللي هيسقطوا، من غير ما يشوف الدرجات؟" />
+<meta name="author" content="Mohamed Nady Mousa" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0c0f" />
+<link rel="canonical" href="https://mohamednady235.github.io/ar/work/portuguese-student-performance.html" />
+<link rel="alternate" hreflang="ar" href="https://mohamednady235.github.io/ar/work/portuguese-student-performance.html" />
+<link rel="alternate" hreflang="en" href="https://mohamednady235.github.io/work/portuguese-student-performance.html" />
+<link rel="alternate" hreflang="x-default" href="https://mohamednady235.github.io/work/portuguese-student-performance.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Mohamed Nady Mousa" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:title" content="Portuguese Student Performance — دراسة حالة" />
+<meta property="og:description" content="هل يقدر موديل يحدّد الطلبة اللي هيسقطوا، من غير ما يشوف الدرجات؟" />
+<meta property="og:url" content="https://mohamednady235.github.io/ar/work/portuguese-student-performance.html" />
+<meta property="og:image" content="https://mohamednady235.github.io/og/cover-ar.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="محمد نادي — تحليل البيانات وتعلّم الآلة" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Portuguese Student Performance — دراسة حالة" />
+<meta name="twitter:description" content="هل يقدر موديل يحدّد الطلبة اللي هيسقطوا، من غير ما يشوف الدرجات؟" />
+<meta name="twitter:image" content="https://mohamednady235.github.io/og/cover-ar.png" />
+<link rel="stylesheet" href="/fonts.css" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/work/case.css" />
+<link rel="stylesheet" href="/ar/ar.css" />
+<style>
+  .case-top .wrap{max-width:840px}
+  .case-back svg{transform:scaleX(-1)}
+  .case-sec code,.case-meta dd,.case-stats b{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .case-stats b{display:block}
+  .case-sec h2,.case-hero h1{font-family:"Amiri","Instrument Serif",serif;line-height:1.18}
+  .case-hero h1{max-width:20ch}
+  .case-standfirst{max-width:40ch}
+  .case-fig figcaption{font-family:"IBM Plex Sans Arabic",var(--font-body);font-size:12px;letter-spacing:0}
+  .case-limits{border-radius:0}
+</style>
+</head>
+<body>
+<div class="case-top">
+  <div class="wrap">
+    <a class="case-back" href="/ar/#work"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> كل الأعمال</a>
+    <a class="case-brand" href="/ar/">محمد <i>نادي</i></a>
+  </div>
+</div>
+<main>
+  <div class="wrap">
+    <header class="case-hero">
+      <p class="case-eyebrow"><b>دراسة حالة 01</b><span>تعلّم الآلة</span></p>
+      <h1>Portuguese Student Performance</h1>
+      <p class="case-standfirst">هل يقدر موديل يحدّد الطلبة اللي هيسقطوا، من غير ما يشوف الدرجات؟</p>
+      <dl class="case-meta"><div><dt>البيانات</dt><dd>UCI student performance</dd></div><div><dt>السجلات</dt><dd>374</dd></div><div><dt>الطريقة</dt><dd>خمسة مصنّفات و5-fold CV</dd></div><div><dt>ROC-AUC على الاختبار</dt><dd>0.841</dd></div></dl>
+    </header>
+    <div class="case-body">
+      <p class="case-lead">تلاتين طالب من أصل 374 بيسقطوا في المادة دي. موديل بيغفلهم ما ينفعش، وموديل بيحذّر من الكل
+  أسوأ من كده، لأن في حد لازم يتحرّك مع كل تحذير. الشغل هنا مقارنة عادلة بين خمس مصنّفات تحت الشرط ده،
+  وأعمدة الدرجات متشالة من المدخلات عشان الموديل ما يقراش الإجابة.</p>
+      <section class="case-sec"><span class="num">01</span><h2>السؤال</h2>
+    <p>مين الطلبة المعرّضين للرسوب، والقرار ده متاخد من معلومات موجودة <em>قبل</em> الدرجة النهائية:
+    خلفية الأسرة، عادات المذاكرة، الغياب، والرسوب السابق. الهدف هو الدرجة النهائية G3 مقسومة عند 10، درجة النجاح.</p>
+    <p>البيانات فيها كمان G1 وG2، درجات الفترتين الأولى والتانية. الاتنين قريبين من G3 والاتنين مش متاحين
+    في اللحظة اللي التحذير فيها بيفيد، فعشان كده الأعمدة التلاتة متشالة. اللي فاضل مسألة أصعب، وهي النسخة
+    الوحيدة اللي تنفع تشتغل في ترم حقيقي.</p></section><section class="case-sec"><span class="num">02</span><h2>البيانات</h2>
+    <p>374 سجل، و30 متغير أصلي متحوّلين لـ 39 مدخل للموديل. تقسيم الفئات هو كل الصعوبة: 344 ناجح و30 راسب.
+    أي موديل يوصل 92% دقة لو قال «ناجح» على طول، وعشان كده الدقة بتتسجل لكن ما بتتستخدمش أبدًا في الاختيار
+    بين الموديلات.</p>
+    <p>المتغيرات بتغطي المدرسة وخلفية الأسرة، وقت المذاكرة، الرسوب السابق، الغياب، الصحة، ومؤشرات اجتماعية.
+    مفيش أي حاجة مصطنعة: الملف هو بيانات UCI المنشورة زي ما هي.</p></section><section class="case-sec"><span class="num">03</span><h2>الطريقة</h2>
+    <p>خمس مصنّفات: Dummy كخط أساس، وانحدار لوجستي، وشجرة قرار، وrandom forest، وk-nearest neighbours.
+    الترتيب بـ macro F1 تحت 5-fold cross-validation، لأن macro F1 بيدي فئة الراسبين نفس وزن فئة الناجحين.
+    الموديل المختار بعدها بيتقيّم مرة واحدة على مجموعة اختبار منفصلة.</p>
+    <p>الانحدار اللوجستي كسب المقارنة، ودي النتيجة المفيدة: على 374 سجل وفئة أقلية من 30 حالة، أبسط موديل
+    يقدر يعبّر عن حد خطي بيكسب اللي بيقدروا يحفظوا.</p></section>
+      <div class="case-stats"><div><b>0.606</b><span>CV macro F1</span></div><div><b>0.841</b><span>ROC-AUC على الاختبار</span></div><div><b>0.83</b><span>استدعاء الراسبين</span></div><div><b>0.31</b><span>دقّة التحذير</span></div></div>
+      <figure class="case-fig">
+        <img src="/fig-portuguese.jpg" alt="منحنيات ROC للمصنّفات الخمسة على مجموعة اختبار بيانات الطلاب" width="1200" height="800" loading="lazy" decoding="async" />
+        <figcaption>منحنيات ROC على مجموعة الاختبار. الانحدار اللوجستي فوق الأربعة التانيين في المدى المفيد من العتبة.</figcaption>
+      </figure>
+      <p>على مجموعة الاختبار الموديل وصل 84% دقة، وmacro F1 0.68، وROC-AUC 0.841، واستدعاء 0.83 لفئة
+   الراسبين: خمسة من ستة طلبة راسبين اتلقّطوا. رقم الدقّة بيقول النص التاني من الحكاية — 0.31 معناها
+   تقريبًا تحذيرين غلط مقابل كل تحذير صح.</p>
+   <p>أهم المتغيرات كانت الطموح للتعليم العالي، والرسوب السابق، وتناول الكحول، ونوع المدرسة، والصحة،
+   والسن، والغياب. دي ارتباطات في نظام تعليمي واحد، مش أسباب، والتقرير بيقول كده.</p>
+      <div class="case-limits"><section class="case-sec"><span class="num">الحدود</span><h2>اللي المشروع ده ما بيعملهوش</h2><p>مجموعة الاختبار فيها ستة طلبة راسبين بس. خمسة من ستة رقم حلو وهشّ: تقسيمة واحدة مختلفة بتحرّك النتيجة
+   طالب كامل. ودقّة 0.31 هي الرقم اللي المرشد هيحسّه — تلات تحذيرات عشان تلاقي طالب واحد بيرسب فعلًا.</p>
+   <p>مفيش ضبط للعتبة، ولا تحليل تكلفة بين طالب فايت وتحذير غلط، ولا مراجعة عدالة على الأعمدة الديموغرافية.
+   البيانات من مدرسة ثانوية برتغالية واحدة، فمفيش حاجة هنا بتنتقل لمدرسة تانية من غير إعادة تدريب. الموديل
+   أداة فرز لمرشد بشري، والمستودع بيقول بصراحة إنه ما يقرّرش مستقبل طالب.</p></section></div>
+      <div class="case-foot">
+        <a class="btn" href="https://github.com/MohamedNady235/Portuguese-Student-Performance" target="_blank" rel="noopener">المستودع<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="case-next" href="/ar/work/adidas-us-sales.html">الحالة التالية<b>Adidas US Sales Analysis</b></a>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

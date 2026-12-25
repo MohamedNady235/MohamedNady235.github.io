@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pharmacy Management Database — دراسة حالة — محمد نادي</title>
+<meta name="description" content="مخطّط واحد في SQL Server يقدر يجاوب على أسئلة سلسلة صيدليات: المخزون، والروشتة، والإيراد." />
+<meta name="author" content="Mohamed Nady Mousa" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0c0f" />
+<link rel="canonical" href="https://mohamednady235.github.io/ar/work/pharmacy-database.html" />
+<link rel="alternate" hreflang="ar" href="https://mohamednady235.github.io/ar/work/pharmacy-database.html" />
+<link rel="alternate" hreflang="en" href="https://mohamednady235.github.io/work/pharmacy-database.html" />
+<link rel="alternate" hreflang="x-default" href="https://mohamednady235.github.io/work/pharmacy-database.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Mohamed Nady Mousa" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:title" content="Pharmacy Management Database — دراسة حالة" />
+<meta property="og:description" content="مخطّط واحد في SQL Server يقدر يجاوب على أسئلة سلسلة صيدليات: المخزون، والروشتة، والإيراد." />
+<meta property="og:url" content="https://mohamednady235.github.io/ar/work/pharmacy-database.html" />
+<meta property="og:image" content="https://mohamednady235.github.io/og/cover-ar.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="محمد نادي — تحليل البيانات وتعلّم الآلة" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Pharmacy Management Database — دراسة حالة" />
+<meta name="twitter:description" content="مخطّط واحد في SQL Server يقدر يجاوب على أسئلة سلسلة صيدليات: المخزون، والروشتة، والإيراد." />
+<meta name="twitter:image" content="https://mohamednady235.github.io/og/cover-ar.png" />
+<link rel="stylesheet" href="/fonts.css" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/work/case.css" />
+<link rel="stylesheet" href="/ar/ar.css" />
+<style>
+  .case-top .wrap{max-width:840px}
+  .case-back svg{transform:scaleX(-1)}
+  .case-sec code,.case-meta dd,.case-stats b{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .case-stats b{display:block}
+  .case-sec h2,.case-hero h1{font-family:"Amiri","Instrument Serif",serif;line-height:1.18}
+  .case-hero h1{max-width:20ch}
+  .case-standfirst{max-width:40ch}
+  .case-fig figcaption{font-family:"IBM Plex Sans Arabic",var(--font-body);font-size:12px;letter-spacing:0}
+  .case-limits{border-radius:0}
+</style>
+</head>
+<body>
+<div class="case-top">
+  <div class="wrap">
+    <a class="case-back" href="/ar/#work"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> كل الأعمال</a>
+    <a class="case-brand" href="/ar/">محمد <i>نادي</i></a>
+  </div>
+</div>
+<main>
+  <div class="wrap">
+    <header class="case-hero">
+      <p class="case-eyebrow"><b>دراسة حالة 03</b><span>قواعد البيانات</span></p>
+      <h1>Pharmacy Management Database</h1>
+      <p class="case-standfirst">مخطّط واحد في SQL Server يقدر يجاوب على أسئلة سلسلة صيدليات: المخزون، والروشتة، والإيراد.</p>
+      <dl class="case-meta"><div><dt>المنصّة</dt><dd>SQL Server / T-SQL</dd></div><div><dt>الجداول</dt><dd>10</dd></div><div><dt>الكائنات</dt><dd>60+ استعلام و9 views و12 إجراء</dd></div><div><dt>الحالة</dt><dd>بتشتغل من الأول للآخر</dd></div></dl>
+    </header>
+    <div class="case-body">
+      <p class="case-lead">سلسلة صيدليات بتسأل تلات أنواع من الأسئلة: بنخزّن إيه في الفرع ده، واتكتب إيه لده العميل، وكسبنا قد إيه.
+  مخطّط ما يقدرش يجاوب التلاتة في مكان واحد بيحوّل الإجابات لملفات إكسل. ده مبني يجاوبهم بـ SQL، بالمفاتيح
+  والقيود اللي بتحافظ على صحة الإجابات.</p>
+      <section class="case-sec"><span class="num">01</span><h2>التصميم</h2>
+    <p>عشرة جداول: المورّد، والعميل، والفرع، والدواء، والصيدلي، والروشتة وسطورها، والأوردر وسطوره، وجدول
+    مخزون بيربط الدواء بالفروع اللي بتبيعه. المفاتيح الأجنبية وقيود التحقّق معلنة، مش ضمنية، فقاعدة البيانات
+    بترفض الصف الغلط بدل ما تخزّنه.</p>
+    <p>سطور الأوردر بتحتفظ بسعر الوحدة وقت الأوردر بدل ما تقراه من جدول الدواء. الأسعار بتتغيّر، وأوردر
+    بيعيد تسعير نفسه بصمت فاتورة غلط.</p></section><section class="case-sec"><span class="num">02</span><h2>الكائنات</h2>
+    <p>أكتر من 60 استعلام بيغطّوا اللي أي محلّل محتاجه: تجميعات، و<code>GROUP BY</code> و<code>HAVING</code>،
+    وكل أنواع الـ joins، واستعلامات فرعية بـ <code>IN</code> و<code>EXISTS</code> و<code>ANY</code>
+    و<code>ALL</code>. تسعة views، منها ملخّص أوردر بيجمع إجمالي كل أوردر. واتناشر إجراء مخزّن، منهم
+    <code>AddOrderLine</code> اللي بيكتب السطر ويحافظ على اتساق السعر والكمية في خطوة واحدة.</p>
+    <p>الـ outer joins موجودة لسبب: دواء من غير أوردر، أو أوردر اتشال منه سطر، هو بالظبط اللي سؤال المخزون
+    بيلفّ حواليه.</p></section><section class="case-sec"><span class="num">03</span><h2>البيانات</h2>
+    <p>بيانات عيّنة بحجم يسمح بالقراءة والربط: 5 مورّدين، و20 عميل، و5 فروع، و20 دواء، و10 صيادلة، و20 روشتة،
+    و20 أوردر بسطورهم، و20 صف مخزون. الأسعار والأدوية والمورّدين والفروع والصيادلة هي القيم الأصلية؛ أما
+    تواريخ الأوردر وعناوين العملاء فما كانتش موجودة في السكربت الأصلي واتولّدت لتطابق باقي البيانات.</p></section>
+      <div class="case-stats"><div><b>10</b><span>جداول</span></div><div><b>60+</b><span>استعلام</span></div><div><b>9</b><span>views</span></div><div><b>12</b><span>إجراء مخزّن</span></div></div>
+      <figure class="case-fig">
+        <img src="/fig-pharmacy.jpg" alt="مخطّط العلاقات لمخطّط الصيدلية ذي العشرة جداول" width="1200" height="800" loading="lazy" decoding="async" />
+        <figcaption>المخطّط. المخزون جدول منفصل لأن الدواء والفرع علاقة متعدد لمتعدد.</figcaption>
+      </figure>
+      <p>المستودع بيشحن المخطّط، وبيانات العيّنة، والاستعلامات، والـ views، والإجراءات كملفات منفصلة بتشتغل
+   بالترتيب، بالإضافة للـ ERD. كل ملف بيبدأ بـ <code>USE PharmacyDB;</code>، فالمجموعة تنفع تتفتح بأي ترتيب
+   بعد ما المخطّط يتعمل، والمخطّط آمن لإعادة التشغيل.</p>
+      <div class="case-limits"><section class="case-sec"><span class="num">الحدود</span><h2>اللي المشروع ده ما بيعملهوش</h2><p>بيانات العيّنة مصطنعة في الأجزاء اللي السكربت الأصلي ما كانش فيه حاجة تتنسخ منها، وده مذكور في المستودع
+   مش مبيَّع كبيانات حقيقية. و<code>AddOrderLine</code> بيكتب السطر لكنه ما بينقّصش المخزون لسه، فالمخزون سجل
+   للوارد مش رصيد حي.</p>
+   <p>مفيش جدول دكتور، والأوردر مش مربوط بالروشتة اللي بيخدمها، فالصيدلي ما يقدرش يقارن واحد بالتاني. المفاتيح
+   الأجنبية معلنة لكن غير مفهرسة خارج المفاتيح الأساسية، وده مقبول على حجم عيّنة وغلط على حجم إنتاج. الأربعة
+   مذكورين كخطوات تالية، بالترتيب اللي بيهم.</p></section></div>
+      <div class="case-foot">
+        <a class="btn" href="https://github.com/MohamedNady235/Pharmacy-Database-Project" target="_blank" rel="noopener">المستودع<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="case-next" href="/ar/work/water-jug-solver.html">الحالة التالية<b>Water Jug Problem Solver</b></a>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

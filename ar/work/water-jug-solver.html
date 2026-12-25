@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Water Jug Problem Solver — دراسة حالة — محمد نادي</title>
+<meta name="description" content="أربع خوارزميات بحث غير موجّه، مسألة واحدة، وإجابة مقيسة على سؤال: هل الخوارزمية بتفرق فعلًا؟" />
+<meta name="author" content="Mohamed Nady Mousa" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0c0f" />
+<link rel="canonical" href="https://mohamednady235.github.io/ar/work/water-jug-solver.html" />
+<link rel="alternate" hreflang="ar" href="https://mohamednady235.github.io/ar/work/water-jug-solver.html" />
+<link rel="alternate" hreflang="en" href="https://mohamednady235.github.io/work/water-jug-solver.html" />
+<link rel="alternate" hreflang="x-default" href="https://mohamednady235.github.io/work/water-jug-solver.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Mohamed Nady Mousa" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:title" content="Water Jug Problem Solver — دراسة حالة" />
+<meta property="og:description" content="أربع خوارزميات بحث غير موجّه، مسألة واحدة، وإجابة مقيسة على سؤال: هل الخوارزمية بتفرق فعلًا؟" />
+<meta property="og:url" content="https://mohamednady235.github.io/ar/work/water-jug-solver.html" />
+<meta property="og:image" content="https://mohamednady235.github.io/og/cover-ar.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="محمد نادي — تحليل البيانات وتعلّم الآلة" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Water Jug Problem Solver — دراسة حالة" />
+<meta name="twitter:description" content="أربع خوارزميات بحث غير موجّه، مسألة واحدة، وإجابة مقيسة على سؤال: هل الخوارزمية بتفرق فعلًا؟" />
+<meta name="twitter:image" content="https://mohamednady235.github.io/og/cover-ar.png" />
+<link rel="stylesheet" href="/fonts.css" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/work/case.css" />
+<link rel="stylesheet" href="/ar/ar.css" />
+<style>
+  .case-top .wrap{max-width:840px}
+  .case-back svg{transform:scaleX(-1)}
+  .case-sec code,.case-meta dd,.case-stats b{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .case-stats b{display:block}
+  .case-sec h2,.case-hero h1{font-family:"Amiri","Instrument Serif",serif;line-height:1.18}
+  .case-hero h1{max-width:20ch}
+  .case-standfirst{max-width:40ch}
+  .case-fig figcaption{font-family:"IBM Plex Sans Arabic",var(--font-body);font-size:12px;letter-spacing:0}
+  .case-limits{border-radius:0}
+</style>
+</head>
+<body>
+<div class="case-top">
+  <div class="wrap">
+    <a class="case-back" href="/ar/#work"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> كل الأعمال</a>
+    <a class="case-brand" href="/ar/">محمد <i>نادي</i></a>
+  </div>
+</div>
+<main>
+  <div class="wrap">
+    <header class="case-hero">
+      <p class="case-eyebrow"><b>دراسة حالة 04</b><span>خوارزميات</span></p>
+      <h1>Water Jug Problem Solver</h1>
+      <p class="case-standfirst">أربع خوارزميات بحث غير موجّه، مسألة واحدة، وإجابة مقيسة على سؤال: هل الخوارزمية بتفرق فعلًا؟</p>
+      <dl class="case-meta"><div><dt>المادة</dt><dd>الذكاء الاصطناعي</dd></div><div><dt>الخوارزميات</dt><dd>BFS وDFS وIDS وUCS</dd></div><div><dt>الواجهة</dt><dd>Python / Tkinter</dd></div><div><dt>القياسات</dt><dd>عُقد، وقت، خطوات، تكلفة</dd></div></dl>
+    </header>
+    <div class="case-body">
+      <p class="case-lead">مسألة الـ water jug صغيرة تنفع تتحلّ بالإيد ومنظّمة بشكل يوضّح الفرق بين استراتيجيات البحث. المخرج
+  المهم مش الحل — ده تكلفة الوصول ليه، مقيسة بأربع طرق على نفس فضاء الحالة.</p>
+      <section class="case-sec"><span class="num">01</span><h2>المسألة</h2>
+    <p>جرّتين بسعتين مختلفتين، وكمية مستهدفة، وست حركات مسموحة: املأ أي جرّة، فرّغ أي جرّة، اسكب من واحدة
+    في التانية لحد ما المصدر يفضى أو الهدف يتملى. الحالة هي الزوج (حجم الجرّتين)، وفضاء البحث محدود وصغير،
+    وده اللي بيخلّي المقارنة نظيفة.</p></section><section class="case-sec"><span class="num">02</span><h2>الطريقة</h2>
+    <p>BFS وDFS وIDS وUCS على نفس تمثيل الحالة ونفس الحركات الست، فأي فرق في الأرقام جاي من الاستراتيجية
+    لوحدها. كل تشغيل بيسجّل عدد العُقد اللي اتفتحت، ووقت التنفيذ، وطول الحل، والتكلفة الكلية.</p>
+    <p>BFS وDFS بيتقارنوا في الاكتمال والذاكرة؛ وIDS في إذا كان التكرار بيكلّف أكتر من الذاكرة اللي بيوفّرها؛
+    وUCS في اللي بيحصل لما تكلفة الخطوة ما تبقاش موحّدة.</p></section><section class="case-sec"><span class="num">03</span><h2>الواجهة</h2>
+    <p>نافذة Tkinter بتاخد السعات والهدف، وبتشغّل البحث المختار، وبتعيد عرض الحل كأنيميشن مع تشغيل وإيقاف
+    وخطوة بخطوة وإعادة. الأنيميشن مش زينة: مشاهدة السكب هي طريقتك تتأكد إن تسلسل الحركات قانوني.</p></section>
+      <div class="case-stats"><div><b>4</b><span>خوارزميات بحث</span></div><div><b>6</b><span>حركات مسموحة</span></div><div><b>1</b><span>تمثيل حالة واحد</span></div><div><b>0</b><span>دوال توجيه</span></div></div>
+      <figure class="case-fig">
+        <img src="/fig-jug.jpg" alt="عدد العُقد المفتوحة لكل من BFS وDFS وIDS وUCS على مسألة جرّتين 4 لتر و3 لتر" width="1200" height="800" loading="lazy" decoding="async" />
+        <figcaption>العُقد المفتوحة على نفس الحالة. الترتيب هو النتيجة؛ الأرقام المطلقة صغيرة بطبيعة المسألة.</figcaption>
+      </figure>
+      <p>على نفس الحالة الخوارزميات الأربعة بتفتح أعداد مختلفة جدًا من العُقد للوصول لنفس الحل، وده بالظبط
+   هدف التمرين: البحث غير الموجّه مش خوارزمية واحدة باختلافات، هو مجموعة مقايضات بين الذاكرة والشغل
+   والمثالية.</p>
+      <div class="case-limits"><section class="case-sec"><span class="num">الحدود</span><h2>اللي المشروع ده ما بيعملهوش</h2><p>ده مشروع مادة بفريق من خمسة أشخاص، وتوزيع الشغل منشور في المستودع: تمثيل الحالة والحركات الست،
+   وBFS وDFS، والواجهة والأنيميشن، والاختبار، والبحثين اللي كتبتهم — IDS وUCS.</p>
+   <p>البحث غير موجّه، فمفيش دالة توجيه ومفيش مقارنة مع A*، وده أوضح خطوة جاية وهي اللي هتخلّي الأرقام
+   مثيرة على نطاق أكبر. فضاء الحالة صغير جدًا، فالأوقات المطلقة ضوضاء؛ عدد العُقد لوحده هو اللي يستاهل
+   القراءة. والواجهة Tkinter و سطح مكتب بس.</p></section></div>
+      <div class="case-foot">
+        <a class="btn" href="https://github.com/MohamedNady235/Water-Jug-Problem-Solver" target="_blank" rel="noopener">المستودع<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H5.5M12 4v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="case-next" href="/ar/work/online-retail-ii.html">الحالة التالية<b>Online Retail II Customer Analytics</b></a>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
