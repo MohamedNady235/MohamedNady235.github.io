@@ -575,7 +575,7 @@ button { font: inherit; color: inherit; }
   letter-spacing: -0.015em;
   font-variant-numeric: tabular-nums lining-nums;
 }
-.metric-note { margin-top: 8px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.metric-note { margin: 8px 0 0; font-family: var(--font-body); font-size: 12.5px; font-weight: 400; line-height: 1.45; letter-spacing: 0; color: var(--muted); }
 
 /* ---------- ticker ---------- */
 
@@ -1760,3 +1760,11 @@ button { font: inherit; color: inherit; }
 .card-case:hover, .card-case:focus-visible { color: var(--ink); border-color: var(--ink); gap: 11px; }
 .card-case:hover .ico { transform: translateX(2px); }
 @media (max-width: 560px) { .card-case { margin: 16px 16px 0 0; } }
+
+/* ---------- education block + open-to pill (v3) ---------- */
+.edu { margin-top: clamp(32px, 4.2vw, 52px); }
+.edu-eyebrow { margin-bottom: 14px; }
+.hero-open { border-color: rgba(229, 139, 95, 0.42); }
+.hero-open .hero-now-k { background: rgba(229, 139, 95, 0.2); }
+.hero-open .hero-now-v { color: var(--ink); }
+@media (max-width: 560px) { .hero-open { margin-top: 10px; } }

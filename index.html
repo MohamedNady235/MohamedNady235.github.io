@@ -35,7 +35,7 @@
 <link rel="preload" href="fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="fonts.css" />
-<link rel="stylesheet" href="styles.css?v=13" />
+<link rel="stylesheet" href="styles.css?v=14" />
 <script>document.documentElement.classList.add('js');</script>
 <script>try{if(localStorage.getItem('mn-lang')==='ar'){location.replace('/ar/'+location.hash);}}catch(e){}</script>
 </head>
@@ -46,9 +46,9 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="Mohamed Nady, back to top">
+    <a class="brand" href="#top">
       <span class="brand-mark" aria-hidden="true">MN</span>
-      <span class="brand-text">Mohamed Nady</span>
+      <span class="brand-text">Mohamed Nady</span><span class="sr-only">, back to top</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <ul>
@@ -113,6 +113,10 @@
           <span class="hero-now-k">Now</span>
           <span class="hero-now-v">PySpark, Power BI and Tableau</span>
         </p>
+        <p class="hero-now hero-open hero-anim" style="--d:.46s">
+          <span class="hero-now-k">Open to</span>
+          <span class="hero-now-v">a data analysis internship</span>
+        </p>
         <div class="hero-cta hero-anim" style="--d:.48s">
           <a class="btn btn-primary" href="#work">
             See the work
@@ -150,22 +154,22 @@
         <div class="metric">
           <dt>Sales analysed</dt>
           <dd><span class="num" data-count="899.9" data-decimals="1" data-prefix="$" data-suffix="M">$899.9M</span></dd>
-          <p class="metric-note">Adidas US, 9,644 records</p>
+          <dd class="metric-note">Adidas US, 9,644 records</dd>
         </div>
         <div class="metric">
           <dt>Test ROC-AUC</dt>
           <dd><span class="num" data-count="0.841" data-decimals="3">0.841</span></dd>
-          <p class="metric-note">Student-performance model</p>
+          <dd class="metric-note">Student-performance model</dd>
         </div>
         <div class="metric">
           <dt>Best R&sup2;</dt>
           <dd><span class="num" data-count="0.9694" data-decimals="4">0.9694</span></dd>
-          <p class="metric-note">Sales-profit regressor</p>
+          <dd class="metric-note">Sales-profit regressor</dd>
         </div>
         <div class="metric">
           <dt>SQL queries</dt>
           <dd><span class="num" data-count="60" data-decimals="0" data-suffix="+">60+</span></dd>
-          <p class="metric-note">Pharmacy database</p>
+          <dd class="metric-note">Pharmacy database</dd>
         </div>
       </dl>
     </div>
@@ -1129,6 +1133,22 @@
           </div>
         </li>
       </ul>
+
+      <div class="edu reveal">
+        <p class="eyebrow edu-eyebrow">Education</p>
+        <ul class="xp-list">
+          <li class="xp" style="--i:0">
+            <div class="xp-meta">
+              <span class="xp-org">Beni-Suef National University</span>
+              <span class="xp-when">Expected graduation 2027</span>
+            </div>
+            <div class="xp-body">
+              <h3>Computer Science and Artificial Intelligence</h3>
+              <p>Third year, Egypt. Expected graduation 2027.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
