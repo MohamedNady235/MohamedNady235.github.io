@@ -174,8 +174,12 @@
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 220);
-    camera.position.set(0, 1.6, 11.5);
-    camera.lookAt(0, -3.1, -12);
+    /* a tall, narrow phone viewport needs a flatter look across the surface,
+       otherwise the horizon sits below the fold and the field never shows */
+    var eyeY = mobile ? 2.4 : 1.6;
+    var aimY = mobile ? -4.6 : -3.1;
+    camera.position.set(0, eyeY, 11.5);
+    camera.lookAt(0, aimY, -12);
 
     var group = new THREE.Group();
     group.rotation.y = -0.06;
@@ -230,7 +234,7 @@
       });
     }
 
-    var surface = new THREE.LineSegments(lineGeo, lineMaterial(0.30));
+    var surface = new THREE.LineSegments(lineGeo, lineMaterial(mobile ? 0.38 : 0.30));
     surface.frustumCulled = false;
     surface.position.y = -4.0;
     group.add(surface);
@@ -256,7 +260,7 @@
     laneGeo.setAttribute("position", new THREE.Float32BufferAttribute(lanePos, 3));
     laneGeo.setAttribute("aAccent", new THREE.Float32BufferAttribute(laneAccent, 1));
 
-    var lanesMesh = new THREE.LineSegments(laneGeo, lineMaterial(0.105));
+    var lanesMesh = new THREE.LineSegments(laneGeo, lineMaterial(mobile ? 0.14 : 0.105));
     lanesMesh.frustumCulled = false;
     lanesMesh.position.y = -4.0;
     group.add(lanesMesh);
@@ -314,8 +318,8 @@
 
     function placeCamera() {
       camera.position.x = px * 2.4;
-      camera.position.y = 1.6 - py * 1.1;
-      camera.lookAt(0, -3.1, -12);
+      camera.position.y = eyeY - py * 1.1;
+      camera.lookAt(0, aimY, -12);
     }
 
     var raf = 0, last = 0, t = 0;

@@ -1790,9 +1790,9 @@ button { font: inherit; color: inherit; }
 @media (max-width: 560px) { .hero-open { margin-top: 10px; } }
 
 @media (max-width: 760px) {
-  .hero-gl.is-ready { opacity: 0.58; }
+  .hero-gl.is-ready { opacity: 0.8; }
   .hero-gl {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 52%, rgba(0, 0, 0, 0.4) 64%, rgba(0, 0, 0, 0.9) 78%, #000 88%);
-    mask-image: linear-gradient(to bottom, transparent 0%, transparent 52%, rgba(0, 0, 0, 0.4) 64%, rgba(0, 0, 0, 0.9) 78%, #000 88%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 30%, rgba(0, 0, 0, 0.4) 40%, rgba(0, 0, 0, 0.9) 56%, #000 72%);
+    mask-image: linear-gradient(to bottom, transparent 0%, transparent 30%, rgba(0, 0, 0, 0.4) 40%, rgba(0, 0, 0, 0.9) 56%, #000 72%);
   }
 }
