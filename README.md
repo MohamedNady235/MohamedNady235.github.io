@@ -1,20 +1,27 @@
 # mohamednady235.github.io
 
-Personal site for Mohamed Nady Mousa: a single page with the projects, the
-toolkit and the contact details. Hand-written HTML and CSS, a small vanilla
+Personal site for Mohamed Nady Mousa: the projects, the toolkit and the contact
+details, in English and in Arabic. Hand-written HTML and CSS, a small vanilla
 script for the scroll motion, no framework and no build step.
 
 ## Files
 
-| File | What it is |
+| Path | What it is |
 |---|---|
-| `index.html` | The page. All content lives here. |
-| `styles.css` | All styling: type scale, layout, motion, breakpoints. |
+| `index.html` | The English page: hero, the case studies, the toolkit, certificates, experience and contact. |
+| `styles.css` | All styling for the English page: type scale, layout, motion, breakpoints. |
 | `script.js` | Scroll progress, sticky header, reveal on scroll, counters, active nav link. |
-| `fonts.css` | `@font-face` rules for the three self-hosted typefaces. |
-| `fonts/` | Instrument Serif, Inter and JetBrains Mono, Latin subset, woff2. |
+| `ar/` | The Arabic version: `ar/index.html` with its own stylesheet (`ar/ar.css`) and RTL layout. |
+| `work/` | One case-study page per project: Portuguese student performance, Adidas sales, Online Retail II, pharmacy database, water jug solver. |
+| `ar/work/` | The same case studies in Arabic. |
+| `certs/` | The certificate images shown in the certificates section. |
+| `photos/` | Photos used in the volunteering section, with 640px versions for small screens. |
+| `og/` | Social preview images, one per language. |
+| `fig-*.jpg` | The figures used on the case-study cards. |
+| `fonts.css`, `fonts/` | `@font-face` rules and the three self-hosted typefaces: Instrument Serif, Inter and JetBrains Mono, Latin subset, woff2. |
 | `favicon.svg` | The monogram. |
 | `portrait.webp` / `portrait.jpg` | Hero portrait, cropped 4:5 from the wide original and served at 640×800. WebP with a JPEG fallback. |
+| `robots.txt`, `sitemap.xml` | Crawler files for the public site. |
 
 ## Run it locally
 
@@ -24,9 +31,12 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8000
 ```
 
+The Arabic page lives at `/ar/`.
+
 ## Notes
 
 - No external requests: fonts are self-hosted, so the page loads offline.
 - Motion is disabled under `prefers-reduced-motion: reduce`.
 - Every figure on the page comes from the linked repository's own report.
+- The English page and the Arabic pages carry the same numbers; only the language and the layout direction change.
 - The portrait is a plain crop of the supplied photo: no retouching, no background replacement.
