@@ -10,7 +10,9 @@ script for the scroll motion, no framework and no build step.
 |---|---|
 | `index.html` | The English page: hero, the case studies, the toolkit, certificates, experience and contact. |
 | `styles.css` | All styling for the English page: type scale, layout, motion, breakpoints. |
-| `script.js` | Scroll progress, sticky header, reveal on scroll, counters, active nav link. |
+| `script.js` | Scroll progress, sticky header, reveal on scroll, counters, active nav link, and the flat 2D point field behind the hero. |
+| `hero3d.js` | The WebGL hero: contour lines receding into the distance with a drift of points above them. Loads three.js lazily, pauses off screen, and leaves the 2D field in place when WebGL is unavailable. |
+| `three.module.min.js` | three.js r169, self-hosted so the page still makes no external requests. Loaded by `hero3d.js` only, and only when the hero is in view. |
 | `ar/` | The Arabic version: `ar/index.html` with its own stylesheet (`ar/ar.css`) and RTL layout. |
 | `work/` | One case-study page per project: Portuguese student performance, Adidas sales, Online Retail II, pharmacy database, water jug solver. |
 | `ar/work/` | The same case studies in Arabic. |
@@ -35,8 +37,10 @@ The Arabic page lives at `/ar/`.
 
 ## Notes
 
-- No external requests: fonts are self-hosted, so the page loads offline.
-- Motion is disabled under `prefers-reduced-motion: reduce`.
+- No external requests: fonts and three.js are self-hosted, so the page loads offline.
+- Motion is disabled under `prefers-reduced-motion: reduce`. The 3D hero renders a
+  single still frame in that case, and falls back to the flat 2D field when WebGL
+  is unavailable.
 - Every figure on the page comes from the linked repository's own report.
 - The English page and the Arabic pages carry the same numbers; only the language and the layout direction change.
 - The portrait is a plain crop of the supplied photo: no retouching, no background replacement.

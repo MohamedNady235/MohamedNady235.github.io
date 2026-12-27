@@ -35,7 +35,7 @@
 <link rel="preload" href="fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="fonts.css" />
-<link rel="stylesheet" href="styles.css?v=14" />
+<link rel="stylesheet" href="styles.css?v=15" />
 <script>document.documentElement.classList.add('js');</script>
 <script>try{if(localStorage.getItem('mn-lang')==='ar'){location.replace('/ar/'+location.hash);}}catch(e){}</script>
 </head>
@@ -92,6 +92,7 @@
   <section class="hero" id="top">
     <div class="hero-bg" aria-hidden="true"></div>
     <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <canvas class="hero-gl" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero-inner">
       <div class="hero-top">
@@ -1352,7 +1353,8 @@
   <a href="#contact" class="rail-link" data-target="contact"><span class="rail-n">06</span><span class="rail-l">Contact</span></a>
 </nav>
 
-<script src="script.js?v=15" defer></script>
+<script src="script.js?v=16" defer></script>
+<script src="hero3d.js?v=1" defer></script>
   <!-- GoatCounter: cookieless visit counter, async so it never blocks first paint -->
   <script data-goatcounter="https://mohamednady.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>

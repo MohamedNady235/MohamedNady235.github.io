@@ -329,7 +329,27 @@ button { font: inherit; color: inherit; }
   z-index: 0;
   opacity: 0.9;
   pointer-events: none;
+  transition: opacity 0.8s ease;
 }
+
+/* WebGL field. It fades in over the flat field once the scene has drawn its
+   first frame, and is masked to the lower part of the hero so the headline and
+   the copy keep a clean background. */
+.hero-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.6s ease;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 40%, rgba(0, 0, 0, 0.45) 54%, rgba(0, 0, 0, 0.92) 70%, #000 82%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 40%, rgba(0, 0, 0, 0.45) 54%, rgba(0, 0, 0, 0.92) 70%, #000 82%);
+}
+.hero-gl.is-ready { opacity: 0.92; }
+.has-hero3d .hero-canvas { opacity: 0; }
 
 .hero .wrap { position: relative; z-index: 1; }
 
@@ -1768,3 +1788,11 @@ button { font: inherit; color: inherit; }
 .hero-open .hero-now-k { background: rgba(229, 139, 95, 0.2); }
 .hero-open .hero-now-v { color: var(--ink); }
 @media (max-width: 560px) { .hero-open { margin-top: 10px; } }
+
+@media (max-width: 760px) {
+  .hero-gl.is-ready { opacity: 0.58; }
+  .hero-gl {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 52%, rgba(0, 0, 0, 0.4) 64%, rgba(0, 0, 0, 0.9) 78%, #000 88%);
+    mask-image: linear-gradient(to bottom, transparent 0%, transparent 52%, rgba(0, 0, 0, 0.4) 64%, rgba(0, 0, 0, 0.9) 78%, #000 88%);
+  }
+}

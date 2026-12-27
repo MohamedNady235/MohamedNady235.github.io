@@ -154,6 +154,9 @@
     if (reduceMotion) { running = true; draw(performance.now()); running = false; }
     else start();
 
+    /* the WebGL field takes over when it is ready; this stays as the fallback */
+    window.__heroField = { start: start, stop: stop };
+
     var resizeTimer;
     window.addEventListener("resize", function () {
       window.clearTimeout(resizeTimer);
