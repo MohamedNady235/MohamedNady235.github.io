@@ -142,3 +142,12 @@ html[lang="ar"] .split .w > span { white-space: nowrap; }
 
 /* giant footer name keeps Latin reading order */
 html[lang="ar"] .wordmark { direction: ltr; }
+
+/* The Arabic hero is shorter than the English one, so the 3D field starts
+   lower: it stays under the copy and behind the figures. */
+@media (min-width: 761px) {
+  .hero-gl {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 50%, rgba(0, 0, 0, 0.45) 62%, rgba(0, 0, 0, 0.92) 76%, #000 86%);
+    mask-image: linear-gradient(to bottom, transparent 0%, transparent 50%, rgba(0, 0, 0, 0.45) 62%, rgba(0, 0, 0, 0.92) 76%, #000 86%);
+  }
+}
