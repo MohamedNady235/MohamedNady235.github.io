@@ -123,6 +123,23 @@
     track.innerHTML = track.innerHTML + track.innerHTML;
   });
 
+  /* certificate filter */
+  var certList = document.querySelector('.cert-list[data-filterable]');
+  var chips = document.querySelectorAll('.cert-bar .chip');
+  if (certList && chips.length) {
+    var showAllRows = function () {
+      certList.querySelectorAll('.cert-row').forEach(function (r) { r.classList.add('in'); });
+    };
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+        certList.setAttribute('data-show', chip.getAttribute('data-filter'));
+        showAllRows();
+      });
+    });
+    showAllRows();
+  }
+
   /* year */
   var y = document.querySelector('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
