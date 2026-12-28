@@ -373,3 +373,41 @@ section{position:relative}
 @media (max-width:900px){.process .step:last-child{grid-column:1/-1}}
 [dir="rtl"] .hero-title .l2{color:rgba(245,244,242,.34);-webkit-text-stroke:0}
 [dir="rtl"] .sec-title .out{color:rgba(245,244,242,.34);-webkit-text-stroke:0}
+
+/* ---------- services: prices, brief, CTA ---------- */
+.card-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.price{display:inline-flex;align-items:baseline;gap:7px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.price i{font-style:normal}
+.price b{font-family:var(--display);font-size:clamp(20px,2.3vw,26px);letter-spacing:-.02em;color:var(--orange)}
+.card:hover .price b{color:var(--ink)}
+.svc-note{margin-block-start:22px;max-width:76ch;color:var(--muted);font-size:13.5px;line-height:1.65;
+  border-inline-start:2px solid rgba(255,106,26,.5);padding-inline-start:15px}
+.brief{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-block-start:26px}
+.brief-col{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--bg-soft)}
+.brief-col h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--orange);font-weight:500}
+.brief-col ul{margin-block-start:13px;display:flex;flex-direction:column;gap:9px}
+.brief-col li{position:relative;padding-inline-start:15px;font-size:14px;color:var(--muted);line-height:1.5}
+.brief-col li::before{content:"";position:absolute;inset-inline-start:0;inset-block-start:9px;
+  width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.28)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:26px}
+@media (max-width:760px){.brief{grid-template-columns:1fr}}
+[dir="rtl"] .brief-col h4,[dir="rtl"] .price{letter-spacing:0}
+
+/* ---------- contact: WhatsApp first ---------- */
+.hire-main{display:flex;align-items:center;justify-content:space-between;gap:18px;
+  margin-block-start:clamp(26px,4vh,40px);border:1px solid rgba(255,106,26,.45);border-radius:var(--r);
+  padding:clamp(22px,3vw,30px);
+  background:linear-gradient(120deg,rgba(255,106,26,.16),rgba(255,106,26,.02) 60%),var(--bg-soft);
+  transition:border-color .25s,transform .25s}
+.hire-main:hover{border-color:var(--orange);transform:translateY(-2px)}
+.hire-copy{display:flex;flex-direction:column;gap:8px;min-width:0}
+.hire-main .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--orange)}
+.hire-main .v{font-family:var(--display);font-size:clamp(20px,3.2vw,30px);letter-spacing:-.025em;
+  direction:ltr;unicode-bidi:isolate}
+.hire-main small{font-family:var(--body);font-size:12.5px;color:var(--muted);letter-spacing:0}
+.hire-main .hire-arrow{font-size:22px;color:var(--orange);flex:none}
+.contact-grid.after-primary{margin-block-start:14px}
+[dir="rtl"] .hire-main .k{letter-spacing:0}
+@media (max-width:520px){.hire-main .hire-arrow{display:none}}
