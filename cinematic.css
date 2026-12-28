@@ -411,3 +411,37 @@ section{position:relative}
 .contact-grid.after-primary{margin-block-start:14px}
 [dir="rtl"] .hire-main .k{letter-spacing:0}
 @media (max-width:520px){.hire-main .hire-arrow{display:none}}
+
+/* ---------- education ---------- */
+.edu-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(16px,2.4vw,26px)}
+.edu-card{border:1px solid var(--line);border-radius:var(--r);background:var(--bg-soft);padding:clamp(22px,3vw,34px)}
+.edu-card .when{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.edu-card h3{margin-block-start:14px;font-size:clamp(22px,3.1vw,32px);text-transform:uppercase;letter-spacing:-.03em;line-height:1.05}
+.edu-card .deg{margin-block-start:10px;color:var(--muted);font-size:14.5px}
+.edu-facts{margin-block-start:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.edu-fact{background:var(--bg-soft);padding:16px 16px 18px}
+.edu-fact .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.edu-fact .v{display:block;margin-block-start:8px;font-family:var(--display);font-size:clamp(18px,2.4vw,22px);letter-spacing:-.02em}
+.edu-side{border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,34px);background:rgba(255,255,255,.015)}
+.edu-side h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);font-weight:500}
+.edu-side ul{margin-block-start:18px;display:flex;flex-direction:column;gap:12px}
+.edu-side li{display:flex;gap:11px;font-size:14px;color:var(--muted);line-height:1.5}
+.edu-side li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--orange);margin-block-start:9px}
+@media (max-width:820px){
+  .edu-grid{grid-template-columns:1fr}
+  .edu-facts{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- certificate filter chips ---------- */
+.cert-bar .chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;padding:8px 13px;border-radius:999px;
+  border:1px solid var(--line);color:var(--muted);background:transparent;cursor:pointer;
+  transition:border-color .2s,color .2s,background .2s}
+.cert-bar .chip b{color:var(--orange);font-weight:500}
+.cert-bar .chip:hover{color:var(--ink);border-color:rgba(255,106,26,.45)}
+.cert-bar .chip[aria-pressed="true"]{color:var(--ink);border-color:rgba(255,106,26,.55);background:rgba(255,106,26,.12)}
+.cert-list[data-show="highlights"] .cert-row:not([data-feat]),
+.cert-list[data-show="data"] .cert-row:not([data-cat="data"]),
+.cert-list[data-show="ai"] .cert-row:not([data-cat="ai"]),
+.cert-list[data-show="code"] .cert-row:not([data-cat="code"]),
+.cert-list[data-show="pro"] .cert-row:not([data-cat="pro"]){display:none}
