@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/cinematic.css?v=3">
+<link rel="stylesheet" href="/cinematic.css?v=4">
 <script src="/cinematic.js?v=3" defer></script>
 </head>
 <body>
@@ -152,9 +152,146 @@
       <div class="sec-head">
         <div><p class="kicker rv"><span class="dash"></span><b>05</b>Work</p>
         <h2 class="sec-title rv d1">Selected work</h2></div>
-        <p class="sec-sub rv d2">Five projects, each with the report to match.</p>
+        <p class="sec-sub rv d2">Five projects. Each one has its own figure, method and written report.</p>
       </div>
-      <div class="work-list"><article class="project rv"><div class="project-top"><span class="project-idx">01 / 05</span><span class="project-cat">Machine learning</span></div><h3>Portuguese Student Performance</h3><div class="project-body"><p>Data mining on 374 student records to flag who is at risk of failing. Previous and final grades are dropped from the inputs so the model cannot peek at the answer, and five classifiers are compared under 5-fold cross-validation. Logistic regression came out ahead: 0.841 test ROC-AUC and 83% recall on the failing class, the one that matters when the split is 344 pass to 30 fail.</p><div class="project-metrics"><div class="metric"><b>0.841</b><span>ROC-AUC</span></div><div class="metric"><b>0.68</b><span>macro F1</span></div><div class="metric"><b>83%</b><span>fail recall</span></div></div></div><div class="project-foot"><div class="stack"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">pandas</span><span class="tag">Matplotlib</span></div><div class="links"><a class="link-pill solid" href="/work/portuguese-student-performance.html">Read the case study <span class="ar">&rarr;</span></a><a class="link-pill" href="https://github.com/MohamedNady235/Portuguese-Student-Performance" target="_blank" rel="noopener">Repository <span class="ar">&#8599;</span></a></div></div></article><article class="project rv"><div class="project-top"><span class="project-idx">02 / 05</span><span class="project-cat">Big data</span></div><h3>Adidas US Sales Analysis</h3><div class="project-body"><p>End-to-end analysis of 9,644 US sales records worth about $899.9M. Cleaning, RDD transformations, DataFrame aggregation and Spark SQL with window functions, then four regressors in MLlib predicting operating profit. Random forest came out best at R2 0.9694 and RMSE 9,840.53, with one caveat written into the report: the strongest features are sales figures sitting close to the target.</p><div class="project-metrics"><div class="metric"><b>0.9694</b><span>best R2</span></div><div class="metric"><b>9,840.53</b><span>RMSE</span></div><div class="metric"><b>4</b><span>models</span></div></div></div><div class="project-foot"><div class="stack"><span class="tag">PySpark</span><span class="tag">Spark SQL</span><span class="tag">Spark MLlib</span></div><div class="links"><a class="link-pill solid" href="/work/adidas-us-sales.html">Read the case study <span class="ar">&rarr;</span></a><a class="link-pill" href="https://github.com/MohamedNady235/Adidas-US-Sales-Analysis" target="_blank" rel="noopener">Repository <span class="ar">&#8599;</span></a></div></div></article><article class="project rv"><div class="project-top"><span class="project-idx">03 / 05</span><span class="project-cat">Databases</span></div><h3>Pharmacy Management Database</h3><div class="project-body"><p>A ten-table T-SQL schema for a pharmacy chain, rebuilt from a starting script that would not have survived real use: orders split into a header and lines, the unit price copied onto each line so an old order keeps the price it was sold at, stock constraints added, and order totals moved into a view. Ships with an ERD, 60+ queries, 9 views and 12 stored procedures.</p><div class="project-metrics"><div class="metric"><b>10</b><span>tables</span></div><div class="metric"><b>60+</b><span>queries</span></div><div class="metric"><b>12</b><span>procedures</span></div></div></div><div class="project-foot"><div class="stack"><span class="tag">T-SQL</span><span class="tag">SQL Server</span><span class="tag">ERD</span></div><div class="links"><a class="link-pill solid" href="/work/pharmacy-database.html">Read the case study <span class="ar">&rarr;</span></a><a class="link-pill" href="https://github.com/MohamedNady235/Pharmacy-Database-Project" target="_blank" rel="noopener">Repository <span class="ar">&#8599;</span></a></div></div></article><article class="project rv"><div class="project-top"><span class="project-idx">04 / 05</span><span class="project-cat">Algorithms</span></div><h3>Water Jug Problem Solver</h3><div class="project-body"><p>A team project that solves the water jug problem with four uninformed search algorithms: BFS, DFS, iterative deepening and uniform cost search. I wrote the IDS and UCS implementations. The app takes jug capacities and a target, animates the pouring, and compares the four algorithms on expanded nodes, run time, solution length and total cost.</p><div class="project-metrics"><div class="metric"><b>4</b><span>algorithms</span></div><div class="metric"><b>6</b><span>operations</span></div><div class="metric"><b>GUI</b><span>animated</span></div></div></div><div class="project-foot"><div class="stack"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">Search</span></div><div class="links"><a class="link-pill solid" href="/work/water-jug-solver.html">Read the case study <span class="ar">&rarr;</span></a><a class="link-pill" href="https://github.com/MohamedNady235/Water-Jug-Problem-Solver" target="_blank" rel="noopener">Repository <span class="ar">&#8599;</span></a></div></div></article><article class="project rv"><div class="project-top"><span class="project-idx">05 / 05</span><span class="project-cat">Customer analytics</span></div><h3>Online Retail II Customer Analytics</h3><div class="project-body"><p>1.07M transactions from a UK online gift retailer, cleaned down to 775,543 rows and taken through a full PySpark pipeline: RDD, DataFrame and Spark SQL, then segmentation and prediction in MLlib. RFM in SQL puts 1,576 Champions behind about 70% of the revenue, KMeans splits the base in two at silhouette 0.5991, and gradient-boosted trees predict a repeat purchase in the next 90 days at ROC-AUC 0.8643 on the hold-out. Cross-validation is the honest number: 0.7727 across 3 folds.</p><div class="project-metrics"><div class="metric"><b>0.8643</b><span>ROC-AUC</span></div><div class="metric"><b>0.5991</b><span>silhouette</span></div><div class="metric"><b>775,543</b><span>clean rows</span></div></div></div><div class="project-foot"><div class="stack"><span class="tag">PySpark</span><span class="tag">Spark SQL</span><span class="tag">Spark MLlib</span></div><div class="links"><a class="link-pill solid" href="/work/online-retail-ii.html">Read the case study <span class="ar">&rarr;</span></a><a class="link-pill" href="https://github.com/MohamedNady235/Online-Retail-II-Customer-Analytics" target="_blank" rel="noopener">Repository <span class="ar">&#8599;</span></a></div></div></article></div>
+      <div class="work-list">
+      <article class="project rv">
+        <figure class="project-fig">
+          <div class="fig-frame"><img src="/work/figs/portuguese.jpg" alt="ROC curves for the five classifiers on the test set; logistic regression reaches AUC 0.84" width="1200" height="750" loading="lazy" decoding="async"></div>
+          <figcaption class="fig-cap"><b>Fig. 01</b><span>ROC curves, test set. Logistic regression sits above the other four.</span></figcaption>
+        </figure>
+        <div class="project-main">
+          <div class="project-top"><span class="project-idx">01 / 05</span><span class="project-cat">Machine learning</span></div>
+          <h3>Portuguese Student Performance</h3>
+          <p class="project-context">Data mining on 374 student records to flag who is at risk of failing.</p>
+          <div class="project-block project-did">
+            <span class="block-label">What I did</span>
+            <ul>
+              <li>Dropped the previous and final grade columns so the model cannot read the answer.</li>
+              <li>Compared five classifiers under 5-fold cross-validation, ranked by macro F1.</li>
+              <li>Scored the chosen model once on a held-out test set and read its ROC curves.</li>
+            </ul>
+          </div>
+          <div class="project-block">
+            <span class="block-label">Result</span>
+            <div class="project-metrics"><div class="metric"><b>0.841</b><span>ROC-AUC</span></div><div class="metric"><b>0.68</b><span>macro F1</span></div><div class="metric"><b>83%</b><span>fail recall</span></div></div>
+            <p class="result-line">Logistic regression came out ahead: <b>0.841 test ROC-AUC</b> and <b>83% recall</b> on the failing class, five of the six failing students caught, on a split of 344 pass to 30 fail.</p>
+          </div>
+          <div class="project-foot">
+            <div class="stack"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">pandas</span><span class="tag">Matplotlib</span></div>
+            <div class="links"><a class="link-pill solid" href="/work/portuguese-student-performance.html">Read the case study <span class="ar">&rarr;</span></a><a class="link-pill" href="https://github.com/MohamedNady235/Portuguese-Student-Performance" target="_blank" rel="noopener">Repository <span class="ar">&#8599;</span></a></div>
+          </div>
+        </div>
+      </article><article class="project rv">
+        <figure class="project-fig">
+          <div class="fig-frame"><img src="/work/figs/adidas.jpg" alt="Feature importance of the best tree model on the Adidas sales data; price times units leads at 0.59" width="1200" height="750" loading="lazy" decoding="async"></div>
+          <figcaption class="fig-cap"><b>Fig. 02</b><span>Feature importance. The top three are all sales-derived.</span></figcaption>
+        </figure>
+        <div class="project-main">
+          <div class="project-top"><span class="project-idx">02 / 05</span><span class="project-cat">Big data</span></div>
+          <h3>Adidas US Sales Analysis</h3>
+          <p class="project-context">End-to-end analysis of 9,644 US sales records worth about $899.9M, asking what operating profit actually depends on.</p>
+          <div class="project-block project-did">
+            <span class="block-label">What I did</span>
+            <ul>
+              <li>Cleaned the workbook for invalid records, missing values, duplicates and outliers.</li>
+              <li>Worked the same questions through RDD, DataFrame and Spark SQL with window functions.</li>
+              <li>Trained four regressors in MLlib and ranked them against each other.</li>
+            </ul>
+          </div>
+          <div class="project-block">
+            <span class="block-label">Result</span>
+            <div class="project-metrics"><div class="metric"><b>0.9694</b><span>best R2</span></div><div class="metric"><b>9,840.53</b><span>RMSE</span></div><div class="metric"><b>4</b><span>models</span></div></div>
+            <p class="result-line">Random forest came out best at <b>R2 0.9694</b> and <b>RMSE 9,840.53</b>, with one caveat written into the report: the strongest features are sales figures sitting close to the target.</p>
+          </div>
+          <div class="project-foot">
+            <div class="stack"><span class="tag">PySpark</span><span class="tag">Spark SQL</span><span class="tag">Spark MLlib</span></div>
+            <div class="links"><a class="link-pill solid" href="/work/adidas-us-sales.html">Read the case study <span class="ar">&rarr;</span></a><a class="link-pill" href="https://github.com/MohamedNady235/Adidas-US-Sales-Analysis" target="_blank" rel="noopener">Repository <span class="ar">&#8599;</span></a></div>
+          </div>
+        </div>
+      </article><article class="project rv">
+        <figure class="project-fig">
+          <div class="fig-frame"><img src="/work/figs/pharmacy.jpg" alt="Entity relationship diagram of the ten-table pharmacy schema" width="1200" height="750" loading="lazy" decoding="async"></div>
+          <figcaption class="fig-cap"><b>Fig. 03</b><span>The schema. Stock is its own table because medicine and branch are many-to-many.</span></figcaption>
+        </figure>
+        <div class="project-main">
+          <div class="project-top"><span class="project-idx">03 / 05</span><span class="project-cat">Databases</span></div>
+          <h3>Pharmacy Management Database</h3>
+          <p class="project-context">A ten-table T-SQL schema for a pharmacy chain, rebuilt from a starting script that would not have survived real use.</p>
+          <div class="project-block project-did">
+            <span class="block-label">What I did</span>
+            <ul>
+              <li>Split orders into a header and lines, and copied the unit price onto each line so an old order keeps the price it was sold at.</li>
+              <li>Declared the foreign keys and check constraints, and moved order totals into a view.</li>
+              <li>Wrote the queries, views and stored procedures, and shipped them with the ERD.</li>
+            </ul>
+          </div>
+          <div class="project-block">
+            <span class="block-label">Result</span>
+            <div class="project-metrics"><div class="metric"><b>10</b><span>tables</span></div><div class="metric"><b>60+</b><span>queries</span></div><div class="metric"><b>12</b><span>procedures</span></div></div>
+            <p class="result-line">A ten-table schema with <b>60+ queries</b>, <b>9 views</b> and <b>12 stored procedures</b>, all shipped as files that run in order from the repository, plus the ERD.</p>
+          </div>
+          <div class="project-foot">
+            <div class="stack"><span class="tag">T-SQL</span><span class="tag">SQL Server</span><span class="tag">ERD</span></div>
+            <div class="links"><a class="link-pill solid" href="/work/pharmacy-database.html">Read the case study <span class="ar">&rarr;</span></a><a class="link-pill" href="https://github.com/MohamedNady235/Pharmacy-Database-Project" target="_blank" rel="noopener">Repository <span class="ar">&#8599;</span></a></div>
+          </div>
+        </div>
+      </article><article class="project rv">
+        <figure class="project-fig">
+          <div class="fig-frame"><img src="/work/figs/jug.jpg" alt="Nodes expanded by BFS, DFS, IDS and UCS on a 4 litre and 3 litre jug problem; IDS expands 49" width="1200" height="750" loading="lazy" decoding="async"></div>
+          <figcaption class="fig-cap"><b>Fig. 04</b><span>Nodes expanded on one instance. Same solution every time, very different cost.</span></figcaption>
+        </figure>
+        <div class="project-main">
+          <div class="project-top"><span class="project-idx">04 / 05</span><span class="project-cat">Algorithms</span></div>
+          <h3>Water Jug Problem Solver</h3>
+          <p class="project-context">A team project that solves the water jug problem with four uninformed search algorithms, on one shared state model.</p>
+          <div class="project-block project-did">
+            <span class="block-label">What I did</span>
+            <ul>
+              <li>Wrote the IDS and UCS implementations on the shared state representation and six actions.</li>
+              <li>Ran all four searches on the same instance and recorded nodes expanded, run time, solution length and total cost.</li>
+              <li>Fed the comparison into the app that takes the capacities and the target and animates the pours.</li>
+            </ul>
+          </div>
+          <div class="project-block">
+            <span class="block-label">Result</span>
+            <div class="project-metrics"><div class="metric"><b>4</b><span>algorithms</span></div><div class="metric"><b>6</b><span>operations</span></div><div class="metric"><b>GUI</b><span>animated</span></div></div>
+            <p class="result-line">Same four-step solution every time, very different cost: <b>IDS expands 49 nodes</b> against 10 for BFS, 5 for DFS and 9 for UCS on the 4 L / 3 L instance.</p>
+          </div>
+          <div class="project-foot">
+            <div class="stack"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">Search</span></div>
+            <div class="links"><a class="link-pill solid" href="/work/water-jug-solver.html">Read the case study <span class="ar">&rarr;</span></a><a class="link-pill" href="https://github.com/MohamedNady235/Water-Jug-Problem-Solver" target="_blank" rel="noopener">Repository <span class="ar">&#8599;</span></a></div>
+          </div>
+        </div>
+      </article><article class="project rv">
+        <figure class="project-fig">
+          <div class="fig-frame"><img src="/work/figs/retail.jpg" alt="Share of revenue by KMeans segment on the Online Retail II customers; the high-value cluster carries 90 percent" width="1200" height="750" loading="lazy" decoding="async"></div>
+          <figcaption class="fig-cap"><b>Fig. 05</b><span>Revenue share by segment. The small cluster carries most of the money.</span></figcaption>
+        </figure>
+        <div class="project-main">
+          <div class="project-top"><span class="project-idx">05 / 05</span><span class="project-cat">Customer analytics</span></div>
+          <h3>Online Retail II Customer Analytics</h3>
+          <p class="project-context">1.07M transactions from a UK online gift retailer, taken from a raw export to a retention answer in seven PySpark stages.</p>
+          <div class="project-block project-did">
+            <span class="block-label">What I did</span>
+            <ul>
+              <li>Cleaned 1,067,371 rows down to 775,543 through a funnel of duplicates, nulls, cancellations and returns.</li>
+              <li>Built the RFM table in SQL and clustered the customer base with KMeans in MLlib.</li>
+              <li>Predicted a repeat purchase within 90 days on a split that respects time.</li>
+            </ul>
+          </div>
+          <div class="project-block">
+            <span class="block-label">Result</span>
+            <div class="project-metrics"><div class="metric"><b>0.8643</b><span>ROC-AUC</span></div><div class="metric"><b>0.5991</b><span>silhouette</span></div><div class="metric"><b>775,543</b><span>clean rows</span></div></div>
+            <p class="result-line">RFM in SQL puts <b>1,576 Champions</b> behind about 70% of the revenue, KMeans splits the base in two at silhouette <b>0.5991</b>, and gradient-boosted trees reach <b>ROC-AUC 0.8643</b> on the hold-out. Cross-validation is the honest number: 0.7727 across 3 folds.</p>
+          </div>
+          <div class="project-foot">
+            <div class="stack"><span class="tag">PySpark</span><span class="tag">Spark SQL</span><span class="tag">Spark MLlib</span></div>
+            <div class="links"><a class="link-pill solid" href="/work/online-retail-ii.html">Read the case study <span class="ar">&rarr;</span></a><a class="link-pill" href="https://github.com/MohamedNady235/Online-Retail-II-Customer-Analytics" target="_blank" rel="noopener">Repository <span class="ar">&#8599;</span></a></div>
+          </div>
+        </div>
+      </article>
+      </div>
       <div class="also">
         <p class="kicker rv"><span class="dash"></span><b>06</b>Also built</p>
         <div class="also-grid"><div class="also-item rv"><b>MISUO sales dashboard</b><span>Excel dashboard for a furniture retailer: pivot tables, KPI cards, charts and slicers over 82 cleaned orders.</span></div><div class="also-item rv"><b>CPU scheduling simulator</b><span>FCFS scheduler in Python with a Tkinter interface and a Gantt chart, reporting completion, turnaround and waiting time.</span></div><div class="also-item rv"><b>FCAI campus network</b><span>A Cisco Packet Tracer design for the faculty and its head office: eight VLANs on one /24, FLSM subnetting, DHCP, DNS, EIGRP, inter-VLAN routing and SSH.</span></div><div class="also-item rv"><b>Shajarat Al-Durr Restaurant website</b><span>A site for the restaurant, built around how the pages read and navigate.</span></div></div>
